@@ -15,7 +15,6 @@
 <meta property="og:url" content="https://heezzing.github.io/">
 <meta property="og:image" content="https://heezzing.github.io/assets/og.png">
 <link rel="canonical" href="https://heezzing.github.io/">
-
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="김희경 포트폴리오 첫 화면: AI 에이전트 개발과 연구.">
@@ -26,16 +25,22 @@
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <style>
+  /* 디자인 B(쇼케이스형): 첫 화면은 왼쪽 글·숫자, 오른쪽 실제 화면. 본문은 글과 그림이 좌우로 번갈아 나온다 */
   :root {
     --ink: #16181d;
     --body: #3a3f47;
     --muted: #6b717b;
     --line: #e4e6ea;
     --accent: #2f5aa8;
+    --tint: #eef3fb;
+    --tint-2: #e6ecf7;
+    --panel: #f5f7fa;
     --bg: #ffffff;
+    --shadow: 0 0 0 1px rgba(22,24,29,.06), 0 24px 48px -22px rgba(22,24,29,.28);
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 76px; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   body {
     margin: 0;
     background: var(--bg);
@@ -45,232 +50,266 @@
     line-height: 1.7;
     word-break: keep-all;
     overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
   }
   a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
   a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   img { display: block; max-width: 100%; height: auto; }
-  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 40px; }
+  figure { margin: 0; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
   .nw { white-space: nowrap; }
-
-  /* 첫 화면 */
-  .hero { padding: 72px 0 52px; }
-  .hero-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 56px; align-items: center; }
-  .name { margin: 0 0 4px; font-size: 24px; line-height: 1.4; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; }
-  .label { font-size: 15px; color: var(--body); margin: 0 0 22px; }
-  .claim {
-    margin: 0 0 24px;
-    font-size: 44px; line-height: 1.32; font-weight: 800; color: var(--ink);
-    letter-spacing: -0.025em;
-  }
-  .claim em { font-style: normal; color: var(--accent); }
-  .intro { margin: 0 0 22px; max-width: 34em; }
-  .links { margin: 0; font-size: 16px; color: var(--muted); }
-
-  .shot { margin: 0; }
-  .shot img { width: 100%; border: 1px solid var(--line); background: #fafafa; }
-  .shot figcaption { margin-top: 10px; font-size: 14px; line-height: 1.6; color: var(--muted); }
-
-  /* 본문 공통 */
-  section.block { padding: 88px 0 0; }
-  .sec-head { margin: 0 0 36px; font-size: 15px; line-height: 1.7; font-weight: 600; color: var(--muted); letter-spacing: 0.01em; }
-  .sec-head b { color: var(--ink); font-weight: 700; margin-right: 4px; }
-
-  /* 라벨 | 글 두 칸 줄 (프로젝트·논문·경력 카드 공통: 라벨이 늘 같은 열에 선다) */
-  .rows { margin: 0; }
-  .row { display: grid; grid-template-columns: 60px 1fr; gap: 16px; padding: 6px 0; }
-  .row dt { font-size: 15px; font-weight: 600; color: var(--muted); padding-top: 1px; }
-  .row dd { margin: 0; }
-
-
-  /* 프로젝트·논문·경력 카드 */
-  .works { max-width: 46em; }
-  .work { margin: 0 0 40px; }
-  .work:last-child { margin-bottom: 0; }
-  .work p { margin: 0; }
-  /* 03 소변 검사: 흐름 그림 (사진 대신) */
-  .flow-fig { margin: 20px 0 0; max-width: 46em; }
-  .flow { list-style: none; margin: 0; padding: 0; display: flex; align-items: stretch; }
-  .flow li { flex: 1 1 0; position: relative; padding: 10px 12px; border: 1px solid var(--line); background: #fafafa; }
-  .flow li + li { margin-left: 22px; }
-  .flow li + li::before { content: "→"; content: "→" / ""; position: absolute; left: -18px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 14px; }
-  .flow b { display: block; font-size: 15px; font-weight: 700; color: var(--ink); }
-  .flow span { display: block; margin-top: 2px; font-size: 13px; line-height: 1.5; color: var(--body); }
-  .flow li.key { border-color: var(--accent); background: #f2f5fb; }
-  .flow li.key b { color: var(--accent); }
-  .flow-fig figcaption { margin-top: 10px; font-size: 14px; line-height: 1.6; color: var(--muted); }
-  @media (max-width: 860px) {
-    .flow { flex-direction: column; }
-    .flow li { display: flex; gap: 10px; align-items: baseline; }
-    .flow li + li { margin-left: 0; margin-top: 24px; }
-    .flow li + li::before { content: "↓"; content: "↓" / ""; left: 50%; top: -20px; transform: translateX(-50%); line-height: 1; }
-    .flow b { flex: 0 0 5.5em; }
-    .flow span { margin-top: 0; }
-    .flow-fig figcaption { font-size: 13px; }
-  }
-  .w-title { margin: 0; font-size: 17px; line-height: 1.7; font-weight: 400; color: var(--ink); }
-  .w-title strong { font-size: 19px; font-weight: 700; }
-  .w-title .note { font-size: 15px; }
-  .work .w-def { margin: 2px 0 6px; }
-  .work .flow-fig { margin: 14px 0 16px; }
-  /* 03 회사 머리말 */
-  .company { margin: 0 0 32px; max-width: 46em; }
-  .co-title { margin: 0; font-size: 17px; line-height: 1.7; font-weight: 400; color: var(--ink); }
-  .co-title strong { font-size: 19px; font-weight: 700; }
-  .co-title .note { font-size: 15px; }
-
-  /* 03 경력·학력, 04 목록 */
-  .list { list-style: none; margin: 0; padding: 0; }
-  .list > li { display: grid; grid-template-columns: 190px 1fr; gap: 24px; padding: 8px 0; }
-  .list > li + li { margin-top: 6px; }
-  .date { font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 1px; }
-  .what { color: var(--ink); }
-  .what strong { font-weight: 700; }
-  .what ul { margin: 8px 0 0; padding-left: 1.1em; color: var(--body); }
-  .what ul li { margin: 2px 0; }
   .note { color: var(--muted); }
-  .group { margin: 0 0 12px; font-size: 17px; line-height: 1.7; font-weight: 700; color: var(--ink); }
-  .group .note { font-weight: 400; font-size: 15px; }
-  .group-gap { margin-top: 44px; }
-  .list.short > li { grid-template-columns: 110px 1fr; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
-  /* 마무리 */
-  .end { padding: 112px 0 96px; }
-  .end p.last { margin: 0 0 16px; font-size: 26px; line-height: 1.45; font-weight: 700; color: var(--ink); letter-spacing: -0.015em; }
-
-  /* 중간 폭(노트북 작은 화면·태블릿 가로): 주장 문장이 왼쪽 칸에 들어가게 */
-  @media (max-width: 1180px) {
-    .hero-grid { gap: 40px; }
-    .claim { font-size: 36px; }
-    /* 이 폭에서는 오른쪽 칸이 좁아 질문과 첫 답만 자른 그림을 쓴다(글자가 작아지지 않게) */
-  }
-
-  /* 휴대폰·태블릿 세로 */
-  @media (max-width: 860px) {
-    .wrap { padding: 0 20px; }
-    .hero { padding: 36px 0 36px; }
-    .hero-grid { grid-template-columns: 1fr; gap: 28px; }
-    .name { font-size: 22px; }
-    .claim { font-size: 30px; line-height: 1.38; }
-    /* 그림을 화면 끝까지 붙여 글자를 키운다 */
-    .hero .shot { margin: 0 -20px; }
-    .shot img { border-left: 0; border-right: 0; }
-    .hero .shot figcaption { padding: 0 20px; }
-    section.block { padding-top: 64px; }
-    .sec-head { margin-bottom: 24px; }
-    .work { margin-bottom: 32px; }
-    .w-title .note, .co-title .note { display: block; }
-    .w-title .dot, .co-title .dot { display: none; }
-    .list > li, .list.short > li { grid-template-columns: 1fr; gap: 0; padding: 6px 0; }
-    .row { grid-template-columns: 56px 1fr; gap: 10px; }
-    .end { padding: 80px 0 64px; }
-    .end p.last { font-size: 22px; }
-  }
-  /* 아주 좁은 휴대폰(320px대): 주장 문장 셋째 줄이 가로로 넘치지 않게 */
-  @media (max-width: 374px) {
-    .claim { font-size: 27px; }
-  }
-
-  /* 첫 화면 오른쪽 칸 */
-  .side { border-top: 2px solid var(--ink); padding-top: 18px; }
-  .side-h { margin: 0 0 14px; font-size: 15px; font-weight: 700; color: var(--ink); letter-spacing: 0.01em; }
-  /* 합친안 a: 한눈에 보기 표 하나 (만든 것 5줄 포함) */
-  .glance { margin: 0; }
-  .glance > div { display: grid; grid-template-columns: 76px 1fr; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--line); }
-  .glance > div:last-child { border-bottom: 0; }
-  .glance dt { font-size: 15px; font-weight: 600; color: var(--muted); padding-top: 1px; }
-  .glance dd { margin: 0; color: var(--ink); }
-  .glance .note { font-size: 15px; }
-  .made { list-style: none; margin: 0; padding: 0; }
-  .made li { padding-left: 0; }
-  .made li + li { margin-top: 4px; }
-  .made b { font-weight: 600; }
-  .made .r { color: var(--body); }
-  /* 휴대폰: 이름 줄 / 결과 줄로 나눠 "— 특허 / 등록…"처럼 끊기지 않게 */
-  @media (max-width: 860px) {
-    .made li + li { margin-top: 8px; }
-    .made .r { display: block; font-size: 15px; line-height: 1.55; }
-    .made .dash { display: none; }
-  }
-
-  /* 시안 4: 두 상자 내용을 한 표로 */
-  .made li + li { margin-top: 10px !important; }
-  .made b { display: block; font-weight: 600; color: var(--ink); }
-  .made .r { display: block; font-size: 15px; line-height: 1.55; color: var(--body); }
-  .glance > div { padding: 12px 0; }
-
-  /* 위쪽 바로가기 메뉴 */
-  html { scroll-padding-top: 76px; }
-  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-  .topnav { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid var(--line); }
-  /* 가운데 메뉴: 양옆 칸을 같은 너비로 두어 메뉴가 화면 정가운데에 온다 */
+  /* 위쪽 바로가기 메뉴: 양옆 칸을 같은 너비로 두어 메뉴가 화면 정가운데에 온다 */
+  .topnav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.88); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
   .topnav-in { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 64px; }
   .topnav a { text-decoration: none; color: var(--ink); }
   .topnav .brand { justify-self: start; font-weight: 700; font-size: 17px; }
   .topnav .menu { display: flex; gap: 6px; font-size: 17px; font-weight: 600; white-space: nowrap; }
-  .topnav .menu a { padding: 8px 16px; border-radius: 999px; color: var(--ink); transition: background-color .15s, color .15s; }
-  .topnav .menu a:hover { background: #f2f5fb; color: var(--accent); }
-  .topnav .menu a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .topnav .menu a[aria-current="true"] { background: #e6ecf7; color: var(--accent); }
-  .hero { padding-top: 48px; }
+  .topnav .menu a { padding: 8px 16px; border-radius: 999px; transition: background-color .15s, color .15s; }
+  .topnav .menu a:hover { background: var(--tint); color: var(--accent); }
+  .topnav .menu a[aria-current="true"] { background: var(--tint-2); color: var(--accent); }
+  /* 이름이 첫 화면에 보이는 동안은 위 메뉴의 이름을 숨겨 두 번 보이지 않게 한다. 스크립트가 안 돌면 그냥 보인다 */
+  .topnav .brand { transition: opacity .2s, visibility .2s; }
+  .js-brand .topnav .brand { opacity: 0; visibility: hidden; pointer-events: none; }
+  .js-brand.scrolled .topnav .brand { opacity: 1; visibility: visible; pointer-events: auto; }
+
+  /* 브라우저 창 틀: 실제 화면 캡처를 서비스처럼 보이게 한다 */
+  .frame { border-radius: 12px; overflow: hidden; background: #fff; box-shadow: var(--shadow); }
+  .frame .bar { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; background: #f7f7f8; border-bottom: 1px solid var(--line); }
+  .frame .bar i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #d9dbe0; }
+  .frame .bar span { margin: 0 auto; padding: 0 12px; font-size: 11px; line-height: 18px; color: var(--muted); background: #fff; border: 1px solid var(--line); border-radius: 6px; transform: translateX(-13px); }
+  .frame img { width: 100%; }
+
+  /* 첫 화면 */
+  .hero { padding: 64px 0 40px; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr); gap: 56px; align-items: center; }
+  .who { margin: 0 0 16px; font-size: 16px; color: var(--muted); }
+  .who b { color: var(--ink); font-weight: 700; }
+  .claim { margin: 0 0 26px; font-size: 60px; line-height: 1.15; font-weight: 800; color: var(--ink); letter-spacing: -0.035em; }
+  .claim em { display: block; font-style: normal; color: var(--accent); }
+  .intro { margin: 0; }
+  .intro-line { display: grid; grid-template-columns: 2.6em 1fr; gap: 6px; margin: 0; }
+  .intro-line + .intro-line { margin-top: 6px; }
+  .intro-line .tag { font-weight: 700; color: var(--accent); }
+  .stats { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px; margin: 34px 0 0; padding: 24px 0 0; border-top: 1px solid var(--line); }
+  .stats li { padding: 0 16px; border-left: 1px solid var(--line); }
+  .stats li:first-child, .stats li:nth-child(3) { padding-left: 0; border-left: 0; }
+  .stats b { display: block; white-space: nowrap; font-size: 23px; line-height: 1.3; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+  .stats span { display: block; margin-top: 4px; font-size: 13px; line-height: 1.45; color: var(--muted); }
+  .tools { margin: 22px 0 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
+  .tools b { margin-right: 10px; font-weight: 700; color: var(--ink); }
+  .links { margin: 12px 0 0; font-size: 16px; color: var(--muted); }
+  .links a { white-space: nowrap; }
+
+  /* 첫 화면 오른쪽: 봄 화면 위에 DOJANG 화면을 겹쳐 놓는다 */
+  .stage { position: relative; padding: 28px 24px 96px; border-radius: 28px; background: radial-gradient(120% 120% at 80% 0%, #dfe8f8 0%, #eef3fb 45%, #f7f9fc 100%); }
+  .stage .st-back { position: absolute; left: -28px; bottom: -48px; width: 44%; }
+  .stage .st-tag { position: absolute; left: calc(44% - 44px); bottom: 26px; margin: 0; padding: 10px 14px; border-radius: 12px; background: #fff; font-size: 13px; line-height: 1.45; color: var(--ink); box-shadow: 0 8px 24px -12px rgba(22,24,29,.3); }
+  .stage .st-tag b { display: block; font-size: 12px; color: var(--accent); }
+
+  /* 본문 공통 */
+  section.block { padding: 128px 0 0; }
+  .sec-head { display: flex; align-items: baseline; gap: 14px; margin: 0 0 60px; font-size: 40px; line-height: 1.25; font-weight: 800; color: var(--ink); letter-spacing: -0.03em; }
+  .sec-head b { font-size: 18px; font-weight: 800; color: var(--accent); letter-spacing: .08em; }
+
+  /* 한 일·결과 줄 */
+  .rows { margin: 0; }
+  .rows .row + .row { margin-top: 18px; }
+  .rows dt { font-size: 13px; line-height: 1.5; font-weight: 700; color: var(--accent); letter-spacing: .02em; }
+  .rows dd { margin: 5px 0 0; }
+  .rows dd b { font-weight: 700; color: var(--ink); }
+
+  /* 프로젝트·논문: 글과 그림이 좌우로 번갈아 나온다. 카드 기준(제목 → 소속·기간 → 그림 → 한 일·결과)은 휴대폰에서 그대로 위아래 순서가 된다 */
+  .show { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); grid-template-rows: 1fr auto auto 1fr; grid-template-areas: ". pic" "head pic" "body pic" ". pic"; column-gap: 64px; }
+  .show.flip { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-areas: "pic ." "pic head" "pic body" "pic ."; }
+  .show + .show { margin-top: 120px; }
+  .show-head { grid-area: head; margin-bottom: 26px; }
+  .show-body { grid-area: body; }
+  .show-pic { grid-area: pic; align-self: center; }
+  .p-title { text-wrap: balance; margin: 0; font-size: 30px; line-height: 1.3; font-weight: 800; color: var(--ink); letter-spacing: -0.025em; }
+  .p-meta { margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
+  .p-paper { margin: 6px 0 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
+  .p-venue { display: block; }
+  .pic { padding: 44px; border-radius: 28px; background: linear-gradient(160deg, #eaf0fa 0%, #f6f8fc 100%); }
+
+  /* 논문 그림: 모델 크기 */
+  .size-fig { padding: 36px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px var(--line); }
+  .size-fig .num { font-size: 72px; line-height: 1; font-weight: 800; color: var(--accent); letter-spacing: -0.04em; }
+  .size-fig .num-l { margin: 10px 0 28px; font-size: 15px; color: var(--muted); }
+  .size-fig .bar-l { font-size: 14px; color: var(--body); }
+  .size-fig .bar-l b { color: var(--ink); }
+  .size-fig .key b { color: var(--accent); }
+  .size-fig i { display: block; height: 16px; margin: 8px 0 18px; border-radius: 8px; background: #d4d9e1; }
+  .size-fig i.s { width: 19.9%; background: var(--accent); }
+  .size-fig i:last-child { margin-bottom: 0; }
+
+  /* 논문 그림: 세 도구 비교 */
+  .cmp { padding: 32px 28px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px var(--line); text-align: center; font-size: 15px; }
+  .cmp p { margin: 0; color: var(--body); }
+  .cmp-tools { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 20px 0; padding: 0; }
+  .cmp-tools li { padding: 18px 8px; border: 1px solid var(--line); border-radius: 12px; background: #fafbfc; font-size: 16px; font-weight: 700; color: var(--ink); }
+  .cmp-tools li.key { border-color: var(--accent); background: var(--tint); color: var(--accent); box-shadow: 0 10px 24px -14px rgba(47,90,168,.6); }
+  .cmp-tools li span { display: block; margin-top: 4px; font-size: 13px; font-weight: 500; color: var(--body); }
+
+  /* 03 경력 */
+  .company { margin: 0 0 32px; }
+  .co-title { margin: 0; font-size: 28px; line-height: 1.3; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+  .co-meta { margin: 8px 0 0; font-size: 16px; color: var(--muted); }
+  .kicker { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .02em; }
+  .w-title { margin: 0; font-size: 24px; line-height: 1.35; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+  .w-note { margin: 8px 0 0; font-size: 15px; color: var(--muted); }
+  .chip { display: inline-block; margin-left: 6px; padding: 3px 10px; border-radius: 999px; background: var(--tint); color: var(--accent); font-size: 13px; font-weight: 700; white-space: nowrap; }
+  /* 대표 경력(소변 검사): 넓은 판에 흐름 그림 먼저 */
+  .feature { padding: 44px; border-radius: 28px; background: var(--panel); }
+  .flow-fig { margin: 28px 0 28px; }
+  .flow { list-style: none; margin: 0; padding: 0; display: flex; align-items: stretch; }
+  .flow li { flex: 1 1 0; position: relative; padding: 16px 16px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px var(--line); }
+  .flow li + li { margin-left: 28px; }
+  .flow li + li::before { content: "→"; content: "→" / ""; position: absolute; left: -21px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 15px; }
+  .flow b { display: block; font-size: 16px; font-weight: 700; color: var(--ink); }
+  .flow span { display: block; margin-top: 4px; font-size: 13px; line-height: 1.55; color: var(--body); }
+  .flow li.key { background: var(--tint); box-shadow: 0 0 0 1.5px var(--accent), 0 12px 24px -16px rgba(47,90,168,.6); }
+  .flow li.key b { color: var(--accent); }
+  .feature .rows { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .feature .rows .row { margin: 0; padding: 22px 24px; border-radius: 16px; background: #fff; }
+  /* 나머지 경력: 세 칸 카드 */
+  .works { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 24px 0 0; padding: 0; }
+  .wcard { display: flex; flex-direction: column; padding: 30px 28px; border-radius: 22px; background: #fff; box-shadow: 0 0 0 1px var(--line); }
+  .wcard .w-title { font-size: 20px; }
+  .wcard .w-note { margin-bottom: 18px; }
+  .wcard .chip { margin-left: 0; }
+  .wcard .rows dd { font-size: 16px; }
+  .big-num { margin: 18px 0 0; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+  .big-num b { display: block; font-size: 28px; line-height: 1.2; font-weight: 800; color: var(--accent); letter-spacing: -0.02em; }
+
+  /* 학력 · 교육 */
+  .group { margin: 72px 0 8px; font-size: 24px; line-height: 1.35; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+  .list { list-style: none; margin: 0; padding: 0; }
+  .list > li { display: grid; grid-template-columns: 200px 1fr; gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .date { font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 1px; }
+  .what { color: var(--ink); }
+  .what strong { font-weight: 700; }
+
+  /* 04 수상: 네 칸 카드, 대상은 파란 칸 */
+  .awards { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin: 0; padding: 0; }
+  .award { display: flex; flex-direction: column; padding: 28px 26px; border-radius: 22px; background: var(--panel); }
+  .award .date { display: block; margin-bottom: 26px; font-size: 14px; }
+  .award strong { display: block; font-size: 28px; line-height: 1.2; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+  .award .note { display: block; margin-top: 10px; font-size: 14px; line-height: 1.6; }
+  .award.top { background: var(--accent); }
+  .award.top .date, .award.top .note { color: rgba(255,255,255,.82); }
+  .award.top strong { color: #fff; }
+
+  /* 마무리 */
+  .end { padding: 136px 0 96px; }
+  .end-box { padding: 64px 48px; border-radius: 32px; background: radial-gradient(120% 140% at 85% 0%, #dfe8f8 0%, #eef3fb 50%, #f7f9fc 100%); text-align: center; }
+  .end p.last { margin: 0 0 20px; font-size: 32px; line-height: 1.4; font-weight: 800; color: var(--ink); letter-spacing: -0.025em; }
+  .end .links { margin: 0; }
+
+  /* 노트북 작은 화면 */
+  @media (max-width: 1180px) {
+    .hero-grid { gap: 44px; }
+    .claim { font-size: 50px; }
+    .stats b { font-size: 20px; }
+    .show, .show.flip { column-gap: 44px; }
+    .pic, .feature { padding: 32px; }
+    .awards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  /* 세 칸 경력 카드: 제목·메타·본문 시작 높이를 맞춘다 */
+  @media (min-width: 961px) {
+    .wcard { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+  }
+
+  /* 태블릿 세로·휴대폰: 한 단으로 쌓는다 */
+  @media (max-width: 960px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 56px; }
+    /* 한 단일 때는 글 칸이 넓어 숫자 네 칸을 한 줄로 */
+    .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .stats li:nth-child(3) { padding-left: 16px; border-left: 1px solid var(--line); }
+    .stage { margin: 0 8px 48px 28px; padding-bottom: 18%; }
+    .show, .show.flip { grid-template-columns: 1fr; grid-template-rows: none; grid-template-areas: "head" "pic" "body"; }
+    .show-head { margin-bottom: 22px; }
+    .show-body { margin-top: 24px; }
+    .show + .show { margin-top: 88px; }
+    .works { grid-template-columns: 1fr; gap: 16px; }
+    .flow { flex-direction: column; }
+    .flow li { display: flex; gap: 12px; align-items: baseline; }
+    .flow li + li { margin-left: 0; margin-top: 26px; }
+    .flow li + li::before { content: "↓"; content: "↓" / ""; left: 50%; top: -22px; transform: translateX(-50%); line-height: 1; }
+    .flow b { flex: 0 0 5.5em; }
+    .flow span { margin-top: 0; }
+  }
+
   @media (max-width: 860px) {
     html { scroll-padding-top: 66px; }
+    .wrap { padding: 0 20px; }
     .topnav-in { height: 56px; }
     .topnav .menu { gap: 2px; font-size: 15px; }
     .topnav .menu a { padding: 8px 11px; }
-    .hero { padding-top: 28px; }
+    .hero { padding: 36px 0 8px; }
+    section.block { padding-top: 88px; }
+    .sec-head { margin-bottom: 36px; font-size: 32px; }
+    .feature .rows { grid-template-columns: 1fr; gap: 12px; }
+    .list > li { grid-template-columns: 1fr; gap: 0; padding: 14px 0; }
+    .end { padding: 96px 0 64px; }
+    .end-box { padding: 48px 24px; }
+    .end p.last { font-size: 24px; }
   }
-  /* 휴대폰: 이름은 빼서 메뉴 다섯을 정가운데에 둔다 */
+
+  /* 휴대폰 */
   @media (max-width: 600px) {
     .topnav-in { grid-template-columns: 1fr; justify-items: center; }
     .topnav .brand { display: none; }
     .topnav .menu { font-size: 16px; gap: 2px; }
     .topnav .menu a { padding: 8px 12px; }
+    .claim { font-size: 40px; }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px; }
+    .stats li:nth-child(3) { padding-left: 0; border-left: 0; }
+    .stats b { font-size: 21px; }
+    .stage { margin: 0 0 24px; padding: 16px 12px 18%; border-radius: 22px; }
+    .stage .st-back { left: 10px; bottom: -20px; width: 50%; }
+    .stage .st-tag { left: auto; right: 12px; bottom: 14px; max-width: 150px; padding: 8px 11px; font-size: 12px; }
+    .frame .bar { height: 22px; padding: 0 9px; gap: 5px; }
+    .frame .bar i { width: 6px; height: 6px; }
+    .frame .bar span { font-size: 10px; line-height: 15px; padding: 0 8px; transform: translateX(-9px); }
+    .p-title { font-size: 25px; }
+    .pic { padding: 16px; border-radius: 20px; margin: 0 -8px; }
+    .size-fig { padding: 24px 20px; }
+    .size-fig .num { font-size: 56px; }
+    .cmp { padding: 22px 14px; font-size: 14px; }
+    .cmp-tools { gap: 8px; }
+    .cmp-tools li { padding: 14px 4px; font-size: 14px; }
+    .cmp-tools li span { font-size: 12px; }
+    .co-title { font-size: 24px; }
+    .feature { padding: 24px 18px; border-radius: 22px; }
+    .w-title { font-size: 21px; }
+    .feature .rows .row { padding: 0; background: none; }
+    .feature .rows .row + .row { padding-top: 14px; border-top: 1px solid var(--line); }
+    .wcard { padding: 24px 22px; }
+    .awards { grid-template-columns: 1fr; gap: 12px; }
+    .award { padding: 22px 22px; }
+    .award .date { margin-bottom: 12px; }
+    .award strong { font-size: 24px; }
   }
-  @media (max-width: 370px) { .topnav .menu a { padding: 8px 9px; } }
-  @media (prefers-reduced-motion: reduce) { .topnav .menu a { transition: none; } }
-  .what .what-lead { margin: 6px 0 0; color: var(--body); }
-  /* 이름이 첫 화면에 보이는 동안은 위 메뉴의 이름을 숨겨 두 번 보이지 않게 한다. 스크립트가 안 돌면 그냥 보인다 */
-  .topnav .brand { transition: opacity .2s, visibility .2s; }
-  .js-brand .topnav .brand { opacity: 0; visibility: hidden; pointer-events: none; }
-  .js-brand.scrolled .topnav .brand { opacity: 1; visibility: visible; pointer-events: auto; }
-  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-  @media (prefers-reduced-motion: reduce) { .topnav .brand { transition: none; } }
-  /* 첫 화면 소개: 개발 / 연구 두 줄 */
-  .intro-line { display: grid; grid-template-columns: 2.6em 1fr; gap: 8px; margin: 0; }
-  .intro-line + .intro-line { margin-top: 6px; }
-  .intro-line .tag { font-weight: 700; color: var(--accent); }
-  /* 한눈에 보기 '하는 일' 두 줄 */
-  .do { display: block; }
-  .do + .do { margin-top: 2px; }
-  .do b { display: inline-block; min-width: 2.6em; font-weight: 700; color: var(--accent); }
-  /* 프로젝트·논문 카드 기준: 제목 → 소속·기간 → 그림 → 한 일·결과 */
-  .proj { max-width: 760px; }
-  .proj + .proj { margin-top: 80px; }
-  .p-title { margin: 0; font-size: 24px; line-height: 1.4; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
-  .p-meta { margin: 6px 0 0; font-size: 15px; color: var(--muted); }
-  .p-paper { margin: 2px 0 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
-  .p-fig { margin: 18px 0 20px; }
-  .proj .rows { max-width: 46em; }
-  .fig-box figcaption { margin-top: 10px; font-size: 14px; line-height: 1.6; color: var(--muted); }
-  .size { display: grid; gap: 12px; padding: 18px; border: 1px solid var(--line); background: #fafafa; }
-  .size > div { display: grid; grid-template-columns: 11em 1fr; align-items: center; gap: 12px; font-size: 14px; color: var(--body); }
-  .size b { color: var(--ink); }
-  .size i { display: block; height: 18px; background: #c9ced6; }
-  .size .key b { color: var(--accent); }
-  .size .key i { background: var(--accent); }
-  .cmp { padding: 18px; border: 1px solid var(--line); background: #fafafa; text-align: center; font-size: 14px; }
-  .cmp p { margin: 0; color: var(--body); }
-  .cmp-tools { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0; padding: 0; }
-  .cmp-tools li { padding: 10px 6px; border: 1px solid var(--line); background: #fff; font-size: 15px; font-weight: 700; color: var(--ink); }
-  .cmp-tools li.key { border-color: var(--accent); background: #f2f5fb; color: var(--accent); }
-  .cmp-tools li span { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--body); }
-  @media (max-width: 600px) {
-    .proj + .proj { margin-top: 60px; }
-    .p-title { font-size: 21px; }
-    .proj .shot { margin-left: -20px; margin-right: -20px; }
-    .proj .shot img { border-left: 0; border-right: 0; }
-    .proj .shot figcaption { padding: 0 20px; font-size: 13px; }
-    .size > div { grid-template-columns: 1fr; gap: 4px; }
+  @media (max-width: 359px) {
+    .cmp { padding: 22px 10px; }
+    .cmp-tools { gap: 6px; }
+    .cmp-tools li { padding: 14px 2px; font-size: 13px; }
+  }
+  /* 아주 좁은 휴대폰(320px대) */
+  @media (max-width: 374px) {
+    .claim { font-size: 34px; }
+    .stats b { font-size: 19px; }
+    .topnav .menu a { padding: 8px 9px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .topnav .menu a, .topnav .brand { transition: none; } }
+  /* 인쇄·PDF 저장: 파란 대상 칸과 막대가 사라지지 않게, 카드가 쪽 경계에서 잘리지 않게 */
+  @media print {
+    .award.top, .size-fig i, .flow li.key, .cmp-tools li.key { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .size-fig, figure, .feature, .wcard, .award { break-inside: avoid; }
   }
 </style>
 </head>
@@ -286,31 +325,35 @@
 <header class="hero">
   <div class="wrap hero-grid">
     <div>
-      <p class="name" id="hero-name">김희경</p>
-      <p class="label">AI 엔지니어</p>
-      <h1 class="claim"><span class="nw">AI 에이전트</span> <span class="nw"><em>개발과 연구.</em></span></h1>
+      <p class="who" id="hero-name"><b>김희경</b> · AI 엔지니어 · <span class="nw">국민대 AI 석사(2027.02 졸업 예정)</span></p>
+      <h1 class="claim"><span class="nw">AI 에이전트</span> <em class="nw">개발과 연구.</em></h1>
       <div class="intro">
         <p class="intro-line"><b class="tag">개발</b><span>사내 문서로 답하는 AI 에이전트 '봄'을 만들어 배포했습니다.</span></p>
         <p class="intro-line"><b class="tag">연구</b><span>태스크 오프로딩 경량화 논문(심사 중)과 AI 에이전트 개발 도구 비교 논문(우수논문상)을 썼습니다.</span></p>
       </div>
+      <ul class="stats" role="list" aria-label="한눈에 보기">
+        <li><b>대상</b><span>국민 AI 빌더 챌린지</span></li>
+        <li><b>논문 2편</b><span>게재 1 · 심사 중 1</span></li>
+        <li><b>특허 4건</b><span>등록 1 · 공개 3</span></li>
+        <li><b>2년 11개월</b><span>AI 엔지니어(비전)</span></li>
+      </ul>
+      <p class="tools"><b>쓰는 도구</b>Claude Code · LangGraph · RAG · FastAPI · GCP</p>
       <p class="links"><a href="https://github.com/heezzing" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.withbomai.com" target="_blank" rel="noopener">withbomai.com</a></p>
     </div>
-    <aside class="side" aria-label="한눈에 보기">
-      <p class="side-h">한눈에 보기</p>
-      <dl class="glance">
-        <div><dt>하는 일</dt><dd><span class="do"><b>개발</b>AI 에이전트(도구 호출·문서 검색), 이미지 인식 모델 학습</span><span class="do"><b>논문</b>태스크 오프로딩 경량화, AI 에이전트 개발 도구 비교</span></dd></div>
-        <div><dt>최근</dt><dd>
-          <ul class="made">
-            <li><b>봄 — 사내 문서로 답하는 AI 도우미</b> <span class="r">국민대 졸업 프로젝트 · 진행 중 · <span class="nw">withbomai.com 배포</span></span></li>
-            <li><b>태스크 오프로딩 경량화 연구</b> <span class="r">제1저자 · <span class="nw">KCI 투고, 심사 중</span></span></li>
-          </ul>
-        </dd></div>
-        <div><dt>수상</dt><dd>국민 AI 빌더 챌린지 대상 · <span class="nw">학회 우수논문상</span> <span class="note nw">외 2건</span></dd></div>
-        <div><dt>경력</dt><dd>모디엠 AI 엔지니어(비전) · <span class="nw">2년 11개월</span> <span class="note nw">· 특허 등록 1건·공개 3건</span></dd></div>
-        <div><dt>학력</dt><dd>국민대 AI 석사 <span class="note nw">(2027.02 졸업 예정)</span></dd></div>
-        <div><dt>쓰는 도구</dt><dd>Claude Code · LangGraph · RAG · FastAPI · GCP</dd></div>
-      </dl>
-    </aside>
+    <div class="stage">
+      <figure class="frame st-main">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>withbomai.com</span></div>
+        <picture>
+          <source media="(max-width: 600px)" srcset="assets/bom_main_m.jpg" width="900" height="630">
+          <img src="assets/bom_main.jpg" width="1600" height="700" alt="봄 메인 화면: 사내 문서로 답하는 에이전트 목록과 질문 입력창">
+        </picture>
+      </figure>
+      <figure class="frame st-back">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>galaba.vercel.app</span></div>
+        <img src="assets/dojang_main.jpg" width="1400" height="824" alt="DOJANG 첫 화면: 유학생 대시보드(학생 이름은 가림)">
+      </figure>
+      <p class="st-tag"><b>DOJANG</b>국민 AI 빌더 챌린지 대상</p>
+    </div>
   </div>
 </header>
 
@@ -319,32 +362,41 @@
   <section class="block" aria-labelledby="s01">
     <div class="wrap">
       <h2 class="sec-head" id="s01"><b>01</b> 프로젝트</h2>
-      <article class="proj">
-        <h3 class="p-title">봄 — 사내 문서로 답하는 AI 도우미</h3>
-        <p class="p-meta">국민대 졸업 프로젝트(개인) · 2026.09 – 진행 중</p>
-        <figure class="shot p-fig">
-          <picture>
-            <source media="(max-width: 600px)" srcset="assets/bom_main_m.jpg" width="900" height="630">
-            <img src="assets/bom_main.jpg" width="1600" height="700" alt="봄 메인 화면: 내가 만든 에이전트(사내·학사 규정 도우미) 목록과 '무엇이 궁금하신가요?' 질문 입력창이 있는 모습" loading="lazy">
-          </picture>
-          <figcaption>봄 메인 화면 — 규정 문서를 올리면 그 문서로 답하는 에이전트가 생기고, <span class="nw">여기서 골라 질문합니다.</span> <span class="nw">(메일 주소는 가림)</span></figcaption>
+
+      <article class="show">
+        <div class="show-head">
+          <h3 class="p-title">봄 — 사내 문서로 답하는 AI 도우미</h3>
+          <p class="p-meta">국민대 졸업 프로젝트(개인) · <span class="nw">2026.09 – 진행 중</span></p>
+        </div>
+        <figure class="show-pic pic">
+          <div class="frame">
+            <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>withbomai.com</span></div>
+            <picture>
+              <source media="(max-width: 600px)" srcset="assets/bom_main_m.jpg" width="900" height="630">
+              <img src="assets/bom_main.jpg" width="1600" height="700" alt="봄 메인 화면: 내가 만든 에이전트(사내·학사 규정 도우미) 목록과 '무엇이 궁금하신가요?' 질문 입력창이 있는 모습" loading="lazy">
+            </picture>
+          </div>
         </figure>
-        <dl class="rows">
+        <dl class="show-body rows">
           <div class="row"><dt>한 일</dt><dd>기획·설계와 판단은 제가 하고, 코드 작성은 코딩 에이전트(Claude Code)에 맡겨 서버, 문서 검색(RAG), 화면, 클라우드 배포까지 만들었습니다.</dd></div>
           <div class="row"><dt>결과</dt><dd><a href="https://www.withbomai.com" target="_blank" rel="noopener">withbomai.com</a>에 배포했습니다.</dd></div>
         </dl>
       </article>
 
-      <article class="proj">
-        <h3 class="p-title">DOJANG — 유학생 AI 행정비서</h3>
-        <p class="p-meta">국민 AI 빌더 챌린지 2026 · 5인 팀 · 2026.10</p>
-        <figure class="shot p-fig">
-          <img src="assets/dojang_main.jpg" width="1400" height="824" alt="DOJANG 첫 화면: 유학생 대시보드에 비자 기한·건강보험·졸업 요건 진행률·인턴십이 카드로 정리된 모습" loading="lazy">
-          <figcaption>DOJANG 첫 화면 — 유학생이 비자·보험·졸업 요건을 한 화면에서 보고, <span class="nw">모르는 건 모국어로 AI에게 묻습니다.</span> <span class="nw">(학생 이름은 가림)</span></figcaption>
+      <article class="show flip">
+        <div class="show-head">
+          <h3 class="p-title">DOJANG — 유학생 AI 행정비서</h3>
+          <p class="p-meta">국민 AI 빌더 챌린지 2026 · 5인 팀 · 2026.10</p>
+        </div>
+        <figure class="show-pic pic">
+          <div class="frame">
+            <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>galaba.vercel.app</span></div>
+            <img src="assets/dojang_main.jpg" width="1400" height="824" alt="DOJANG 첫 화면: 유학생 대시보드에 비자 기한·건강보험·졸업 요건 진행률·인턴십이 카드로 정리된 모습" loading="lazy">
+          </div>
         </figure>
-        <dl class="rows">
+        <dl class="show-body rows">
           <div class="row"><dt>한 일</dt><dd>질문에 맞는 도구를 골라 쓰는 AI 중심부(AI 오케스트레이터)와 규정 검색, 서버와 화면을 맡았습니다.</dd></div>
-          <div class="row"><dt>결과</dt><dd>대상을 받았습니다. 서비스는 <a href="https://galaba.vercel.app" target="_blank" rel="noopener">galaba.vercel.app</a>에 <span class="nw">올라가 있습니다.</span></dd></div>
+          <div class="row"><dt>결과</dt><dd><b>대상</b>을 받았습니다. 서비스는 <a href="https://galaba.vercel.app" target="_blank" rel="noopener">galaba.vercel.app</a>에 <span class="nw">올라가 있습니다.</span></dd></div>
         </dl>
       </article>
     </div>
@@ -355,42 +407,46 @@
     <div class="wrap">
       <h2 class="sec-head" id="s02"><b>02</b> 논문</h2>
 
-      <article class="proj">
-        <h3 class="p-title">태스크 오프로딩 경량화 연구</h3>
-        <p class="p-meta">국민대 석사 연구 · 제1저자 · 2026.10 투고, 심사 중</p>
-        <p class="p-paper">「지식 증류를 이용한 태스크 오프로딩 에이전트의 4비트 양자화」 · 한국정보처리학회논문지: 소프트웨어 및 데이터 공학(KCI)</p>
-        <figure class="p-fig fig-box">
-          <div class="size" role="img" aria-label="모델 크기: 원래 12.68KB, 4비트로 줄인 뒤 2.52KB">
-            <div><span>원래 모델 <b>12.68KB</b></span><i style="width:100%"></i></div>
-            <div class="key"><span>4비트로 줄인 모델 <b>2.52KB</b></span><i style="width:19.9%"></i></div>
+      <article class="show">
+        <div class="show-head">
+          <h3 class="p-title">태스크 오프로딩 경량화 연구</h3>
+          <p class="p-meta">국민대 석사 연구 · 제1저자 · 2026.10 <span class="nw">투고, 심사 중</span></p>
+          <p class="p-paper">「지식 증류를 이용한 태스크 오프로딩 에이전트의 4비트 양자화」<span class="p-venue">한국정보처리학회논문지: 소프트웨어 및 데이터 공학(KCI)</span></p>
+        </div>
+        <figure class="show-pic pic">
+          <div class="size-fig" role="img" aria-label="모델 크기: 원래 12.68KB, 4비트로 줄인 뒤 2.52KB, 약 1/5">
+            <div class="num">1/5</div>
+            <p class="num-l">4비트로 줄인 모델 크기</p>
+            <div class="bar-l">원래 모델 <b>12.68KB</b></div><i></i>
+            <div class="bar-l key">4비트로 줄인 모델 <b>2.52KB</b></div><i class="s"></i>
           </div>
-          <figcaption>모델 크기 — 4비트로 줄여 약 1/5이 됐습니다.</figcaption>
         </figure>
-        <dl class="rows">
+        <dl class="show-body rows">
           <div class="row"><dt>한 일</dt><dd>태스크 오프로딩(작업을 기기에서 처리할지 서버로 보낼지 정하는 일)을 맡는 AI(강화학습 에이전트)를, 판단이 덜 흔들리게 하면서 4비트로 가볍게 줄였습니다.</dd></div>
-          <div class="row"><dt>결과</dt><dd>모델 크기를 12.68KB에서 2.52KB, 약 1/5로 줄였고, 같은 4비트로 줄이는 기존 방식(사후 양자화)보다 사용자 체감 품질(QoE)이 평균 3.8% 높았습니다.</dd></div>
+          <div class="row"><dt>결과</dt><dd>모델 크기를 12.68KB에서 2.52KB, <span class="nw"><b>약 1/5</b>로</span> 줄였고, 같은 4비트로 줄이는 기존 방식(사후 양자화)보다 사용자 체감 품질(QoE)이 <b>평균 3.8% 높았습니다.</b></dd></div>
         </dl>
       </article>
 
-      <article class="proj">
-        <h3 class="p-title">AI 에이전트 개발 도구 비교 연구</h3>
-        <p class="p-meta">국민대 4인 공동 연구 · 제2저자 · 2026.10 게재</p>
-        <p class="p-paper">「대화형 문서 QA에서 에이전트 오케스트레이션 구조에 따른 정확도와 운영 비용 비교」 · 한국IT서비스학회지 제25권 제5호</p>
-        <figure class="p-fig fig-box">
+      <article class="show flip">
+        <div class="show-head">
+          <h3 class="p-title">AI 에이전트 개발 도구 비교 연구</h3>
+          <p class="p-meta">국민대 4인 공동 연구 · 제2저자 · 2026.10 게재</p>
+          <p class="p-paper">「대화형 문서 QA에서 에이전트 오케스트레이션 구조에 따른 정확도와 운영 비용 비교」<span class="p-venue">한국IT서비스학회지 제25권 제5호</span></p>
+        </div>
+        <figure class="show-pic pic">
           <div class="cmp">
             <p>문서를 읽고 질문에 답하는 같은 AI 에이전트를</p>
-            <ol class="cmp-tools" role="list">
+            <ul class="cmp-tools" role="list">
               <li>LangChain</li>
               <li class="key">CrewAI<span>구현 · 실험 진행(120회)</span></li>
               <li>LangGraph</li>
-            </ol>
+            </ul>
             <p>세 가지 개발 도구로 각각 만들어, 같은 조건에서 정확도와 비용 비교</p>
           </div>
-          <figcaption>연구 구조 — 파란 칸이 제가 맡은 부분입니다.</figcaption>
         </figure>
-        <dl class="rows">
+        <dl class="show-body rows">
           <div class="row"><dt>한 일</dt><dd>세 도구 중 CrewAI로 에이전트를 만들고 실험(120회)을 돌렸습니다.</dd></div>
-          <div class="row"><dt>결과</dt><dd>2026 한국IT서비스학회 춘계학술대회(2026.05)에서 우수논문상을 받았습니다.</dd></div>
+          <div class="row"><dt>결과</dt><dd>2026 한국IT서비스학회 춘계학술대회(2026.05)에서 <b>우수논문상</b>을 받았습니다.</dd></div>
         </dl>
       </article>
     </div>
@@ -402,50 +458,55 @@
       <h2 class="sec-head" id="s03"><b>03</b> 경력 · 학력</h2>
 
       <div class="company">
-        <h3 class="co-title"><strong>주식회사 모디엠</strong> <span class="note"><span class="dot">· </span>AI 엔지니어(비전) · 2023.01 – 2025.11 · 2년 11개월</span></h3>
+        <h3 class="co-title">주식회사 모디엠</h3>
+        <p class="co-meta">AI 엔지니어(비전) · 2023.01 – 2025.11 · 2년 11개월</p>
       </div>
 
-      <div class="works">
-        <article class="work">
-          <h3 class="w-title"><strong>헬스케어 과제 · 소변 검사 패드 인식</strong> <span class="note"><span class="dot">· </span>YOLOv9 · AI 담당</span></h3>
-          <figure class="flow-fig">
-            <ol class="flow" role="list">
-              <li><b>사진 받기</b><span>회사 서버의 휴대폰 사진을 FastAPI로</span></li>
-              <li><b>전처리</b><span>ArUco 마커(OpenCV)로 측정판을 자르고 검은 측정 영역만 남기기</span></li>
-              <li class="key"><b>패드 찾기</b><span>이미지 인식 모델 YOLOv9</span></li>
-              <li><b>색 읽기</b><span>패드마다 색상값(RGB)</span></li>
-              <li><b>결과 보내기</b><span>다시 회사 서버로</span></li>
-            </ol>
-            <figcaption>휴대폰으로 찍은 소변 검사지에서 패드 색을 읽는 흐름 — 파란 칸이 AI 모델입니다.</figcaption>
-          </figure>
+      <article class="feature">
+        <h4 class="w-title"><span class="kicker">헬스케어 과제</span>소변 검사 패드 인식</h4>
+        <p class="w-note">YOLOv9 · AI 담당</p>
+        <figure class="flow-fig">
+          <ol class="flow" role="list">
+            <li><b>사진 받기</b><span>회사 서버의 휴대폰 사진을 FastAPI로</span></li>
+            <li><b>전처리</b><span><span class="nw">ArUco 마커(OpenCV)로</span> 측정판을 자르고 검은 측정 영역만 남기기</span></li>
+            <li class="key"><b>패드 찾기</b><span>이미지 인식 모델 YOLOv9</span></li>
+            <li><b>색 읽기</b><span>패드마다 색상값(RGB)</span></li>
+            <li><b>결과 보내기</b><span>다시 회사 서버로</span></li>
+          </ol>
+        </figure>
+        <dl class="rows">
+          <div class="row"><dt>한 일</dt><dd>위 흐름 전체를 만들었습니다. 안내대로 찍지 않은 사진도 읽히도록 전처리와 모델을 바꿔 가며 비교해 골랐습니다.</dd></div>
+          <div class="row"><dt>결과</dt><dd>규칙으로 찾던 패드를 이미지 인식으로 바꿨고, 실제 판매 중인 소변 검사 서비스에 쓰이고 있습니다.</dd></div>
+        </dl>
+      </article>
+
+      <ul class="works" role="list">
+        <li class="wcard">
+          <h4 class="w-title"><span class="kicker">국가과제</span>차량용 정보단말기 AI 노코딩 평가 시스템</h4>
+          <p class="w-note">YOLOv9 <span class="chip">특허 공개 2건 · 제1발명자</span></p>
           <dl class="rows">
-            <div class="row"><dt>한 일</dt><dd>위 흐름 전체를 만들었습니다. 안내대로 찍지 않은 사진도 읽히도록 전처리와 모델을 바꿔 가며 비교해 골랐습니다.</dd></div>
-            <div class="row"><dt>결과</dt><dd>규칙으로 찾던 패드를 이미지 인식으로 바꿨고, 실제 판매 중인 소변 검사 서비스에 쓰이고 있습니다.</dd></div>
+            <div class="row"><dt>한 일</dt><dd>카메라로 찍은 내비게이션 단말기 화면에서 버튼 같은 화면 요소(UI)를 찾는 모델의 성능을 높였습니다. 화면마다 잘 찾고 못 찾는 차이의 원인을 찾으려고 라벨링 방법·증강·전처리를 바꿔 가며 실험했습니다.</dd></div>
           </dl>
-        </article>
-        <article class="work">
-          <h3 class="w-title"><strong>국가과제 · 차량용 정보단말기 AI 노코딩 평가 시스템</strong> <span class="note"><span class="dot">· </span>YOLOv9 · 특허 공개 2건(제1발명자)</span></h3>
+        </li>
+        <li class="wcard">
+          <h4 class="w-title"><span class="kicker">국가과제</span>자율주행용 도로시설물 학습데이터 자동화 시스템</h4>
+          <p class="w-note">YOLOv7 <span class="chip">특허 등록 1건·공개 1건 · 발명자</span></p>
           <dl class="rows">
-            <div class="row"><dt>한 일</dt><dd>단말기 화면에서 버튼·글씨를 찾는 모델의 성능을 높이려고 라벨링 방법·증강·전처리를 바꿔 가며 실험했습니다.</dd></div>
+            <div class="row"><dt>한 일</dt><dd>데이터를 늘려(증강) 가며 도로시설물 탐지 모델을 목표 성능(mAP)까지 <span class="nw">학습·검증했고</span>, 등록 특허의 명세서를 썼습니다.</dd></div>
           </dl>
-        </article>
-        <article class="work">
-          <h3 class="w-title"><strong>국가과제 · 자율주행용 도로시설물 학습데이터 자동화 시스템</strong> <span class="note"><span class="dot">· </span>YOLOv7 · 특허 등록 1건·공개 1건(발명자)</span></h3>
-          <dl class="rows">
-            <div class="row"><dt>한 일</dt><dd>데이터를 늘려(증강) 가며 도로시설물 탐지 모델을 목표 성능(mAP)까지 학습·검증했고, 등록 특허의 명세서를 썼습니다.</dd></div>
-          </dl>
-        </article>
-        <article class="work">
-          <h3 class="w-title"><strong>사내 발표 · YOLOv11 파인튜닝</strong> <span class="note"><span class="dot">· </span>2025.09 · 공개 데이터 1,142장</span></h3>
+        </li>
+        <li class="wcard">
+          <h4 class="w-title"><span class="kicker">사내 발표</span>YOLOv11 파인튜닝</h4>
+          <p class="w-note">2025.09 · 공개 데이터 1,142장</p>
           <dl class="rows">
             <div class="row"><dt>한 일</dt><dd>모델 구조와 손실 함수·최적화 방법을 하나씩 바꿔 실험했습니다.</dd></div>
-            <div class="row"><dt>결과</dt><dd>탐지 정확도(mAP50) 0.896 → 0.941, 빠뜨리지 않고 찾은 비율(Recall) 0.834 → 0.891.</dd></div>
+            <div class="row"><dt>결과</dt><dd>탐지 정확도(mAP50) <span class="nw">0.896 → <b>0.941</b></span>, 빠뜨리지 않고 찾은 비율(Recall) <span class="nw">0.834 → <b>0.891</b></span>.</dd></div>
           </dl>
-        </article>
-      </div>
+        </li>
+      </ul>
 
-      <h3 class="group group-gap">학력 · 교육</h3>
-      <ul class="list">
+      <h3 class="group">학력 · 교육</h3>
+      <ul class="list" role="list">
         <li>
           <span class="date">2025.03 – 2027.02</span>
           <div class="what"><strong>국민대학교 소프트웨어융합대학원</strong> 인공지능전공 석사 <span class="note">(졸업 예정)</span></div>
@@ -466,11 +527,11 @@
   <section class="block" aria-labelledby="s04">
     <div class="wrap">
       <h2 class="sec-head" id="s04"><b>04</b> 수상</h2>
-      <ul class="list short">
-        <li><span class="date">2026.10</span><div class="what">대상&nbsp;<span class="note">— 국민 AI 빌더 챌린지 2026 (국민대 소프트웨어융합대학원 주최, DOJANG)</span></div></li>
-        <li><span class="date">2026.08</span><div class="what">Top100&nbsp;<span class="note">— 2026 인공지능 챔피언 (과학기술정보통신부 주최, TokToon 팀)</span></div></li>
-        <li><span class="date">2026.05</span><div class="what">우수논문상&nbsp;<span class="note">— 2026 한국IT서비스학회 춘계학술대회</span></div></li>
-        <li><span class="date">2025.09</span><div class="what">우수상&nbsp;<span class="note">— SW.AI 융합 Day 해커톤 (국민대 소프트웨어융합대학원 주최, 프론트엔드 담당)</span></div></li>
+      <ul class="awards" role="list">
+        <li class="award top"><span class="date">2026.10</span><strong>대상</strong><span class="note">국민 AI 빌더 챌린지 2026 (국민대 소프트웨어융합대학원 주최, DOJANG)</span></li>
+        <li class="award"><span class="date">2026.08</span><strong>Top100</strong><span class="note">2026 인공지능 챔피언 (과학기술정보통신부 주최, <span class="nw">TokToon 팀)</span></span></li>
+        <li class="award"><span class="date">2026.05</span><strong>우수논문상</strong><span class="note">2026 한국IT서비스학회 춘계학술대회</span></li>
+        <li class="award"><span class="date">2025.09</span><strong>우수상</strong><span class="note">SW.AI 융합 Day 해커톤 (국민대 소프트웨어융합대학원 주최, 프론트엔드 담당)</span></li>
       </ul>
     </div>
   </section>
@@ -479,9 +540,11 @@
 
 <footer class="end" id="contact">
   <div class="wrap">
-    <h2 class="sr-only">연락</h2>
-    <p class="last">AI 에이전트를 함께 만들고 연구할 사람이 필요하다면, 편하게 연락 주세요.</p>
-    <p class="links"><a href="https://github.com/heezzing" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.withbomai.com" target="_blank" rel="noopener">withbomai.com</a> · <a href="mailto:runterry@naver.com">runterry@naver.com</a></p>
+    <div class="end-box">
+      <h2 class="sr-only">연락</h2>
+      <p class="last">AI 에이전트를 함께 만들고 연구할 사람이 필요하다면, <span class="nw">편하게 연락 주세요.</span></p>
+      <p class="links"><a href="https://github.com/heezzing" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.withbomai.com" target="_blank" rel="noopener">withbomai.com</a> · <a href="mailto:runterry@naver.com">runterry@naver.com</a></p>
+    </div>
   </div>
 </footer>
 
@@ -510,7 +573,7 @@
     var mark = function (link) { links.forEach(function (a) { if (a === link) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); };
     /* 메뉴를 눌러 이동하는 동안은 누른 메뉴를 그대로 표시한다(맨 아래 짧은 섹션에서 '연락'으로 바뀌지 않게). 사용자가 직접 스크롤하면 다시 위치를 따른다 */
     var pinned = false;
-    links.forEach(function (a) { a.addEventListener('click', function () { pinned = true; mark(a); }); });
+    document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return; pinned = links.indexOf(a) > -1; if (pinned) mark(a); else requestAnimationFrame(update); });
     ['wheel', 'touchstart', 'keydown'].forEach(function (t) { addEventListener(t, function () { pinned = false; }, { passive: true }); });
     var update = function () {
       if (pinned) return;

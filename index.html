@@ -206,6 +206,11 @@
   .end-box { padding: 64px 48px; border-radius: 32px; background: radial-gradient(120% 140% at 85% 0%, #dfe8f8 0%, #eef3fb 50%, #f7f9fc 100%); text-align: center; }
   .end p.last { margin: 0 0 20px; font-size: 32px; line-height: 1.4; font-weight: 800; color: var(--ink); letter-spacing: -0.025em; }
   .end .links { margin: 0; }
+  /* 연락 상자 안 '하고 싶은 일': 첫 화면의 개발/연구 두 줄과 짝을 이룬다. 상자는 가운데, 줄은 왼쪽 맞춤 */
+  .wish { display: inline-block; max-width: 100%; margin: 0 0 36px; padding: 0 0 32px; border-bottom: 1px solid rgba(47,90,168,.18); text-align: left; }
+  .wish-k { margin: 0 0 12px; font-size: 14px; font-weight: 700; color: var(--accent); letter-spacing: .04em; text-align: center; }
+  .wish .intro-line { font-size: 19px; line-height: 1.6; font-weight: 600; color: var(--ink); }
+  .wish .intro-line + .intro-line { margin-top: 8px; }
 
   /* 노트북 작은 화면 */
   @media (max-width: 1180px) {
@@ -256,6 +261,8 @@
     .end { padding: 96px 0 64px; }
     .end-box { padding: 48px 24px; }
     .end p.last { font-size: 24px; }
+    .wish { margin-bottom: 28px; padding-bottom: 26px; }
+    .wish .intro-line { font-size: 16px; }
   }
 
   /* 휴대폰 */
@@ -551,6 +558,11 @@
   <div class="wrap">
     <div class="end-box">
       <h2 class="sr-only">연락</h2>
+      <div class="wish">
+        <p class="wish-k">하고 싶은 일</p>
+        <p class="intro-line"><b class="tag">개발</b><span>실무에서 AI 역량을 더 키우고 싶습니다.</span></p>
+        <p class="intro-line"><b class="tag">연구</b><span>현업과 함께 연구를 이어 가며, 결과를 논문으로 내고 싶습니다.</span></p>
+      </div>
       <p class="last">AI 에이전트를 함께 만들고 연구할 사람이 필요하다면, <span class="nw">편하게 연락 주세요.</span></p>
       <p class="links"><a href="https://github.com/heezzing" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.withbomai.com" target="_blank" rel="noopener">withbomai.com</a> · <a href="mailto:runterry@naver.com">runterry@naver.com</a></p>
     </div>

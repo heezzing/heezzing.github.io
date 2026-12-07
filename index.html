@@ -261,6 +261,12 @@
 
   /* 휴대폰 */
   @media (max-width: 600px) {
+    /* 휴대폰: 첫 화면의 겹친 캡처 두 장은 너무 작아 깨져 보여서 숨긴다. 봄 화면은 바로 아래 01에서 크게 본다 */
+    .stage { display: none !important; }
+    .hero-grid { gap: 0; }
+    .who-edu { display: block; }
+    .who-edu .dot { display: none; }
+    .tools b { display: block; margin: 0 0 2px; }
     .topnav-in { grid-template-columns: 1fr; justify-items: center; }
     .topnav .brand { display: none; }
     .topnav .menu { font-size: 16px; gap: 2px; }
@@ -325,7 +331,7 @@
 <header class="hero">
   <div class="wrap hero-grid">
     <div>
-      <p class="who" id="hero-name"><b>김희경</b> · AI 엔지니어 · <span class="nw">국민대 AI 석사(2027.02 졸업 예정)</span></p>
+      <p class="who" id="hero-name"><b>김희경</b> · AI 엔지니어<span class="who-edu"><span class="dot"> · </span><span class="nw">국민대 AI 석사(2027.02 졸업 예정)</span></span></p>
       <h1 class="claim"><span class="nw">AI 에이전트</span> <em class="nw">개발과 연구.</em></h1>
       <div class="intro">
         <p class="intro-line"><b class="tag">개발</b><span>사내 문서로 답하는 AI 에이전트 '봄'을 만들어 배포했습니다.</span></p>
@@ -344,7 +350,6 @@
       <figure class="frame st-main">
         <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>withbomai.com</span></div>
         <picture>
-          <source media="(max-width: 600px)" srcset="assets/bom_main_m.jpg" width="900" height="630">
           <img src="assets/bom_main.jpg" width="1600" height="700" alt="봄 메인 화면: 사내 문서로 답하는 에이전트 목록과 질문 입력창">
         </picture>
       </figure>
@@ -372,7 +377,6 @@
           <div class="frame">
             <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>withbomai.com</span></div>
             <picture>
-              <source media="(max-width: 600px)" srcset="assets/bom_main_m.jpg" width="900" height="630">
               <img src="assets/bom_main.jpg" width="1600" height="700" alt="봄 메인 화면: 내가 만든 에이전트(사내·학사 규정 도우미) 목록과 '무엇이 궁금하신가요?' 질문 입력창이 있는 모습" loading="lazy">
             </picture>
           </div>

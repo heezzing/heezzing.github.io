@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>김희경 · AI 엔지니어</title>
+<meta name="description" content="AI 에이전트 개발과 연구. 에이전트 '봄'을 만들어 배포했고, AI 에이전트 개발 도구 비교 논문(우수논문상)과 태스크 오프로딩 경량화 논문(심사 중)을 쓴 AI 엔지니어 김희경의 포트폴리오입니다.">
+<meta name="author" content="김희경">
+
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="김희경 · AI 엔지니어">
+<meta property="og:description" content="AI 에이전트 개발과 연구. 사내 문서 에이전트 '봄' 배포, AI 에이전트 개발 도구 비교 논문(우수논문상), 태스크 오프로딩 경량화 논문(심사 중).">
+<meta property="og:url" content="https://heezzing.github.io/">
+<meta property="og:image" content="https://heezzing.github.io/assets/og.png">
+<link rel="canonical" href="https://heezzing.github.io/">
+
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="김희경 포트폴리오 첫 화면: AI 에이전트 개발과 연구.">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTIiIGZpbGw9IiMyZjVhYTgiLz48dGV4dCB4PSIzMiIgeT0iNDUiIGZvbnQtc2l6ZT0iMzgiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmYiIGZvbnQtZmFtaWx5PSJBcHBsZSBTRCBHb3RoaWMgTmVvLE1hbGd1biBHb3RoaWMsc2Fucy1zZXJpZiI+6rmAPC90ZXh0Pjwvc3ZnPg==">
+
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<style>
+  :root {
+    --ink: #16181d;
+    --body: #3a3f47;
+    --muted: #6b717b;
+    --line: #e4e6ea;
+    --accent: #2f5aa8;
+    --bg: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--body);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", "Noto Sans KR", sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  img { display: block; max-width: 100%; height: auto; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 40px; }
+  .nw { white-space: nowrap; }
+
+  /* 첫 화면 */
+  .hero { padding: 72px 0 52px; }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 56px; align-items: center; }
+  .name { margin: 0 0 4px; font-size: 24px; line-height: 1.4; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; }
+  .label { font-size: 15px; color: var(--body); margin: 0 0 22px; }
+  .claim {
+    margin: 0 0 24px;
+    font-size: 44px; line-height: 1.32; font-weight: 800; color: var(--ink);
+    letter-spacing: -0.025em;
+  }
+  .claim em { font-style: normal; color: var(--accent); }
+  .intro { margin: 0 0 22px; max-width: 34em; }
+  .links { margin: 0; font-size: 16px; color: var(--muted); }
+
+  .shot { margin: 0; }
+  .shot img { width: 100%; border: 1px solid var(--line); background: #fafafa; }
+  .shot figcaption { margin-top: 10px; font-size: 14px; line-height: 1.6; color: var(--muted); }
+
+  /* 본문 공통 */
+  section.block { padding: 88px 0 0; }
+  .sec-head { margin: 0 0 36px; font-size: 15px; line-height: 1.7; font-weight: 600; color: var(--muted); letter-spacing: 0.01em; }
+  .sec-head b { color: var(--ink); font-weight: 700; margin-right: 4px; }
+
+  /* 라벨 | 글 두 칸 줄 (프로젝트·논문·경력 카드 공통: 라벨이 늘 같은 열에 선다) */
+  .rows { margin: 0; }
+  .row { display: grid; grid-template-columns: 60px 1fr; gap: 16px; padding: 6px 0; }
+  .row dt { font-size: 15px; font-weight: 600; color: var(--muted); padding-top: 1px; }
+  .row dd { margin: 0; }
+
+
+  /* 프로젝트·논문·경력 카드 */
+  .works { max-width: 46em; }
+  .work { margin: 0 0 40px; }
+  .work:last-child { margin-bottom: 0; }
+  .work p { margin: 0; }
+  /* 03 소변 검사: 흐름 그림 (사진 대신) */
+  .flow-fig { margin: 20px 0 0; max-width: 46em; }
+  .flow { list-style: none; margin: 0; padding: 0; display: flex; align-items: stretch; }
+  .flow li { flex: 1 1 0; position: relative; padding: 10px 12px; border: 1px solid var(--line); background: #fafafa; }
+  .flow li + li { margin-left: 22px; }
+  .flow li + li::before { content: "→"; content: "→" / ""; position: absolute; left: -18px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 14px; }
+  .flow b { display: block; font-size: 15px; font-weight: 700; color: var(--ink); }
+  .flow span { display: block; margin-top: 2px; font-size: 13px; line-height: 1.5; color: var(--body); }
+  .flow li.key { border-color: var(--accent); background: #f2f5fb; }
+  .flow li.key b { color: var(--accent); }
+  .flow-fig figcaption { margin-top: 10px; font-size: 14px; line-height: 1.6; color: var(--muted); }
+  @media (max-width: 860px) {
+    .flow { flex-direction: column; }
+    .flow li { display: flex; gap: 10px; align-items: baseline; }
+    .flow li + li { margin-left: 0; margin-top: 24px; }
+    .flow li + li::before { content: "↓"; content: "↓" / ""; left: 50%; top: -20px; transform: translateX(-50%); line-height: 1; }
+    .flow b { flex: 0 0 5.5em; }
+    .flow span { margin-top: 0; }
+    .flow-fig figcaption { font-size: 13px; }
+  }
+  .w-title { margin: 0; font-size: 17px; line-height: 1.7; font-weight: 400; color: var(--ink); }
+  .w-title strong { font-size: 19px; font-weight: 700; }
+  .w-title .note { font-size: 15px; }
+  .work .w-def { margin: 2px 0 6px; }
+  .work .flow-fig { margin: 14px 0 16px; }
+  /* 03 회사 머리말 */
+  .company { margin: 0 0 32px; max-width: 46em; }
+  .co-title { margin: 0; font-size: 17px; line-height: 1.7; font-weight: 400; color: var(--ink); }
+  .co-title strong { font-size: 19px; font-weight: 700; }
+  .co-title .note { font-size: 15px; }
+
+  /* 03 경력·학력, 04 목록 */
+  .list { list-style: none; margin: 0; padding: 0; }
+  .list > li { display: grid; grid-template-columns: 190px 1fr; gap: 24px; padding: 8px 0; }
+  .list > li + li { margin-top: 6px; }
+  .date { font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 1px; }
+  .what { color: var(--ink); }
+  .what strong { font-weight: 700; }
+  .what ul { margin: 8px 0 0; padding-left: 1.1em; color: var(--body); }
+  .what ul li { margin: 2px 0; }
+  .note { color: var(--muted); }
+  .group { margin: 0 0 12px; font-size: 17px; line-height: 1.7; font-weight: 700; color: var(--ink); }
+  .group .note { font-weight: 400; font-size: 15px; }
+  .group-gap { margin-top: 44px; }
+  .list.short > li { grid-template-columns: 110px 1fr; }
+
+  /* 마무리 */
+  .end { padding: 112px 0 96px; }
+  .end p.last { margin: 0 0 16px; font-size: 26px; line-height: 1.45; font-weight: 700; color: var(--ink); letter-spacing: -0.015em; }
+
+  /* 중간 폭(노트북 작은 화면·태블릿 가로): 주장 문장이 왼쪽 칸에 들어가게 */
+  @media (max-width: 1180px) {
+    .hero-grid { gap: 40px; }
+    .claim { font-size: 36px; }
+    /* 이 폭에서는 오른쪽 칸이 좁아 질문과 첫 답만 자른 그림을 쓴다(글자가 작아지지 않게) */
+  }
+
+  /* 휴대폰·태블릿 세로 */
+  @media (max-width: 860px) {
+    .wrap { padding: 0 20px; }
+    .hero { padding: 36px 0 36px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+    .name { font-size: 22px; }
+    .claim { font-size: 30px; line-height: 1.38; }
+    /* 그림을 화면 끝까지 붙여 글자를 키운다 */
+    .hero .shot { margin: 0 -20px; }
+    .shot img { border-left: 0; border-right: 0; }
+    .hero .shot figcaption { padding: 0 20px; }
+    section.block { padding-top: 64px; }
+    .sec-head { margin-bottom: 24px; }
+    .work { margin-bottom: 32px; }
+    .w-title .note, .co-title .note { display: block; }
+    .w-title .dot, .co-title .dot { display: none; }
+    .list > li, .list.short > li { grid-template-columns: 1fr; gap: 0; padding: 6px 0; }
+    .row { grid-template-columns: 56px 1fr; gap: 10px; }
+    .end { padding: 80px 0 64px; }
+    .end p.last { font-size: 22px; }
+  }
+  /* 아주 좁은 휴대폰(320px대): 주장 문장 셋째 줄이 가로로 넘치지 않게 */
+  @media (max-width: 374px) {
+    .claim { font-size: 27px; }
+  }
+
+  /* 첫 화면 오른쪽 칸 */
+  .side { border-top: 2px solid var(--ink); padding-top: 18px; }
+  .side-h { margin: 0 0 14px; font-size: 15px; font-weight: 700; color: var(--ink); letter-spacing: 0.01em; }
+  /* 합친안 a: 한눈에 보기 표 하나 (만든 것 5줄 포함) */
+  .glance { margin: 0; }
+  .glance > div { display: grid; grid-template-columns: 76px 1fr; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+  .glance > div:last-child { border-bottom: 0; }
+  .glance dt { font-size: 15px; font-weight: 600; color: var(--muted); padding-top: 1px; }
+  .glance dd { margin: 0; color: var(--ink); }
+  .glance .note { font-size: 15px; }
+  .made { list-style: none; margin: 0; padding: 0; }
+  .made li { padding-left: 0; }
+  .made li + li { margin-top: 4px; }
+  .made b { font-weight: 600; }
+  .made .r { color: var(--body); }
+  /* 휴대폰: 이름 줄 / 결과 줄로 나눠 "— 특허 / 등록…"처럼 끊기지 않게 */
+  @media (max-width: 860px) {
+    .made li + li { margin-top: 8px; }
+    .made .r { display: block; font-size: 15px; line-height: 1.55; }
+    .made .dash { display: none; }
+  }
+
+  /* 시안 4: 두 상자 내용을 한 표로 */
+  .made li + li { margin-top: 10px !important; }
+  .made b { display: block; font-weight: 600; color: var(--ink); }
+  .made .r { display: block; font-size: 15px; line-height: 1.55; color: var(--body); }
+  .glance > div { padding: 12px 0; }
+
+  /* 위쪽 바로가기 메뉴 */
+  html { scroll-padding-top: 76px; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  .topnav { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid var(--line); }
+  /* 가운데 메뉴: 양옆 칸을 같은 너비로 두어 메뉴가 화면 정가운데에 온다 */
+  .topnav-in { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 64px; }
+  .topnav a { text-decoration: none; color: var(--ink); }
+  .topnav .brand { justify-self: start; font-weight: 700; font-size: 17px; }
+  .topnav .menu { display: flex; gap: 6px; font-size: 17px; font-weight: 600; white-space: nowrap; }
+  .topnav .menu a { padding: 8px 16px; border-radius: 999px; color: var(--ink); transition: background-color .15s, color .15s; }
+  .topnav .menu a:hover { background: #f2f5fb; color: var(--accent); }
+  .topnav .menu a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .topnav .menu a[aria-current="true"] { background: #e6ecf7; color: var(--accent); }
+  .hero { padding-top: 48px; }
+  @media (max-width: 860px) {
+    html { scroll-padding-top: 66px; }
+    .topnav-in { height: 56px; }
+    .topnav .menu { gap: 2px; font-size: 15px; }
+    .topnav .menu a { padding: 8px 11px; }
+    .hero { padding-top: 28px; }
+  }
+  /* 휴대폰: 이름은 빼서 메뉴 다섯을 정가운데에 둔다 */
+  @media (max-width: 600px) {
+    .topnav-in { grid-template-columns: 1fr; justify-items: center; }
+    .topnav .brand { display: none; }
+    .topnav .menu { font-size: 16px; gap: 2px; }
+    .topnav .menu a { padding: 8px 12px; }
+  }
+  @media (max-width: 370px) { .topnav .menu a { padding: 8px 9px; } }
+  @media (prefers-reduced-motion: reduce) { .topnav .menu a { transition: none; } }
+  .what .what-lead { margin: 6px 0 0; color: var(--body); }
+  /* 이름이 첫 화면에 보이는 동안은 위 메뉴의 이름을 숨겨 두 번 보이지 않게 한다. 스크립트가 안 돌면 그냥 보인다 */
+  .topnav .brand { transition: opacity .2s, visibility .2s; }
+  .js-brand .topnav .brand { opacity: 0; visibility: hidden; pointer-events: none; }
+  .js-brand.scrolled .topnav .brand { opacity: 1; visibility: visible; pointer-events: auto; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+  @media (prefers-reduced-motion: reduce) { .topnav .brand { transition: none; } }
+  /* 첫 화면 소개: 개발 / 연구 두 줄 */
+  .intro-line { display: grid; grid-template-columns: 2.6em 1fr; gap: 8px; margin: 0; }
+  .intro-line + .intro-line { margin-top: 6px; }
+  .intro-line .tag { font-weight: 700; color: var(--accent); }
+  /* 한눈에 보기 '하는 일' 두 줄 */
+  .do { display: block; }
+  .do + .do { margin-top: 2px; }
+  .do b { display: inline-block; min-width: 2.6em; font-weight: 700; color: var(--accent); }
+  /* 프로젝트·논문 카드 기준: 제목 → 소속·기간 → 그림 → 한 일·결과 */
+  .proj { max-width: 760px; }
+  .proj + .proj { margin-top: 80px; }
+  .p-title { margin: 0; font-size: 24px; line-height: 1.4; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .p-meta { margin: 6px 0 0; font-size: 15px; color: var(--muted); }
+  .p-paper { margin: 2px 0 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
+  .p-fig { margin: 18px 0 20px; }
+  .proj .rows { max-width: 46em; }
+  .fig-box figcaption { margin-top: 10px; font-size: 14px; line-height: 1.6; color: var(--muted); }
+  .size { display: grid; gap: 12px; padding: 18px; border: 1px solid var(--line); background: #fafafa; }
+  .size > div { display: grid; grid-template-columns: 11em 1fr; align-items: center; gap: 12px; font-size: 14px; color: var(--body); }
+  .size b { color: var(--ink); }
+  .size i { display: block; height: 18px; background: #c9ced6; }
+  .size .key b { color: var(--accent); }
+  .size .key i { background: var(--accent); }
+  .cmp { padding: 18px; border: 1px solid var(--line); background: #fafafa; text-align: center; font-size: 14px; }
+  .cmp p { margin: 0; color: var(--body); }
+  .cmp-tools { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0; padding: 0; }
+  .cmp-tools li { padding: 10px 6px; border: 1px solid var(--line); background: #fff; font-size: 15px; font-weight: 700; color: var(--ink); }
+  .cmp-tools li.key { border-color: var(--accent); background: #f2f5fb; color: var(--accent); }
+  .cmp-tools li span { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--body); }
+  @media (max-width: 600px) {
+    .proj + .proj { margin-top: 60px; }
+    .p-title { font-size: 21px; }
+    .proj .shot { margin-left: -20px; margin-right: -20px; }
+    .proj .shot img { border-left: 0; border-right: 0; }
+    .proj .shot figcaption { padding: 0 20px; font-size: 13px; }
+    .size > div { grid-template-columns: 1fr; gap: 4px; }
+  }
+</style>
+</head>
+<body id="top">
+<nav class="topnav" aria-label="바로가기">
+  <div class="wrap topnav-in">
+    <a class="brand" href="#top" aria-label="김희경, 맨 위로">김희경</a>
+    <span class="menu"><a href="#s01">프로젝트</a><a href="#s02">논문</a><a href="#s03">경력</a><a href="#s04">수상</a><a href="#contact">연락</a></span>
+  </div>
+</nav>
+
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="name" id="hero-name">김희경</p>
+      <p class="label">AI 엔지니어</p>
+      <h1 class="claim"><span class="nw">AI 에이전트</span> <span class="nw"><em>개발과 연구.</em></span></h1>
+      <div class="intro">
+        <p class="intro-line"><b class="tag">개발</b><span>사내 문서로 답하는 AI 에이전트 '봄'을 만들어 배포했습니다.</span></p>
+        <p class="intro-line"><b class="tag">연구</b><span>태스크 오프로딩 경량화 논문(심사 중)과 AI 에이전트 개발 도구 비교 논문(우수논문상)을 썼습니다.</span></p>
+      </div>
+      <p class="links"><a href="https://github.com/heezzing" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.withbomai.com" target="_blank" rel="noopener">withbomai.com</a></p>
+    </div>
+    <aside class="side" aria-label="한눈에 보기">
+      <p class="side-h">한눈에 보기</p>
+      <dl class="glance">
+        <div><dt>하는 일</dt><dd><span class="do"><b>개발</b>AI 에이전트(도구 호출·문서 검색), 이미지 인식 모델 학습</span><span class="do"><b>논문</b>태스크 오프로딩 경량화, AI 에이전트 개발 도구 비교</span></dd></div>
+        <div><dt>최근</dt><dd>
+          <ul class="made">
+            <li><b>봄 — 사내 문서로 답하는 AI 도우미</b> <span class="r">국민대 졸업 프로젝트 · 진행 중 · <span class="nw">withbomai.com 배포</span></span></li>
+            <li><b>태스크 오프로딩 경량화 연구</b> <span class="r">제1저자 · <span class="nw">KCI 투고, 심사 중</span></span></li>
+          </ul>
+        </dd></div>
+        <div><dt>수상</dt><dd>국민 AI 빌더 챌린지 대상 · <span class="nw">학회 우수논문상</span> <span class="note nw">외 2건</span></dd></div>
+        <div><dt>경력</dt><dd>모디엠 AI 엔지니어(비전) · <span class="nw">2년 11개월</span> <span class="note nw">· 특허 등록 1건·공개 3건</span></dd></div>
+        <div><dt>학력</dt><dd>국민대 AI 석사 <span class="note nw">(2027.02 졸업 예정)</span></dd></div>
+        <div><dt>쓰는 도구</dt><dd>Claude Code · LangGraph · RAG · FastAPI · GCP</dd></div>
+      </dl>
+    </aside>
+  </div>
+</header>
+
+<main>
+  
+  <section class="block" aria-labelledby="s01">
+    <div class="wrap">
+      <h2 class="sec-head" id="s01"><b>01</b> 프로젝트</h2>
+      <article class="proj">
+        <h3 class="p-title">봄 — 사내 문서로 답하는 AI 도우미</h3>
+        <p class="p-meta">국민대 졸업 프로젝트(개인) · 2026.09 – 진행 중</p>
+        <figure class="shot p-fig">
+          <picture>
+            <source media="(max-width: 600px)" srcset="assets/bom_main_m.jpg" width="900" height="630">
+            <img src="assets/bom_main.jpg" width="1600" height="700" alt="봄 메인 화면: 내가 만든 에이전트(사내·학사 규정 도우미) 목록과 '무엇이 궁금하신가요?' 질문 입력창이 있는 모습" loading="lazy">
+          </picture>
+          <figcaption>봄 메인 화면 — 규정 문서를 올리면 그 문서로 답하는 에이전트가 생기고, <span class="nw">여기서 골라 질문합니다.</span> <span class="nw">(메일 주소는 가림)</span></figcaption>
+        </figure>
+        <dl class="rows">
+          <div class="row"><dt>한 일</dt><dd>기획·설계와 판단은 제가 하고, 코드 작성은 코딩 에이전트(Claude Code)에 맡겨 서버, 문서 검색(RAG), 화면, 클라우드 배포까지 만들었습니다.</dd></div>
+          <div class="row"><dt>결과</dt><dd><a href="https://www.withbomai.com" target="_blank" rel="noopener">withbomai.com</a>에 배포했습니다.</dd></div>
+        </dl>
+      </article>
+
+      <article class="proj">
+        <h3 class="p-title">DOJANG — 유학생 AI 행정비서</h3>
+        <p class="p-meta">국민 AI 빌더 챌린지 2026 · 5인 팀 · 2026.10</p>
+        <figure class="shot p-fig">
+          <img src="assets/dojang_main.jpg" width="1400" height="824" alt="DOJANG 첫 화면: 유학생 대시보드에 비자 기한·건강보험·졸업 요건 진행률·인턴십이 카드로 정리된 모습" loading="lazy">
+          <figcaption>DOJANG 첫 화면 — 유학생이 비자·보험·졸업 요건을 한 화면에서 보고, <span class="nw">모르는 건 모국어로 AI에게 묻습니다.</span> <span class="nw">(학생 이름은 가림)</span></figcaption>
+        </figure>
+        <dl class="rows">
+          <div class="row"><dt>한 일</dt><dd>질문에 맞는 도구를 골라 쓰는 AI 중심부(AI 오케스트레이터)와 규정 검색, 서버와 화면을 맡았습니다.</dd></div>
+          <div class="row"><dt>결과</dt><dd>대상을 받았습니다. 서비스는 <a href="https://galaba.vercel.app" target="_blank" rel="noopener">galaba.vercel.app</a>에 <span class="nw">올라가 있습니다.</span></dd></div>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  
+  <section class="block" aria-labelledby="s02">
+    <div class="wrap">
+      <h2 class="sec-head" id="s02"><b>02</b> 논문</h2>
+
+      <article class="proj">
+        <h3 class="p-title">태스크 오프로딩 경량화 연구</h3>
+        <p class="p-meta">국민대 석사 연구 · 제1저자 · 2026.10 투고, 심사 중</p>
+        <p class="p-paper">「지식 증류를 이용한 태스크 오프로딩 에이전트의 4비트 양자화」 · 한국정보처리학회논문지: 소프트웨어 및 데이터 공학(KCI)</p>
+        <figure class="p-fig fig-box">
+          <div class="size" role="img" aria-label="모델 크기: 원래 12.68KB, 4비트로 줄인 뒤 2.52KB">
+            <div><span>원래 모델 <b>12.68KB</b></span><i style="width:100%"></i></div>
+            <div class="key"><span>4비트로 줄인 모델 <b>2.52KB</b></span><i style="width:19.9%"></i></div>
+          </div>
+          <figcaption>모델 크기 — 4비트로 줄여 약 1/5이 됐습니다.</figcaption>
+        </figure>
+        <dl class="rows">
+          <div class="row"><dt>한 일</dt><dd>태스크 오프로딩(작업을 기기에서 처리할지 서버로 보낼지 정하는 일)을 맡는 AI(강화학습 에이전트)를, 판단이 덜 흔들리게 하면서 4비트로 가볍게 줄였습니다.</dd></div>
+          <div class="row"><dt>결과</dt><dd>모델 크기를 12.68KB에서 2.52KB, 약 1/5로 줄였고, 같은 4비트로 줄이는 기존 방식(사후 양자화)보다 사용자 체감 품질(QoE)이 평균 3.8% 높았습니다.</dd></div>
+        </dl>
+      </article>
+
+      <article class="proj">
+        <h3 class="p-title">AI 에이전트 개발 도구 비교 연구</h3>
+        <p class="p-meta">국민대 4인 공동 연구 · 제2저자 · 2026.10 게재</p>
+        <p class="p-paper">「대화형 문서 QA에서 에이전트 오케스트레이션 구조에 따른 정확도와 운영 비용 비교」 · 한국IT서비스학회지 제25권 제5호</p>
+        <figure class="p-fig fig-box">
+          <div class="cmp">
+            <p>문서를 읽고 질문에 답하는 같은 AI 에이전트를</p>
+            <ol class="cmp-tools" role="list">
+              <li>LangChain</li>
+              <li class="key">CrewAI<span>구현 · 실험 진행(120회)</span></li>
+              <li>LangGraph</li>
+            </ol>
+            <p>세 가지 개발 도구로 각각 만들어, 같은 조건에서 정확도와 비용 비교</p>
+          </div>
+          <figcaption>연구 구조 — 파란 칸이 제가 맡은 부분입니다.</figcaption>
+        </figure>
+        <dl class="rows">
+          <div class="row"><dt>한 일</dt><dd>세 도구 중 CrewAI로 에이전트를 만들고 실험(120회)을 돌렸습니다.</dd></div>
+          <div class="row"><dt>결과</dt><dd>2026 한국IT서비스학회 춘계학술대회(2026.05)에서 우수논문상을 받았습니다.</dd></div>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  
+  <section class="block" aria-labelledby="s03">
+    <div class="wrap">
+      <h2 class="sec-head" id="s03"><b>03</b> 경력 · 학력</h2>
+
+      <div class="company">
+        <h3 class="co-title"><strong>주식회사 모디엠</strong> <span class="note"><span class="dot">· </span>AI 엔지니어(비전) · 2023.01 – 2025.11 · 2년 11개월</span></h3>
+      </div>
+
+      <div class="works">
+        <article class="work">
+          <h3 class="w-title"><strong>헬스케어 과제 · 소변 검사 패드 인식</strong> <span class="note"><span class="dot">· </span>YOLOv9 · AI 담당</span></h3>
+          <figure class="flow-fig">
+            <ol class="flow" role="list">
+              <li><b>사진 받기</b><span>회사 서버의 휴대폰 사진을 FastAPI로</span></li>
+              <li><b>전처리</b><span>ArUco 마커(OpenCV)로 측정판을 자르고 검은 측정 영역만 남기기</span></li>
+              <li class="key"><b>패드 찾기</b><span>이미지 인식 모델 YOLOv9</span></li>
+              <li><b>색 읽기</b><span>패드마다 색상값(RGB)</span></li>
+              <li><b>결과 보내기</b><span>다시 회사 서버로</span></li>
+            </ol>
+            <figcaption>휴대폰으로 찍은 소변 검사지에서 패드 색을 읽는 흐름 — 파란 칸이 AI 모델입니다.</figcaption>
+          </figure>
+          <dl class="rows">
+            <div class="row"><dt>한 일</dt><dd>위 흐름 전체를 만들었습니다. 안내대로 찍지 않은 사진도 읽히도록 전처리와 모델을 바꿔 가며 비교해 골랐습니다.</dd></div>
+            <div class="row"><dt>결과</dt><dd>규칙으로 찾던 패드를 이미지 인식으로 바꿨고, 실제 판매 중인 소변 검사 서비스에 쓰이고 있습니다.</dd></div>
+          </dl>
+        </article>
+        <article class="work">
+          <h3 class="w-title"><strong>국가과제 · 차량용 정보단말기 AI 노코딩 평가 시스템</strong> <span class="note"><span class="dot">· </span>YOLOv9 · 특허 공개 2건(제1발명자)</span></h3>
+          <dl class="rows">
+            <div class="row"><dt>한 일</dt><dd>단말기 화면에서 버튼·글씨를 찾는 모델의 성능을 높이려고 라벨링 방법·증강·전처리를 바꿔 가며 실험했습니다.</dd></div>
+          </dl>
+        </article>
+        <article class="work">
+          <h3 class="w-title"><strong>국가과제 · 자율주행용 도로시설물 학습데이터 자동화 시스템</strong> <span class="note"><span class="dot">· </span>YOLOv7 · 특허 등록 1건·공개 1건(발명자)</span></h3>
+          <dl class="rows">
+            <div class="row"><dt>한 일</dt><dd>데이터를 늘려(증강) 가며 도로시설물 탐지 모델을 목표 성능(mAP)까지 학습·검증했고, 등록 특허의 명세서를 썼습니다.</dd></div>
+          </dl>
+        </article>
+        <article class="work">
+          <h3 class="w-title"><strong>사내 발표 · YOLOv11 파인튜닝</strong> <span class="note"><span class="dot">· </span>2025.09 · 공개 데이터 1,142장</span></h3>
+          <dl class="rows">
+            <div class="row"><dt>한 일</dt><dd>모델 구조와 손실 함수·최적화 방법을 하나씩 바꿔 실험했습니다.</dd></div>
+            <div class="row"><dt>결과</dt><dd>탐지 정확도(mAP50) 0.896 → 0.941, 빠뜨리지 않고 찾은 비율(Recall) 0.834 → 0.891.</dd></div>
+          </dl>
+        </article>
+      </div>
+
+      <h3 class="group group-gap">학력 · 교육</h3>
+      <ul class="list">
+        <li>
+          <span class="date">2025.03 – 2027.02</span>
+          <div class="what"><strong>국민대학교 소프트웨어융합대학원</strong> 인공지능전공 석사 <span class="note">(졸업 예정)</span></div>
+        </li>
+        <li>
+          <span class="date">2022.01 – 2022.08</span>
+          <div class="what"><strong>코드스테이츠</strong> AI 부트캠프</div>
+        </li>
+        <li>
+          <span class="date">2010.03 – 2014.02</span>
+          <div class="what"><strong>부산가톨릭대학교</strong> 컴퓨터공학과 학사</div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  
+  <section class="block" aria-labelledby="s04">
+    <div class="wrap">
+      <h2 class="sec-head" id="s04"><b>04</b> 수상</h2>
+      <ul class="list short">
+        <li><span class="date">2026.10</span><div class="what">대상&nbsp;<span class="note">— 국민 AI 빌더 챌린지 2026 (국민대 소프트웨어융합대학원 주최, DOJANG)</span></div></li>
+        <li><span class="date">2026.08</span><div class="what">Top100&nbsp;<span class="note">— 2026 인공지능 챔피언 (과학기술정보통신부 주최, TokToon 팀)</span></div></li>
+        <li><span class="date">2026.05</span><div class="what">우수논문상&nbsp;<span class="note">— 2026 한국IT서비스학회 춘계학술대회</span></div></li>
+        <li><span class="date">2025.09</span><div class="what">우수상&nbsp;<span class="note">— SW.AI 융합 Day 해커톤 (국민대 소프트웨어융합대학원 주최, 프론트엔드 담당)</span></div></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+
+<footer class="end" id="contact">
+  <div class="wrap">
+    <h2 class="sr-only">연락</h2>
+    <p class="last">AI 에이전트를 함께 만들고 연구할 사람이 필요하다면, 편하게 연락 주세요.</p>
+    <p class="links"><a href="https://github.com/heezzing" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.withbomai.com" target="_blank" rel="noopener">withbomai.com</a> · <a href="mailto:runterry@naver.com">runterry@naver.com</a></p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var name = document.getElementById('hero-name');
+    if (!name || !('IntersectionObserver' in window)) return;
+    var root = document.documentElement;
+    root.classList.add('js-brand');
+    new IntersectionObserver(function (es) {
+      root.classList.toggle('scrolled', !es[0].isIntersecting);
+    }, { rootMargin: '-' + document.querySelector('.topnav').offsetHeight + 'px 0px 0px 0px' }).observe(name);
+  })();
+  /* 지금 보고 있는 부분의 메뉴를 파랗게 표시한다 */
+  (function () {
+    var links = [].slice.call(document.querySelectorAll('.topnav .menu a'));
+    /* 섹션마다 해당 메뉴를 표시한다(메뉴에 없는 섹션은 바로 앞 메뉴에 묶는다) */
+    var areas = [], last = null;
+    [].slice.call(document.querySelectorAll('section.block, footer#contact')).forEach(function (el) {
+      var h = el.id ? el : el.querySelector('[id]');
+      var hit = h && links.filter(function (a) { return a.getAttribute('href') === '#' + h.id; })[0];
+      if (hit) last = hit;
+      if (last) areas.push({ el: el, link: last });
+    });
+    if (!areas.length) return;
+    var mark = function (link) { links.forEach(function (a) { if (a === link) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); };
+    /* 메뉴를 눌러 이동하는 동안은 누른 메뉴를 그대로 표시한다(맨 아래 짧은 섹션에서 '연락'으로 바뀌지 않게). 사용자가 직접 스크롤하면 다시 위치를 따른다 */
+    var pinned = false;
+    links.forEach(function (a) { a.addEventListener('click', function () { pinned = true; mark(a); }); });
+    ['wheel', 'touchstart', 'keydown'].forEach(function (t) { addEventListener(t, function () { pinned = false; }, { passive: true }); });
+    var update = function () {
+      if (pinned) return;
+      var line = innerHeight * 0.4, cur = null;
+      areas.forEach(function (x) { var r = x.el.getBoundingClientRect(); if (r.top <= line && r.bottom > line) cur = x.link; });
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) cur = areas[areas.length - 1].link;
+      mark(cur);
+    };
+    var ticking = false;
+    addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; update(); }); } }, { passive: true });
+    addEventListener('resize', update);
+    update();
+  })();
+</script>
+</body>
+</html>

@@ -185,7 +185,6 @@
   .big-num b { display: block; font-size: 28px; line-height: 1.2; font-weight: 800; color: var(--accent); letter-spacing: -0.02em; }
 
   /* 학력 · 교육 */
-  .group { margin: 72px 0 8px; font-size: 24px; line-height: 1.35; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
   .list { list-style: none; margin: 0; padding: 0; }
   .list > li { display: grid; grid-template-columns: 200px 1fr; gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--line); }
   .date { font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 1px; }
@@ -271,6 +270,7 @@
     .topnav .brand { display: none; }
     .topnav .menu { font-size: 16px; gap: 2px; }
     .topnav .menu a { padding: 8px 12px; }
+    .topnav .menu a.m-contact { display: none; }
     .claim { font-size: 40px; }
     .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px; }
     .stats li:nth-child(3) { padding-left: 0; border-left: 0; }
@@ -323,7 +323,7 @@
 <nav class="topnav" aria-label="바로가기">
   <div class="wrap topnav-in">
     <a class="brand" href="#top" aria-label="김희경, 맨 위로">김희경</a>
-    <span class="menu"><a href="#s01">프로젝트</a><a href="#s02">논문</a><a href="#s03">경력</a><a href="#s04">수상</a><a href="#contact">연락</a></span>
+    <span class="menu"><a href="#s01">경력</a><a href="#s02">프로젝트</a><a href="#s03">논문</a><a href="#s04">학력</a><a href="#s05">수상</a><a class="m-contact" href="#contact">연락</a></span>
   </div>
 </nav>
 
@@ -366,100 +366,7 @@
   
   <section class="block" aria-labelledby="s01">
     <div class="wrap">
-      <h2 class="sec-head" id="s01"><b>01</b> 프로젝트</h2>
-
-      <article class="show">
-        <div class="show-head">
-          <h3 class="p-title">봄 — 사내 문서로 답하는 AI 도우미</h3>
-          <p class="p-meta">국민대 졸업 프로젝트(개인) · <span class="nw">2026.09 – 진행 중</span></p>
-        </div>
-        <figure class="show-pic pic">
-          <div class="frame">
-            <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>withbomai.com</span></div>
-            <picture>
-              <img src="assets/bom_main.jpg" width="1600" height="700" alt="봄 메인 화면: 내가 만든 에이전트(사내·학사 규정 도우미) 목록과 '무엇이 궁금하신가요?' 질문 입력창이 있는 모습" loading="lazy">
-            </picture>
-          </div>
-        </figure>
-        <dl class="show-body rows">
-          <div class="row"><dt>한 일</dt><dd>기획·설계와 판단은 제가 하고, 코드 작성은 코딩 에이전트(Claude Code)에 맡겨 서버, 문서 검색(RAG), 화면, 클라우드 배포까지 만들었습니다.</dd></div>
-          <div class="row"><dt>결과</dt><dd><a href="https://www.withbomai.com" target="_blank" rel="noopener">withbomai.com</a>에 배포했습니다.</dd></div>
-        </dl>
-      </article>
-
-      <article class="show flip">
-        <div class="show-head">
-          <h3 class="p-title">DOJANG — 유학생 AI 행정비서</h3>
-          <p class="p-meta">국민 AI 빌더 챌린지 2026 · 5인 팀 · 2026.10</p>
-        </div>
-        <figure class="show-pic pic">
-          <div class="frame">
-            <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>galaba.vercel.app</span></div>
-            <img src="assets/dojang_main.jpg" width="1400" height="824" alt="DOJANG 첫 화면: 유학생 대시보드에 비자 기한·건강보험·졸업 요건 진행률·인턴십이 카드로 정리된 모습" loading="lazy">
-          </div>
-        </figure>
-        <dl class="show-body rows">
-          <div class="row"><dt>한 일</dt><dd>질문에 맞는 도구를 골라 쓰는 AI 중심부(AI 오케스트레이터)와 규정 검색, 서버와 화면을 맡았습니다.</dd></div>
-          <div class="row"><dt>결과</dt><dd><b>대상</b>을 받았습니다. 서비스는 <a href="https://galaba.vercel.app" target="_blank" rel="noopener">galaba.vercel.app</a>에 <span class="nw">올라가 있습니다.</span></dd></div>
-        </dl>
-      </article>
-    </div>
-  </section>
-
-  
-  <section class="block" aria-labelledby="s02">
-    <div class="wrap">
-      <h2 class="sec-head" id="s02"><b>02</b> 논문</h2>
-
-      <article class="show">
-        <div class="show-head">
-          <h3 class="p-title">태스크 오프로딩 경량화 연구</h3>
-          <p class="p-meta">국민대 석사 연구 · 제1저자 · 2026.10 <span class="nw">투고, 심사 중</span></p>
-          <p class="p-paper">「지식 증류를 이용한 태스크 오프로딩 에이전트의 4비트 양자화」<span class="p-venue">한국정보처리학회논문지: 소프트웨어 및 데이터 공학(KCI)</span></p>
-        </div>
-        <figure class="show-pic pic">
-          <div class="size-fig" role="img" aria-label="모델 크기: 원래 12.68KB, 4비트로 줄인 뒤 2.52KB, 약 1/5">
-            <div class="num">1/5</div>
-            <p class="num-l">4비트로 줄인 모델 크기</p>
-            <div class="bar-l">원래 모델 <b>12.68KB</b></div><i></i>
-            <div class="bar-l key">4비트로 줄인 모델 <b>2.52KB</b></div><i class="s"></i>
-          </div>
-        </figure>
-        <dl class="show-body rows">
-          <div class="row"><dt>한 일</dt><dd>태스크 오프로딩(작업을 기기에서 처리할지 서버로 보낼지 정하는 일)을 맡는 AI(강화학습 에이전트)를, 판단이 덜 흔들리게 하면서 4비트로 가볍게 줄였습니다.</dd></div>
-          <div class="row"><dt>결과</dt><dd>모델 크기를 12.68KB에서 2.52KB, <span class="nw"><b>약 1/5</b>로</span> 줄였고, 같은 4비트로 줄이는 기존 방식(사후 양자화)보다 사용자 체감 품질(QoE)이 <b>평균 3.8% 높았습니다.</b></dd></div>
-        </dl>
-      </article>
-
-      <article class="show flip">
-        <div class="show-head">
-          <h3 class="p-title">AI 에이전트 개발 도구 비교 연구</h3>
-          <p class="p-meta">국민대 4인 공동 연구 · 제2저자 · 2026.10 게재</p>
-          <p class="p-paper">「대화형 문서 QA에서 에이전트 오케스트레이션 구조에 따른 정확도와 운영 비용 비교」<span class="p-venue">한국IT서비스학회지 제25권 제5호</span></p>
-        </div>
-        <figure class="show-pic pic">
-          <div class="cmp">
-            <p>문서를 읽고 질문에 답하는 같은 AI 에이전트를</p>
-            <ul class="cmp-tools" role="list">
-              <li>LangChain</li>
-              <li class="key">CrewAI<span>구현 · 실험 진행(120회)</span></li>
-              <li>LangGraph</li>
-            </ul>
-            <p>세 가지 개발 도구로 각각 만들어, 같은 조건에서 정확도와 비용 비교</p>
-          </div>
-        </figure>
-        <dl class="show-body rows">
-          <div class="row"><dt>한 일</dt><dd>세 도구 중 CrewAI로 에이전트를 만들고 실험(120회)을 돌렸습니다.</dd></div>
-          <div class="row"><dt>결과</dt><dd>2026 한국IT서비스학회 춘계학술대회(2026.05)에서 <b>우수논문상</b>을 받았습니다.</dd></div>
-        </dl>
-      </article>
-    </div>
-  </section>
-
-  
-  <section class="block" aria-labelledby="s03">
-    <div class="wrap">
-      <h2 class="sec-head" id="s03"><b>03</b> 경력 · 학력</h2>
+      <h2 class="sec-head" id="s01"><b>01</b> 경력</h2>
 
       <div class="company">
         <h3 class="co-title">주식회사 모디엠</h3>
@@ -508,8 +415,106 @@
           </dl>
         </li>
       </ul>
+    </div>
+  </section>
 
-      <h3 class="group">학력 · 교육</h3>
+  
+  <section class="block" aria-labelledby="s02">
+    <div class="wrap">
+      <h2 class="sec-head" id="s02"><b>02</b> 프로젝트</h2>
+
+      <article class="show">
+        <div class="show-head">
+          <h3 class="p-title">봄 — 사내 문서로 답하는 AI 도우미</h3>
+          <p class="p-meta">국민대 졸업 프로젝트(개인) · <span class="nw">2026.09 – 진행 중</span></p>
+        </div>
+        <figure class="show-pic pic">
+          <div class="frame">
+            <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>withbomai.com</span></div>
+            <picture>
+              <img src="assets/bom_main.jpg" width="1600" height="700" alt="봄 메인 화면: 내가 만든 에이전트(사내·학사 규정 도우미) 목록과 '무엇이 궁금하신가요?' 질문 입력창이 있는 모습" loading="lazy">
+            </picture>
+          </div>
+        </figure>
+        <dl class="show-body rows">
+          <div class="row"><dt>한 일</dt><dd>기획·설계와 판단은 제가 하고, 코드 작성은 코딩 에이전트(Claude Code)에 맡겨 서버, 문서 검색(RAG), 화면, 클라우드 배포까지 만들었습니다.</dd></div>
+          <div class="row"><dt>결과</dt><dd><a href="https://www.withbomai.com" target="_blank" rel="noopener">withbomai.com</a>에 배포했습니다.</dd></div>
+        </dl>
+      </article>
+
+      <article class="show flip">
+        <div class="show-head">
+          <h3 class="p-title">DOJANG — 유학생 AI 행정비서</h3>
+          <p class="p-meta">국민 AI 빌더 챌린지 2026 · 5인 팀 · 2026.10</p>
+        </div>
+        <figure class="show-pic pic">
+          <div class="frame">
+            <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>galaba.vercel.app</span></div>
+            <img src="assets/dojang_main.jpg" width="1400" height="824" alt="DOJANG 첫 화면: 유학생 대시보드에 비자 기한·건강보험·졸업 요건 진행률·인턴십이 카드로 정리된 모습" loading="lazy">
+          </div>
+        </figure>
+        <dl class="show-body rows">
+          <div class="row"><dt>한 일</dt><dd>질문에 맞는 도구를 골라 쓰는 AI 중심부(AI 오케스트레이터)와 규정 검색, 서버와 화면을 맡았습니다.</dd></div>
+          <div class="row"><dt>결과</dt><dd><b>대상</b>을 받았습니다. 서비스는 <a href="https://galaba.vercel.app" target="_blank" rel="noopener">galaba.vercel.app</a>에 <span class="nw">올라가 있습니다.</span></dd></div>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  
+  <section class="block" aria-labelledby="s03">
+    <div class="wrap">
+      <h2 class="sec-head" id="s03"><b>03</b> 논문</h2>
+
+      <article class="show">
+        <div class="show-head">
+          <h3 class="p-title">태스크 오프로딩 경량화 연구</h3>
+          <p class="p-meta">국민대 석사 연구 · 제1저자 · 2026.10 <span class="nw">투고, 심사 중</span></p>
+          <p class="p-paper">「지식 증류를 이용한 태스크 오프로딩 에이전트의 4비트 양자화」<span class="p-venue">한국정보처리학회논문지: 소프트웨어 및 데이터 공학(KCI)</span></p>
+        </div>
+        <figure class="show-pic pic">
+          <div class="size-fig" role="img" aria-label="모델 크기: 원래 12.68KB, 4비트로 줄인 뒤 2.52KB, 약 1/5">
+            <div class="num">1/5</div>
+            <p class="num-l">4비트로 줄인 모델 크기</p>
+            <div class="bar-l">원래 모델 <b>12.68KB</b></div><i></i>
+            <div class="bar-l key">4비트로 줄인 모델 <b>2.52KB</b></div><i class="s"></i>
+          </div>
+        </figure>
+        <dl class="show-body rows">
+          <div class="row"><dt>한 일</dt><dd>태스크 오프로딩(작업을 기기에서 처리할지 서버로 보낼지 정하는 일)을 맡는 AI(강화학습 에이전트)를, 판단이 덜 흔들리게 하면서 4비트로 가볍게 줄였습니다.</dd></div>
+          <div class="row"><dt>결과</dt><dd>모델 크기를 12.68KB에서 2.52KB, <span class="nw"><b>약 1/5</b>로</span> 줄였고, 같은 4비트로 줄이는 기존 방식(사후 양자화)보다 사용자 체감 품질(QoE)이 <b>평균 3.8% 높았습니다.</b></dd></div>
+        </dl>
+      </article>
+
+      <article class="show flip">
+        <div class="show-head">
+          <h3 class="p-title">AI 에이전트 개발 도구 비교 연구</h3>
+          <p class="p-meta">국민대 4인 공동 연구 · 제2저자 · 2026.10 게재</p>
+          <p class="p-paper">「대화형 문서 QA에서 에이전트 오케스트레이션 구조에 따른 정확도와 운영 비용 비교」<span class="p-venue">한국IT서비스학회지 제25권 제5호</span></p>
+        </div>
+        <figure class="show-pic pic">
+          <div class="cmp">
+            <p>문서를 읽고 질문에 답하는 같은 AI 에이전트를</p>
+            <ul class="cmp-tools" role="list">
+              <li>LangChain</li>
+              <li class="key">CrewAI<span>구현 · 실험 진행(120회)</span></li>
+              <li>LangGraph</li>
+            </ul>
+            <p>세 가지 개발 도구로 각각 만들어, 같은 조건에서 정확도와 비용 비교</p>
+          </div>
+        </figure>
+        <dl class="show-body rows">
+          <div class="row"><dt>한 일</dt><dd>세 도구 중 CrewAI로 에이전트를 만들고 실험(120회)을 돌렸습니다.</dd></div>
+          <div class="row"><dt>결과</dt><dd>2026 한국IT서비스학회 춘계학술대회(2026.05)에서 <b>우수논문상</b>을 받았습니다.</dd></div>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  
+  <section class="block" aria-labelledby="s04">
+    <div class="wrap">
+      <h2 class="sec-head" id="s04"><b>04</b> 학력</h2>
       <ul class="list" role="list">
         <li>
           <span class="date">2025.03 – 2027.02</span>
@@ -528,9 +533,9 @@
   </section>
 
   
-  <section class="block" aria-labelledby="s04">
+  <section class="block" aria-labelledby="s05">
     <div class="wrap">
-      <h2 class="sec-head" id="s04"><b>04</b> 수상</h2>
+      <h2 class="sec-head" id="s05"><b>05</b> 수상</h2>
       <ul class="awards" role="list">
         <li class="award top"><span class="date">2026.10</span><strong>대상</strong><span class="note">국민 AI 빌더 챌린지 2026 (국민대 소프트웨어융합대학원 주최, DOJANG)</span></li>
         <li class="award"><span class="date">2026.08</span><strong>Top100</strong><span class="note">2026 인공지능 챔피언 (과학기술정보통신부 주최, <span class="nw">TokToon 팀)</span></span></li>

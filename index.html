@@ -32,6 +32,7 @@
     --muted: #6b717b;
     --line: #e4e6ea;
     --accent: #2f5aa8;
+    --warm: #d9662b;
     --tint: #eef3fb;
     --tint-2: #e6ecf7;
     --panel: #f5f7fa;
@@ -58,6 +59,8 @@
   figure { margin: 0; }
   .wrap { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
   .nw { white-space: nowrap; }
+  /* 넓은 화면에서만 한 덩어리로 묶는 줄바꿈 (좁은 화면에서는 자연스럽게 접힌다) */
+  @media (min-width: 861px) { .nw-d { white-space: nowrap; } }
   .note { color: var(--muted); }
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
@@ -134,6 +137,39 @@
   .p-venue { display: block; }
   .pic { padding: 44px; border-radius: 28px; background: linear-gradient(160deg, #eaf0fa 0%, #f6f8fc 100%); }
 
+  /* 봄 이야기: 봄 카드 아래 넓은 판. 1·2 → 그래프(3) → 4·5 순서로 읽는다. 휴대폰에서는 그대로 위아래 순서가 된다 */
+  .case + .show { margin-top: 120px; }
+  .story { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 56px 0 0; padding: 44px; border-radius: 28px; background: var(--panel); }
+  .story > li { padding: 30px 32px 32px; border-radius: 16px; background: #fff; }
+  .story h4 { display: flex; align-items: baseline; gap: 10px; margin: 0; font-size: 20px; line-height: 1.35; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+  .story h4 b { font-size: 16px; color: var(--accent); letter-spacing: 0; }
+  .story p { margin: 12px 0 0; font-size: 16px; line-height: 1.75; text-wrap: pretty; }
+  .story p b { font-weight: 700; color: var(--ink); }
+  .story .mid { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); grid-template-rows: auto 1fr; grid-template-areas: "head fig" "text fig"; column-gap: 56px; }
+  .story .mid h4 { grid-area: head; }
+  .story .mid .txt { grid-area: text; }
+  .story .mid figure { grid-area: fig; }
+
+  /* 봄 그래프: 선은 SVG(폭에 맞춰 늘어남), 점과 글자는 HTML(폭이 바뀌어도 크기가 그대로). 값은 100 - 퍼센트로 놓는다 */
+  .lc { position: relative; height: 236px; margin: 34px 0 0; border-bottom: 1px solid #c9ced6; }
+  .lc svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .lc svg * { fill: none; vector-effect: non-scaling-stroke; }
+  .lc .guide { stroke: var(--line); stroke-width: 1; }
+  .lc .ok { stroke: var(--accent); }
+  .lc .miss { stroke: var(--warm); }
+  .lc .ok, .lc .miss { stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+  .lc i { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; box-shadow: 0 0 0 2px #fff; background: var(--ink); }
+  .lc i.ok-d { background: var(--accent); }
+  .lc i.miss-d { background: var(--warm); }
+  .lc span { position: absolute; white-space: nowrap; font-size: 15px; line-height: 1.2; font-weight: 600; color: var(--body); background: #fff; transform: translateY(calc(-100% - 11px)); }
+  .lc span b { font-size: 17px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+  .lc span.key b { font-size: 26px; }
+  .lc span.first { transform: translateY(calc(-100% - 15px)); }
+  .lc span.up { transform: translate(-50%, calc(-100% - 12px)); }
+  .lc-x { position: relative; height: 22px; margin-top: 10px; font-size: 14px; line-height: 22px; color: var(--body); }
+  .lc-x span { position: absolute; white-space: nowrap; transform: translateX(-50%); }
+  .lc-fig figcaption { margin-top: 12px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+
   /* 논문 그림: 모델 크기 */
   .size-fig { padding: 36px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px var(--line); }
   .size-fig .num { font-size: 72px; line-height: 1; font-weight: 800; color: var(--accent); letter-spacing: -0.04em; }
@@ -206,11 +242,6 @@
   .end-box { padding: 64px 48px; border-radius: 32px; background: radial-gradient(120% 140% at 85% 0%, #dfe8f8 0%, #eef3fb 50%, #f7f9fc 100%); text-align: center; }
   .end p.last { margin: 0 0 20px; font-size: 32px; line-height: 1.4; font-weight: 800; color: var(--ink); letter-spacing: -0.025em; }
   .end .links { margin: 0; }
-  /* 연락 상자 안 '하고 싶은 일': 첫 화면의 개발/연구 두 줄과 짝을 이룬다. 상자는 가운데, 줄은 왼쪽 맞춤 */
-  .wish { display: inline-block; max-width: 100%; margin: 0 0 36px; padding: 0 0 32px; border-bottom: 1px solid rgba(47,90,168,.18); text-align: left; }
-  .wish-k { margin: 0 0 12px; font-size: 14px; font-weight: 700; color: var(--accent); letter-spacing: .04em; text-align: center; }
-  .wish .intro-line { font-size: 19px; line-height: 1.6; font-weight: 600; color: var(--ink); }
-  .wish .intro-line + .intro-line { margin-top: 8px; }
 
   /* 노트북 작은 화면 */
   @media (max-width: 1180px) {
@@ -218,7 +249,8 @@
     .claim { font-size: 50px; }
     .stats b { font-size: 20px; }
     .show, .show.flip { column-gap: 44px; }
-    .pic, .feature { padding: 32px; }
+    .pic, .feature, .story { padding: 32px; }
+    .story .mid { column-gap: 40px; }
     .awards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
@@ -237,7 +269,10 @@
     .show, .show.flip { grid-template-columns: 1fr; grid-template-rows: none; grid-template-areas: "head" "pic" "body"; }
     .show-head { margin-bottom: 22px; }
     .show-body { margin-top: 24px; }
-    .show + .show { margin-top: 88px; }
+    .show + .show, .case + .show { margin-top: 88px; }
+    .story { grid-template-columns: 1fr; gap: 16px; margin-top: 40px; }
+    .story .mid { grid-template-columns: 1fr; grid-template-rows: none; grid-template-areas: "head" "fig" "text"; }
+    .story .mid .txt { margin-top: 8px; }
     .works { grid-template-columns: 1fr; gap: 16px; }
     .flow { flex-direction: column; }
     .flow li { display: flex; gap: 12px; align-items: baseline; }
@@ -261,8 +296,6 @@
     .end { padding: 96px 0 64px; }
     .end-box { padding: 48px 24px; }
     .end p.last { font-size: 24px; }
-    .wish { margin-bottom: 28px; padding-bottom: 26px; }
-    .wish .intro-line { font-size: 16px; }
   }
 
   /* 휴대폰 */
@@ -299,6 +332,10 @@
     .co-title { font-size: 24px; }
     .feature { padding: 24px 18px; border-radius: 22px; }
     .w-title { font-size: 21px; }
+    .story { padding: 14px; border-radius: 22px; gap: 12px; margin: 32px -8px 0; }
+    .story > li { padding: 24px 20px 24px; }
+    .lc { height: 210px; }
+    .lc span.key b { font-size: 24px; }
     .feature .rows .row { padding: 0; background: none; }
     .feature .rows .row + .row { padding-top: 14px; border-top: 1px solid var(--line); }
     .wcard { padding: 24px 22px; }
@@ -315,6 +352,7 @@
   /* 아주 좁은 휴대폰(320px대) */
   @media (max-width: 374px) {
     .claim { font-size: 34px; }
+    .lc span { font-size: 13px; }
     .stats b { font-size: 19px; }
     .topnav .menu a { padding: 8px 9px; }
   }
@@ -322,7 +360,8 @@
   /* 인쇄·PDF 저장: 파란 대상 칸과 막대가 사라지지 않게, 카드가 쪽 경계에서 잘리지 않게 */
   @media print {
     .award.top, .size-fig i, .flow li.key, .cmp-tools li.key { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .size-fig, figure, .feature, .wcard, .award { break-inside: avoid; }
+    .lc i { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .size-fig, figure, .feature, .wcard, .award, .story > li { break-inside: avoid; }
   }
 </style>
 </head>
@@ -394,7 +433,7 @@
         </figure>
         <dl class="rows">
           <div class="row"><dt>한 일</dt><dd>위 흐름 전체를 만들었습니다. 안내대로 찍지 않은 사진도 읽히도록 전처리와 모델을 바꿔 가며 비교해 골랐습니다.</dd></div>
-          <div class="row"><dt>결과</dt><dd>규칙으로 찾던 패드를 이미지 인식으로 바꿨고, 실제 판매 중인 소변 검사 서비스에 쓰이고 있습니다.</dd></div>
+          <div class="row"><dt>결과</dt><dd>패드를 계속 못 찾던 일을 넘겨받아 이미지 인식으로 다시 만들었고, 실제 판매 중인 소변 검사 서비스에 쓰이고 있습니다.</dd></div>
         </dl>
       </article>
 
@@ -430,23 +469,77 @@
     <div class="wrap">
       <h2 class="sec-head" id="s02"><b>02</b> 프로젝트</h2>
 
-      <article class="show">
-        <div class="show-head">
-          <h3 class="p-title">봄 — 사내 문서로 답하는 AI 도우미</h3>
-          <p class="p-meta">국민대 졸업 프로젝트(개인) · <span class="nw">2026.09 – 진행 중</span></p>
-        </div>
-        <figure class="show-pic pic">
-          <div class="frame">
-            <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>withbomai.com</span></div>
-            <picture>
-              <img src="assets/bom_main.jpg" width="1600" height="700" alt="봄 메인 화면: 내가 만든 에이전트(사내·학사 규정 도우미) 목록과 '무엇이 궁금하신가요?' 질문 입력창이 있는 모습" loading="lazy">
-            </picture>
+      <article class="case">
+        <div class="show">
+          <div class="show-head">
+            <h3 class="p-title">봄 — 사내 문서로 답하는 AI 도우미</h3>
+            <p class="p-meta">국민대 졸업 프로젝트(개인) · <span class="nw">2026.09 – 2026.12</span></p>
           </div>
-        </figure>
-        <dl class="show-body rows">
-          <div class="row"><dt>한 일</dt><dd>기획·설계와 판단은 제가 하고, 코드 작성은 코딩 에이전트(Claude Code)에 맡겨 서버, 문서 검색(RAG), 화면, 클라우드 배포까지 만들었습니다.</dd></div>
-          <div class="row"><dt>결과</dt><dd><a href="https://www.withbomai.com" target="_blank" rel="noopener">withbomai.com</a>에 배포했습니다.</dd></div>
-        </dl>
+          <figure class="show-pic pic">
+            <div class="frame">
+              <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>withbomai.com</span></div>
+              <picture>
+                <img src="assets/bom_main.jpg" width="1600" height="700" alt="봄 메인 화면: 내가 만든 에이전트(사내·학사 규정 도우미) 목록과 '무엇이 궁금하신가요?' 질문 입력창이 있는 모습" loading="lazy">
+              </picture>
+            </div>
+          </figure>
+          <dl class="show-body rows">
+            <div class="row"><dt>한 일</dt><dd>기획·설계와 판단은 제가 하고, 코드 작성은 코딩 에이전트(Claude Code)에 맡겨 서버, 문서 검색(RAG), 화면, 클라우드 배포까지 만들었습니다.</dd></div>
+            <div class="row"><dt>결과</dt><dd><a href="https://www.withbomai.com" target="_blank" rel="noopener">withbomai.com</a>에 배포했습니다.</dd></div>
+          </dl>
+        </div>
+        
+        <ol class="story">
+          <li>
+            <h4><b>1</b>왜 만들었나</h4>
+            <p>AI는 모르는 것도 그럴듯하게 답합니다. 제가 처음 만든 도우미도 육아휴직을 <span class="nw">“최대 1년”이라고</span> 했는데, 규정에는 자녀마다 3년이었습니다. 이런 답은 너무 그럴듯해서 알아채기 힘든데, 직장인 3명 중 2명은 AI 답을 확인하지 않고 쓴 적이 있다고 합니다<wbr><span class="nw">(KPMG·멜버른대학교, 2025).</span> 그래서 모르면 모른다고 답하고, 틀릴 수도 있는 답은 골라서 담당자에게 알려 주는 플랫폼을 만들었습니다.</p>
+          </li>
+          <li>
+            <h4><b>2</b>직접 눌러 보다 찾은 문제</h4>
+            <p>직원이 되어 “결혼하면 휴가 며칠 받을 수 <span class="nw">있어요?”라고</span> 물었습니다. <span class="nw">못 찾았다고</span> 해서, 담당자가 되어 복무규정을 붙이고 다시 물었는데도 고쳐지지 않았습니다. 규정에는 본인 결혼 5일이라고 적혀 있었습니다. 퀄리티가 이렇다면 사용자들이 안 쓰지 않을까 싶었습니다.</p>
+          </li>
+          <li class="mid">
+            <h4><b>3</b>하나씩 고치고 쟀습니다</h4>
+            <figure class="lc-fig">
+              <div class="lc" aria-hidden="true">
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+                  <path class="guide" d="M10 0V100M50 0V100M88 0V100"/>
+                  <polyline class="miss" points="10,67 50,90.9 88,97.7"/>
+                  <polyline class="ok" points="10,67 50,53.4 88,8"/>
+                </svg>
+                <i style="left:10%;top:67%"></i>
+                <i class="miss-d" style="left:50%;top:90.9%"></i><i class="miss-d" style="left:88%;top:97.7%"></i>
+                <i class="ok-d" style="left:50%;top:53.4%"></i><i class="ok-d" style="left:88%;top:8%"></i>
+                <span class="first" style="left:0;top:67%">둘 다 <b>33%</b></span>
+                <span style="right:51%;top:53.4%"><b>47%</b></span>
+                <span class="key up" style="left:50%;top:90.9%"><b>9%</b></span>
+                <span class="key" style="right:0;top:8%">정답률 <b>92%</b></span>
+                <span style="right:0;top:97.7%">못 찾던 답 <b>2%</b></span>
+              </div>
+              <div class="lc-x" aria-hidden="true"><span style="left:10%">처음</span><span style="left:50%">검색 고친 뒤</span><span style="left:88%">모델 바꾼 뒤</span></div>
+              <div class="sr-only">
+                <table>
+                  <tr><th></th><th>처음</th><th>검색 고친 뒤</th><th>모델 바꾼 뒤</th></tr>
+                  <tr><th>못 찾던 답</th><td>33%</td><td>9%</td><td>2%</td></tr>
+                  <tr><th>정답률</th><td>33%</td><td>47%</td><td>92%</td></tr>
+                </table>
+              </div>
+              <figcaption>문서에 답이 있는 시험 44문항, 두 번 평균, AI 채점</figcaption>
+            </figure>
+            <div class="txt">
+              <p>먼저 검색을 고쳤습니다. 뜻으로만 찾던 것에 <span class="nw">글자로 찾기(BM25)를</span> 더하고, 모자라면 한 번 더 찾게 했습니다. <span class="nw">못 찾던 답은</span> 크게 줄었지만 정답률이 너무 낮았습니다.</p>
+              <p>그래서 답변 모델을 3종 비교해 바꾸니 <span class="nw">92%까지</span> 올랐습니다. 역시 좋은 모델을 써야 되는구나 싶었습니다.</p>
+            </div>
+          </li>
+          <li>
+            <h4><b>4</b>그래도 봄이 필요한 이유</h4>
+            <p>모델을 바꾼 뒤에도 답 160개 가운데 적어도 11개에는 문서에 근거가 없는 말이 섞여 있었습니다. 그래서 판정 AI가 답을 근거 조항과 한 문장씩 비교해 틀릴 수도 있는 답을 표시합니다. 문장마다 근거 원문을 인용하게 고쳐서, 잡아내는 비율을 <span class="nw">32%에서 <b>73%</b>로</span> 높였습니다. 담당자는 답 220개가 아니라 <b>22개</b>만 확인하면 됩니다. 좋은 모델은 답을 잘 쓰게 해 주고, 봄은 문서를 보충해야 하는 걸 알아차리게 해 줍니다.</p>
+          </li>
+          <li>
+            <h4><b>5</b>안 된 것과 배운 것</h4>
+            <p>판정 기준을 세우는 건 좀 어려웠습니다. 표시된 22개를 AI 판정을 보지 않고 직접 확인해 보니, 정말 근거가 없던 답은 3개였습니다. 기준을 더 엄격하게 다시 세워 봤더니 맞는 답까지 틀렸다고 하는 게 더 많아졌습니다. 미리 정해 둔 합격선을 못 넘어서 넣지 않았습니다. 최종 판단에는 사람이 꼭 필요하다는 걸 배웠습니다.</p>
+          </li>
+        </ol>
       </article>
 
       <article class="show flip">
@@ -558,12 +651,7 @@
   <div class="wrap">
     <div class="end-box">
       <h2 class="sr-only">연락</h2>
-      <div class="wish">
-        <p class="wish-k">하고 싶은 일</p>
-        <p class="intro-line"><b class="tag">개발</b><span>실무에서 AI 역량을 더 키우고 싶습니다.</span></p>
-        <p class="intro-line"><b class="tag">연구</b><span>현업과 함께 연구를 이어 가며, 결과를 논문으로 내고 싶습니다.</span></p>
-      </div>
-      <p class="last">AI 에이전트를 함께 만들고 연구할 사람이 필요하다면, <span class="nw">편하게 연락 주세요.</span></p>
+      <p class="last">현업에서 AI 역량을 키우며, <span class="nw-d">현장의 문제를 연구해 논문으로 내고 싶습니다.</span></p>
       <p class="links"><a href="https://github.com/heezzing" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.withbomai.com" target="_blank" rel="noopener">withbomai.com</a> · <a href="mailto:runterry@naver.com">runterry@naver.com</a></p>
     </div>
   </div>

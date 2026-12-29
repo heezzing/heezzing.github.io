@@ -141,8 +141,8 @@
   .case + .show { margin-top: 120px; }
   .story { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 56px 0 0; padding: 44px; border-radius: 28px; background: var(--panel); }
   .story > li { padding: 30px 32px 32px; border-radius: 16px; background: #fff; }
-  .story h4 { display: flex; align-items: baseline; gap: 10px; margin: 0; font-size: 20px; line-height: 1.35; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
-  .story h4 b { font-size: 16px; color: var(--accent); letter-spacing: 0; }
+  .story h4, .story h5 { display: flex; align-items: baseline; gap: 10px; margin: 0; font-size: 20px; line-height: 1.35; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+  .story h4 b, .story h5 b { font-size: 16px; color: var(--accent); letter-spacing: 0; }
   .story p { margin: 12px 0 0; font-size: 16px; line-height: 1.75; text-wrap: pretty; }
   .story p b { font-weight: 700; color: var(--ink); }
   .story .mid { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); grid-template-rows: auto 1fr; grid-template-areas: "head fig" "text fig"; column-gap: 56px; }
@@ -208,8 +208,8 @@
   .flow span { display: block; margin-top: 4px; font-size: 13px; line-height: 1.55; color: var(--body); }
   .flow li.key { background: var(--tint); box-shadow: 0 0 0 1.5px var(--accent), 0 12px 24px -16px rgba(47,90,168,.6); }
   .flow li.key b { color: var(--accent); }
-  .feature .rows { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-  .feature .rows .row { margin: 0; padding: 22px 24px; border-radius: 16px; background: #fff; }
+  .feature .story { margin: 0; padding: 0; gap: 20px; border-radius: 0; background: none; }
+  .feature .story > li { padding: 26px 28px 28px; }
   /* 나머지 경력: 세 칸 카드 */
   .works { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 24px 0 0; padding: 0; }
   .wcard { display: flex; flex-direction: column; padding: 30px 28px; border-radius: 22px; background: #fff; box-shadow: 0 0 0 1px var(--line); }
@@ -291,7 +291,7 @@
     .hero { padding: 36px 0 8px; }
     section.block { padding-top: 88px; }
     .sec-head { margin-bottom: 36px; font-size: 32px; }
-    .feature .rows { grid-template-columns: 1fr; gap: 12px; }
+    .feature .story { gap: 12px; }
     .list > li { grid-template-columns: 1fr; gap: 0; padding: 14px 0; }
     .end { padding: 96px 0 64px; }
     .end-box { padding: 48px 24px; }
@@ -336,8 +336,7 @@
     .story > li { padding: 24px 20px 24px; }
     .lc { height: 210px; }
     .lc span.key b { font-size: 24px; }
-    .feature .rows .row { padding: 0; background: none; }
-    .feature .rows .row + .row { padding-top: 14px; border-top: 1px solid var(--line); }
+    .feature .story > li { padding: 22px 20px; }
     .wcard { padding: 24px 22px; }
     .awards { grid-template-columns: 1fr; gap: 12px; }
     .award { padding: 22px 22px; }
@@ -380,7 +379,7 @@
       <p class="who" id="hero-name"><b>김희경</b> · AI 엔지니어<span class="who-edu"><span class="dot"> · </span><span class="nw">국민대 AI 석사(2027.02 졸업 예정)</span></span></p>
       <h1 class="claim"><span class="nw">AI 에이전트</span> <em class="nw">개발과 연구.</em></h1>
       <div class="intro">
-        <p class="intro-line"><b class="tag">개발</b><span>사내 문서로 답하는 AI 에이전트 '봄'을 만들어 배포했습니다.</span></p>
+        <p class="intro-line"><b class="tag">개발</b><span>할루시네이션을 잡아내고 고치는 AI 에이전트 플랫폼 '봄'을 만들어 배포했습니다.</span></p>
         <p class="intro-line"><b class="tag">연구</b><span>태스크 오프로딩 경량화 논문(심사 중)과 AI 에이전트 개발 도구 비교 논문(우수논문상)을 썼습니다.</span></p>
       </div>
       <ul class="stats" role="list" aria-label="한눈에 보기">
@@ -431,10 +430,25 @@
             <li><b>결과 보내기</b><span>다시 회사 서버로</span></li>
           </ol>
         </figure>
-        <dl class="rows">
-          <div class="row"><dt>한 일</dt><dd>측정판 자르기, 패드 찾기, 색 읽기를 만들고, 보낼 정보와 에러 케이스를 정했습니다. 안내대로 찍지 않은 사진도 읽히도록 전처리와 모델을 바꿔 가며 비교해 골랐습니다.</dd></div>
-          <div class="row"><dt>결과</dt><dd>패드를 계속 못 찾던 일을 넘겨받아 이미지 인식으로 다시 만들었고, 실제 판매 중인 소변 검사 서비스에 쓰이고 있습니다.</dd></div>
-        </dl>
+        
+        <ol class="story">
+          <li>
+            <h5><b>1</b>넘겨받은 문제</h5>
+            <p>패드를 계속 못 찾던 일을 넘겨받았습니다. 휴대폰으로 찍은 사진이라 빛과 각도가 제각각이어서, AI 없이 찾던 기존 방식으로는 못 찾는 사진이 많았습니다. 여기에 AI를 접목하는 일을 맡았습니다.</p>
+          </li>
+          <li>
+            <h5><b>2</b>전부 학습시키는 대신 잘라 내기</h5>
+            <p>빛과 변수가 너무 많아서, 그걸 모두 학습시킬 수는 없다고 판단했습니다. 그래서 사진마다 똑같이 있는 마커를 기준으로 측정판만 잘라 냈습니다. 자른 사진으로 다시 학습하고, 모델도 비교해서 YOLOv9로 바꿨습니다.</p>
+          </li>
+          <li>
+            <h5><b>3</b>통과한 사진 속의 틀린 답</h5>
+            <p>만들면서 보니, 패드를 다 찾았다고 나온 사진에도 크기나 위치가 틀린 것이 섞여 있었습니다. 패드는 간격과 크기가 일정하니, 이상하면 오류로 보내게 했습니다. 오류로 온 사진은 직접 확인해 학습 데이터에 추가했습니다. 무엇을 보내고 어떤 경우를 에러로 볼지도 제가 정했습니다.</p>
+          </li>
+          <li>
+            <h5><b>4</b>결과와 배운 것</h5>
+            <p>못 찾는 사진이 크게 줄었고, 실제 판매 중인 소변 검사 서비스에 쓰이고 있습니다. 처음부터 완벽한 것은 없고, 큰 틀을 잡아 단계로 나눈 다음 하나씩 하면 된다는 걸 배웠습니다.</p>
+          </li>
+        </ol>
       </article>
 
       <ul class="works" role="list">
@@ -442,21 +456,26 @@
           <h4 class="w-title"><span class="kicker">국가과제</span>내비게이션 단말기 화면 인식</h4>
           <p class="w-note">차량용 정보단말기 AI 노코딩 평가 시스템<br>YOLOv7 <span class="chip">특허 공개 2건 · 제1발명자</span></p>
           <dl class="rows">
-            <div class="row"><dt>한 일</dt><dd>카메라로 찍은 내비게이션 단말기 화면에서 버튼 같은 화면 요소(UI)를 찾는 모델의 성능을 높였습니다. 화면마다 잘 찾고 못 찾는 차이의 원인을 찾으려고 라벨링 방법·증강·전처리를 바꿔 가며 실험했습니다.</dd></div>
+            <div class="row"><dt>문제</dt><dd>카메라로 찍은 화면에서 버튼을 찾는 일인데, 어떤 화면은 잘 찾고 어떤 화면은 못 찾았습니다.</dd></div>
+            <div class="row"><dt>한 일</dt><dd>라벨링, 증강, 전처리를 바꿔 가며 실험해 보니 주된 원인은 라벨 오류였습니다. 글씨와 버튼 크기에 맞춰 라벨을 고쳤습니다.</dd></div>
+            <div class="row"><dt>결과</dt><dd>고친 뒤 탐지 정확도(mAP50)가 올랐습니다.</dd></div>
           </dl>
         </li>
         <li class="wcard">
           <h4 class="w-title"><span class="kicker">국가과제</span>도로시설물 인식</h4>
           <p class="w-note">자율주행용 도로시설물 학습데이터 자동화 시스템<br>YOLOv7 <span class="chip">특허 등록 1건·공개 1건 · 발명자</span></p>
           <dl class="rows">
-            <div class="row"><dt>한 일</dt><dd>데이터를 늘려(증강) 가며 도로시설물 탐지 모델을 목표 성능(mAP)까지 <span class="nw">학습·검증했고</span>, 등록 특허의 명세서를 썼습니다.</dd></div>
+            <div class="row"><dt>문제</dt><dd>사진을 자동으로 늘려(증강) 인식 모델을 만드는 과제인데, 기본 설정으로는 목표 성능에 못 미쳤습니다.</dd></div>
+            <div class="row"><dt>한 일</dt><dd>학습 설정(하이퍼파라미터)을 찾아 바꾸고, 증강 설정을 하나씩 바꿔 보며 성능을 좌우하는 것을 확인했습니다.</dd></div>
+            <div class="row"><dt>결과</dt><dd>같은 사진에서 설정만 바꿔 목표 성능까지 올렸고, 등록 특허의 명세서를 썼습니다.</dd></div>
           </dl>
         </li>
         <li class="wcard">
           <h4 class="w-title"><span class="kicker">사내 발표</span>YOLOv11 파인튜닝 실험</h4>
           <p class="w-note">2025.07 – 2025.09 · 공개 사진 1,142장</p>
           <dl class="rows">
-            <div class="row"><dt>한 일</dt><dd>모델 구조, 손실 함수, 최적화 방법, 학습 횟수를 바꿔 가며 실험했습니다.</dd></div>
+            <div class="row"><dt>문제</dt><dd>전처리와 라벨링만으로는 성능을 올리는 데 한계가 있어, 모델 구조를 직접 바꿔 보기로 했습니다.</dd></div>
+            <div class="row"><dt>한 일</dt><dd>사진 속 물체의 72%가 작아서 놓치는 것이 많았습니다. 작은 물체를 맡는 부분부터 하나씩 바꿔 비교하고, 손실 함수와 학습 횟수도 바꿨습니다.</dd></div>
             <div class="row"><dt>결과</dt><dd>탐지 정확도(mAP50) <span class="nw">89.6% → <b>94.1%</b></span>, 빠뜨리지 않고 찾은 비율(Recall) <span class="nw">83.4% → <b>89.1%</b></span>.</dd></div>
           </dl>
         </li>

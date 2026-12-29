@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>김희경 · AI 엔지니어</title>
-<meta name="description" content="AI 에이전트 개발과 연구. 에이전트 '봄'을 만들어 배포했고, AI 에이전트 개발 도구 비교 논문(우수논문상)과 태스크 오프로딩 경량화 논문(심사 중)을 쓴 AI 엔지니어 김희경의 포트폴리오입니다.">
+<meta name="description" content="AI 에이전트 개발과 연구. 할루시네이션을 잡아내고 고치는 AI 에이전트 플랫폼 '봄'을 만들어 배포했고, AI 에이전트 개발 도구 비교 논문(우수논문상)과 태스크 오프로딩 경량화 논문(심사 중)을 쓴 AI 엔지니어 김희경의 포트폴리오입니다.">
 <meta name="author" content="김희경">
 
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="김희경 · AI 엔지니어">
-<meta property="og:description" content="AI 에이전트 개발과 연구. 사내 문서 에이전트 '봄' 배포, AI 에이전트 개발 도구 비교 논문(우수논문상), 태스크 오프로딩 경량화 논문(심사 중).">
+<meta property="og:description" content="AI 에이전트 개발과 연구. 할루시네이션을 잡아내고 고치는 AI 에이전트 플랫폼 '봄' 배포, AI 에이전트 개발 도구 비교 논문(우수논문상), 태스크 오프로딩 경량화 논문(심사 중).">
 <meta property="og:url" content="https://heezzing.github.io/">
 <meta property="og:image" content="https://heezzing.github.io/assets/og.png">
 <link rel="canonical" href="https://heezzing.github.io/">
@@ -150,6 +150,16 @@
   .story .mid .txt { grid-area: text; }
   .story .mid figure { grid-area: fig; }
 
+  /* 봄 화면: 품질 관리 화면에서 위(표시된 문장)와 아래(고치는 단추)를 같은 배율로 잘라 이어 보여 준다 */
+  .qc { position: relative; overflow: hidden; padding: 10px 6px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 18px 36px -24px rgba(22,24,29,.35); }
+  .qc img { display: block; width: 100%; height: auto; }
+  .qc-fig figcaption { margin-top: 14px; font-size: 13px; line-height: 1.6; color: var(--muted); }
+  .story .film { padding: 0; overflow: hidden; }
+  .film a { display: flex; flex-direction: column; height: 100%; color: inherit; text-decoration: none; }
+  .film img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+  .film span { display: block; padding: 18px 32px 24px; font-size: 16px; line-height: 1.7; }
+  .film b { display: block; font-size: 18px; font-weight: 800; color: var(--accent); }
+
   /* 봄 그래프: 선은 SVG(폭에 맞춰 늘어남), 점과 글자는 HTML(폭이 바뀌어도 크기가 그대로). 값은 100 - 퍼센트로 놓는다 */
   .lc { position: relative; height: 236px; margin: 34px 0 0; border-bottom: 1px solid #c9ced6; }
   .lc svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -273,6 +283,7 @@
     .story { grid-template-columns: 1fr; gap: 16px; margin-top: 40px; }
     .story .mid { grid-template-columns: 1fr; grid-template-rows: none; grid-template-areas: "head" "fig" "text"; }
     .story .mid .txt { margin-top: 8px; }
+    .story .mid .qc-fig { margin-top: 20px; }
     .works { grid-template-columns: 1fr; gap: 16px; }
     .flow { flex-direction: column; }
     .flow li { display: flex; gap: 12px; align-items: baseline; }
@@ -335,6 +346,12 @@
     .story { padding: 14px; border-radius: 22px; gap: 12px; margin: 32px -8px 0; }
     .story > li { padding: 24px 20px 24px; }
     .lc { height: 210px; }
+    /* 휴대폰: 글자가 읽히게 화면의 왼쪽만 크게 */
+    .qc::after { content: ""; position: absolute; inset: 0 0 0 auto; width: 30px; background: linear-gradient(to right, rgba(255,255,255,0), #fff); }
+    .qc img { object-fit: cover; object-position: left top; }
+    .qc img:first-child { height: 88px; }
+    .qc img:last-child { height: 93px; }
+    .film span { padding: 16px 20px 20px; }
     .lc span.key b { font-size: 24px; }
     .feature .story > li { padding: 22px 20px; }
     .wcard { padding: 24px 22px; }
@@ -550,13 +567,28 @@
               <p>그래서 답변 모델을 3종 비교해 바꾸니 <span class="nw">92%까지</span> 올랐습니다. 역시 좋은 모델을 써야 되는구나 싶었습니다.</p>
             </div>
           </li>
-          <li>
+          <li class="mid">
             <h4><b>4</b>그래도 봄이 필요한 이유</h4>
-            <p>모델을 바꾼 뒤에도 답 160개 가운데 적어도 11개에는 문서에 근거가 없는 말이 섞여 있었습니다. 그래서 판정 AI가 답을 근거 조항과 한 문장씩 비교해 틀릴 수도 있는 답을 표시합니다. 문장마다 근거 원문을 인용하게 고쳐서, 잡아내는 비율을 <span class="nw">32%에서 <b>73%</b>로</span> 높였습니다. 담당자는 답 220개가 아니라 <b>22개</b>만 확인하면 됩니다. 좋은 모델은 답을 잘 쓰게 해 주고, 봄은 문서를 보충해야 하는 걸 알아차리게 해 줍니다.</p>
+            <figure class="qc-fig">
+              <div class="qc">
+                <img src="assets/bom_check_top.png" width="1230" height="206" alt="봄의 품질 관리 화면 위쪽. '출장 가면 하루 식비는 얼마 나와요?'라는 질문에 '찾지 못함 2', '문서와 다름 1' 표시가 붙어 있고, 문서에 없는 문장이 빨간 글씨로 보인다." loading="lazy">
+                <img src="assets/bom_check_bottom.png" width="1230" height="218" alt="같은 화면 아래쪽. '답에 문서에 없는 내용이 섞였어요'라는 안내와 '다시 묻기', '정답 조항 고르기', '문서에 없음' 단추가 있다." loading="lazy">
+              </div>
+              <figcaption>봄의 품질 관리 화면(일부). 빨간 글씨는 판정 AI가 문서에 없다고 고른 문장입니다.</figcaption>
+            </figure>
+            <div class="txt">
+              <p>모델을 바꾼 뒤에도 답 160개 가운데 적어도 11개에는 문서에 근거가 없는 말이 섞여 있었습니다. 그래서 판정 AI가 답을 근거 조항과 한 문장씩 비교해 틀릴 수도 있는 답을 표시합니다. 문장마다 근거 원문을 인용하게 고쳐서, 잡아내는 비율을 <span class="nw">32%에서 <b>73%</b>로</span> 높였습니다. 담당자는 답 220개가 아니라 <b>22개</b>만 확인하면 됩니다. 좋은 모델은 답을 잘 쓰게 해 주고, 봄은 문서를 보충해야 하는 걸 알아차리게 해 줍니다.</p>
+            </div>
           </li>
           <li>
             <h4><b>5</b>안 된 것과 배운 것</h4>
             <p>판정 기준을 세우는 건 좀 어려웠습니다. 표시된 22개를 AI 판정을 보지 않고 직접 확인해 보니, 정말 근거가 없던 답은 3개였습니다. 기준을 더 엄격하게 다시 세워 봤더니 맞는 답까지 틀렸다고 하는 게 더 많아졌습니다. 미리 정해 둔 합격선을 못 넘어서 넣지 않았습니다. 최종 판단에는 사람이 꼭 필요하다는 걸 배웠습니다.</p>
+          </li>
+          <li class="film">
+            <a href="https://www.youtube.com/watch?v=zV1MiQjMS10" target="_blank" rel="noopener">
+              <img src="assets/bom_video.jpg" width="1200" height="675" alt="봄 시연 영상 표지" loading="lazy">
+              <span><b>▶ 시연 영상 보기 (3분)</b>AI가 지어낸 답을 봄이 잡아내고, 담당자가 고치는 장면이 나옵니다.</span>
+            </a>
           </li>
         </ol>
       </article>

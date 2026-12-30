@@ -174,9 +174,9 @@
 
   /* DOJANG: 파란 띠 */
   .dojang { margin-top: 80px; padding: 68px 0; background: var(--blue); color: rgba(255,255,255,.92); overflow: hidden; }
-  .dojang .wrap { display: grid; grid-template-columns: 4fr 5fr; grid-template-rows: 1fr auto auto 1fr; grid-template-areas: ". p" "h p" "b p" ". p"; column-gap: 72px; }
+  .dojang .wrap { display: grid; grid-template-columns: 4fr 7fr; grid-template-rows: 1fr auto auto 1fr; grid-template-areas: ". p" "h p" "b p" ". p"; column-gap: 56px; }
   .dojang header { grid-area: h; } .dojang .win { grid-area: p; align-self: center; } .dojang dl { grid-area: b; margin-top: 26px; }
-  .dojang h3 { font-size: clamp(26px, 2.8vw, 36px); color: #fff; }
+  .dojang h3 { font-size: clamp(26px, 2.15vw, 31px); color: #fff; }
   .dojang .meta { margin-top: 10px; text-align: left; font-size: 16px; color: rgba(255,255,255,.84); }
   .dojang .win figcaption { padding: 11px 18px 13px; border-top: 1px solid #e3e3e7; }
   .dojang dt { color: rgba(255,255,255,.82); }
@@ -229,7 +229,7 @@
     .flow { gap: 28px; } .flow li + li::before { left: -24px; top: 34px; }
     .works { gap: 0 32px; } .pair, .measure, .learn, .papers, .won { column-gap: 44px; }
     .cols { gap: 32px; }
-    .dojang .wrap { column-gap: 44px; }
+    .dojang .wrap { grid-template-columns: 4fr 5fr; column-gap: 44px; }
     .papers figure { padding: 32px 26px; } .cmp-tools { column-gap: 8px; } .cmp-tools li { font-size: 17px; } .cmp-tools .key { font-size: 24px; } .cmp-tools .key span { font-size: 13px; }
     .list li { grid-template-columns: 1fr; } .awards li { grid-template-columns: 78px 1fr; }
   }
@@ -477,8 +477,8 @@
 
     <article class="dojang"><div class="wrap">
       <header><h3>DOJANG — <span class="nw">유학생 AI 행정비서</span></h3><p class="meta">국민대 AI 빌더 챌린지 2026 · 5인 팀 · 2026.10</p></header>
-      <figure class="win"><picture><source media="(max-width: 760px)" srcset="assets/dojang_stage_m.jpg" width="680" height="560"><img src="assets/dojang_stage.jpg" width="900" height="640" alt="대회 발표 화면에 뜬 DOJANG 채팅: 우즈베크어로 비자 기한과 연장 방법을 묻자, 도구 세 개를 쓰고 2026년 11월 15일까지 43일 남았다고 답했다. 이름과 청중은 흐리게 가렸다" loading="lazy"></picture><figcaption>대회 날 시연 장면입니다. 우즈베크어로 비자가 언제까지인지 물었습니다.<br>AI가 기한 확인, 규정 검색, 캘린더 도구를 골라 쓰고 43일 남았다고 답했습니다.</figcaption></figure>
-      <dl class="rows"><div class="row"><dt>한 일</dt><dd>질문에 맞는 도구를 골라 쓰는 AI 중심부(AI 오케스트레이터)와 규정 검색, 공지 수집 API, <span class="nw">채팅·메인</span> 화면을 맡았습니다.</dd></div><div class="row"><dt>결과</dt><dd><b>대상</b>을 받았습니다. 서비스는 <a href="https://galaba.vercel.app" target="_blank" rel="noopener">galaba.vercel.app</a>에 <span class="nw">올라가 있습니다.</span></dd></div></dl>
+      <figure class="win"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>DOJANG</span></div><picture><source media="(max-width: 1000px)" srcset="assets/dojang_chat_ai_m.png" width="772" height="1102"><img src="assets/dojang_chat_ai.png" width="1864" height="1592" alt="대회 때 만든 DOJANG 채팅 화면: 왼쪽에 이전 채팅 목록이 있고, 비자가 언제까지인지 묻자 AI가 도구 세 개를 쓰고 2026년 11월 15일까지 43일 남았다고 답했다. 국민대가 인증대학인지는 확인하지 못했으니 국제교류팀에 물어보라고 했다" loading="lazy"></picture><figcaption>대회 때 만든 화면을 다시 켜서 비자 기한을 물었습니다. <span class="nw">(10월 3일 기준)</span><br>AI가 기한 확인, 규정 검색, 캘린더 도구를 골라 쓰고, 확인하지 못한 것은 물어볼 곳을 알려 줍니다.</figcaption></figure>
+      <dl class="rows"><div class="row"><dt>한 일</dt><dd>질문에 맞는 도구를 골라 쓰는 AI <span class="nw">중심부(AI 오케스트레이터)와</span> 규정 검색, 공지 수집 API, <span class="nw">채팅·메인</span> 화면을 맡았습니다.</dd></div><div class="row"><dt>결과</dt><dd><b>대상</b>을 받았습니다. 서비스는 <a href="https://galaba.vercel.app" target="_blank" rel="noopener">galaba.vercel.app</a>에 <span class="nw">올라가 있습니다.</span></dd></div></dl>
     </div></article>
   </section>
 

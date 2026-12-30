@@ -173,14 +173,17 @@
   .film b { display: block; font-size: 20px; font-weight: 800; letter-spacing: -.02em; color: var(--blue); }
 
   /* DOJANG: 파란 띠 */
-  .dojang { margin-top: 80px; padding: 68px 0; background: var(--blue); color: rgba(255,255,255,.92); overflow: hidden; }
-  .dojang .wrap { display: grid; grid-template-columns: 4fr 7fr; grid-template-rows: 1fr auto auto 1fr; grid-template-areas: ". p" "h p" "b p" ". p"; column-gap: 56px; }
+  .dojang { margin-top: 80px; padding: 68px 0; background: var(--tint); overflow: hidden; }
+  .dojang .wrap { display: grid; grid-template-columns: 4fr 7fr; grid-template-rows: 1fr auto auto 1fr auto; grid-template-areas: ". p" "h p" "b p" ". p" "m m"; column-gap: 56px; }
   .dojang header { grid-area: h; } .dojang .win { grid-area: p; align-self: center; } .dojang dl { grid-area: b; margin-top: 26px; }
-  .dojang h3 { font-size: clamp(26px, 2.15vw, 31px); color: #fff; }
-  .dojang .meta { margin-top: 10px; text-align: left; font-size: 16px; color: rgba(255,255,255,.84); }
+  .dojang h3 { font-size: clamp(26px, 2.15vw, 31px); }
+  .dojang .meta { margin-top: 10px; text-align: left; font-size: 16px; }
   .dojang .win figcaption { padding: 11px 18px 13px; border-top: 1px solid #e3e3e7; }
-  .dojang dt { color: rgba(255,255,255,.82); }
-  .dojang dd b { color: #fff; }
+  .dojang .more { grid-area: m; display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; margin-top: 48px; padding-top: 34px; border-top: 1px solid #d3dae6; }
+  .dojang .more h4 { margin-bottom: 16px; font-size: 25px; }
+  .dojang .more ul { list-style: none; } .dojang .more li + li { margin-top: 18px; }
+  .dojang .more .how { margin-top: 18px; color: var(--muted); }
+  .dojang .more h5 { margin-bottom: 3px; font-size: 18px; font-weight: 700; color: var(--ink); }
 
   /* 논문 */
   .papers { display: grid; grid-template-columns: 1fr 1fr; gap: 0 72px; margin-top: 48px; }
@@ -286,7 +289,7 @@
     .qc img { object-fit: cover; object-position: left top; } .qc img:first-child { height: 92px; } .qc img:last-child { height: 97px; }
     .cols { grid-template-columns: 1fr; gap: 14px; margin-top: 26px; }
     .learn { grid-template-columns: 1fr; gap: 28px; margin-top: 48px; }
-    .dojang { margin-top: 60px; padding: 50px 0; } .dojang .wrap { grid-template-columns: 1fr; grid-template-rows: none; grid-template-areas: "h" "p" "b"; } .dojang .win { margin-top: 24px; }
+    .dojang { margin-top: 60px; padding: 50px 0; } .dojang .wrap { grid-template-columns: 1fr; grid-template-rows: none; grid-template-areas: "h" "p" "b" "m"; } .dojang .win { margin-top: 24px; } .dojang .more { grid-template-columns: 1fr; gap: 34px; margin-top: 32px; padding-top: 28px; }
     .papers { display: block; margin-top: 28px; } .papers article { display: block; } .papers article + article { margin-top: 48px; }
     .papers figure { margin: 20px 0; padding: 28px 22px; } .num { font-size: 104px; }
     .cmp { font-size: 15.5px; } .cmp-tools li { font-size: 16px; } .cmp-tools .key { font-size: 22px; } .cmp-tools .key span { font-size: 13px; }
@@ -478,7 +481,8 @@
     <article class="dojang"><div class="wrap">
       <header><h3>DOJANG — <span class="nw">유학생 AI 행정비서</span></h3><p class="meta">국민대 AI 빌더 챌린지 2026 · 5인 팀 · 2026.10</p></header>
       <figure class="win"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>DOJANG</span></div><picture><source media="(max-width: 1000px)" srcset="assets/dojang_chat_ai_m.png" width="772" height="1102"><img src="assets/dojang_chat_ai.png" width="1864" height="1592" alt="대회 때 만든 DOJANG 채팅 화면: 왼쪽에 이전 채팅 목록이 있고, 비자가 언제까지인지 묻자 AI가 도구 세 개를 쓰고 2026년 11월 15일까지 43일 남았다고 답했다. 국민대가 인증대학인지는 확인하지 못했으니 국제교류팀에 물어보라고 했다" loading="lazy"></picture><figcaption>대회 때 만든 화면을 다시 켜서 비자 기한을 물었습니다. <span class="nw">(10월 3일 기준)</span><br>AI가 기한 확인, 규정 검색, 캘린더 도구를 골라 쓰고, 확인하지 못한 것은 물어볼 곳을 알려 줍니다.</figcaption></figure>
-      <dl class="rows"><div class="row"><dt>한 일</dt><dd>질문에 맞는 도구를 골라 쓰는 AI <span class="nw">중심부(AI 오케스트레이터)와</span> 규정 검색, 공지 수집 API, <span class="nw">채팅·메인</span> 화면을 맡았습니다.</dd></div><div class="row"><dt>결과</dt><dd><b>대상</b>을 받았습니다. 서비스는 <a href="https://galaba.vercel.app" target="_blank" rel="noopener">galaba.vercel.app</a>에 <span class="nw">올라가 있습니다.</span></dd></div></dl>
+      <dl class="rows"><div class="row"><dt>문제</dt><dd>유학생은 학교 공지, <span class="nw">비자·건강보험</span> 기한, 알바 허가를 따로따로 한국어로 확인해야 합니다. 대회 날 팀이 유학생 15명에게 물으니 <b>12명</b>이 마감을 놓치거나 헷갈린 적이 있었습니다.</dd></div><div class="row"><dt>결과</dt><dd><b>대상</b>을 받았습니다. 서비스는 <a href="https://galaba.vercel.app" target="_blank" rel="noopener">galaba.vercel.app</a>에 <span class="nw">올라가 있습니다.</span></dd></div></dl>
+      <div class="more"><div><h4>한 일</h4><ul><li><h5>AI 중심부(오케스트레이터)</h5><p>질문에 맞는 도구를 골라 쓰고 답을 하나로 합칩니다. 팀원이 만든 기능까지 도구 7개를 연결했습니다.</p></li><li><h5>규정 검색</h5><p>학교 규정과 법령 등 문서 14개에서 근거 조항을 찾아 답에 붙입니다.</p></li><li><h5>공지 수집과 화면</h5><p>학교 홈페이지의 공지를 모아 오는 기능과, 채팅이 가운데 오는 메인 화면을 만들었습니다.</p></li></ul><p class="how">기획서를 쓰고 방향을 정하는 일은 제가 하고, 코드는 <span class="nw">코딩 에이전트에</span> 맡겼습니다.</p></div><div><h4>찾아서 고친 것</h4><ul><li><h5>안 한 일을 했다고 답하는 AI</h5><p>캘린더 버튼을 만들지도 않고 “만들어 <span class="nw">뒀어요”라고</span> 답하는 할루시네이션이 있었습니다. 버튼을 정말 만들었는지 코드로 확인하고, 아니면 그 말을 지우게 했습니다.</p></li><li><h5>있는 규정을 못 찾는 검색</h5><p>“학기 중에 알바는 몇 시간까지 할 수 있어?”라고 물어도 허용 시간 조항이 안 나왔습니다. 규정에 쓰인 낱말(주당, 주중, <span class="nw">주말)을</span> 질문에 더해 찾게 했습니다. 알바 질문 5개로 비교하니, 맞는 조항이 맨 위에 나온 질문이 <span class="nw">0개에서</span> 5개 모두로 늘었습니다.</p></li></ul></div></div>
     </div></article>
   </section>
 

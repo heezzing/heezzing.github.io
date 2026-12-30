@@ -203,7 +203,9 @@
   .cmp-tools .key span { display: block; white-space: normal; font-size: 14px; font-weight: 500; letter-spacing: 0; color: rgba(255,255,255,.9); }
 
   /* 학력 · 수상 */
-  .last-two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 72px; padding-bottom: 88px; }
+  .last-two { padding-bottom: 88px; }
+  .won { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; align-items: start; }
+  .won img { border-radius: 14px; box-shadow: 0 18px 44px rgba(20,30,60,.16); }
   .last-two .label { text-align: left; margin-bottom: 18px; }
   .list li { display: grid; grid-template-columns: 150px 1fr; gap: 0 20px; padding: 16px 0; border-top: 1px solid var(--line); font-size: 17px; line-height: 1.6; }
   .date { font-size: 15px; line-height: 27px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -225,7 +227,7 @@
   @media (max-width: 1000px) {
     .intro { font-size: 17px; }
     .flow { gap: 28px; } .flow li + li::before { left: -24px; top: 34px; }
-    .works { gap: 0 32px; } .pair, .measure, .learn, .papers, .last-two { column-gap: 44px; }
+    .works { gap: 0 32px; } .pair, .measure, .learn, .papers, .won { column-gap: 44px; }
     .cols { gap: 32px; }
     .dojang .wrap { column-gap: 44px; }
     .papers figure { padding: 32px 26px; } .cmp-tools { column-gap: 8px; } .cmp-tools li { font-size: 17px; } .cmp-tools .key { font-size: 24px; } .cmp-tools .key span { font-size: 13px; }
@@ -288,7 +290,7 @@
     .papers { display: block; margin-top: 28px; } .papers article { display: block; } .papers article + article { margin-top: 48px; }
     .papers figure { margin: 20px 0; padding: 28px 22px; } .num { font-size: 104px; }
     .cmp { font-size: 15.5px; } .cmp-tools li { font-size: 16px; } .cmp-tools .key { font-size: 22px; } .cmp-tools .key span { font-size: 13px; }
-    .last-two { grid-template-columns: 1fr; padding-bottom: 60px; } .last-two section + section { padding-top: 48px; }
+    .last-two { padding-bottom: 60px; } .won { grid-template-columns: 1fr; gap: 20px 0; } .last-two section + section { padding-top: 48px; }
     .end { padding: 52px 0 48px; } .end .mail { font-size: 21px; }
   }
   @media (max-width: 374px) { .btn { font-size: 15.5px; padding: 0 6px; } .flow .nw { white-space: normal; } h1 { font-size: 37px; } .topnav .menu a { padding: 8px; } .facts b { font-size: 22px; } .ba strong { font-size: 78px; } .lc span { font-size: 13px; } }
@@ -528,12 +530,13 @@
     </section>
     <section class="block" aria-labelledby="s05">
       <h2 class="label" id="s05">수상</h2>
+      <div class="won"><figure><img src="assets/award_board.jpg" width="1080" height="696" alt="팀이 받은 판. 국민대 AI 빌더 챌린지 2026, 1등 대상, 2026년 10월 3일" loading="lazy"></figure>
       <ul class="list awards" role="list">
         <li class="top"><span class="date">2026.10</span><div><strong>대상</strong><span class="note">국민대 AI 빌더 챌린지 2026 (국민대 소프트웨어융합대학원 주최, DOJANG)</span></div></li>
         <li><span class="date">2026.08</span><div><strong>Top100</strong><span class="note">2026 인공지능 챔피언 (과학기술정보통신부 주최, <span class="nw">TokToon 팀)</span></span></div></li>
         <li><span class="date">2026.05</span><div><strong>우수논문상</strong><span class="note">2026 한국IT서비스학회 춘계학술대회</span></div></li>
         <li><span class="date">2025.09</span><div><strong>우수상</strong><span class="note">SW.AI 융합 Day 해커톤 (국민대 소프트웨어융합대학원 주최, 프론트엔드 담당)</span></div></li>
-      </ul>
+      </ul></div>
     </section>
   </div>
 </main>

@@ -152,6 +152,7 @@
 
   /* 본문 공통 */
   section.block { padding-top: 96px; }
+  .bridge { max-width: 40em; margin: 16px auto 40px; text-align: center; text-wrap: balance; font-size: 18px; line-height: 1.75; } .bridge a { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: #b9c6dd; text-underline-offset: 5px; }
   .label { font-size: 26px; color: var(--blue); letter-spacing: -.03em; text-align: center; }
   .big { margin-top: 8px; font-size: clamp(30px, 4.5vw, 58px); letter-spacing: -.045em; line-height: 1.2; text-align: center; }
   .meta { margin-top: 14px; font-size: 18px; color: var(--muted); text-align: center; }
@@ -313,10 +314,15 @@
   @media (max-width: 1120px) and (min-width: 761px) { .due .late::after { top: -5px; } .pts div { grid-template-columns: repeat(3, 1fr); } .pts span { grid-column: 1 / -1; } .pts .hd span { display: none; } }
   .pic-note { grid-area: n; margin-top: 22px; font-size: 14px; line-height: 1.6; color: var(--muted); }
   .cmp { text-align: center; font-size: 17px; } .cmp p { text-wrap: balance; }
-  .cmp-tools { display: grid; grid-template-columns: 1fr 1.35fr 1fr; align-items: center; margin: 26px 0; }
+  .cmp .ph { font-size: 16.5px; font-weight: 700; line-height: 1.5; color: var(--ink); } .cmp .ph b { margin-right: 6px; font-weight: 800; color: var(--blue); } .cmp .next { margin-top: 34px; padding-top: 30px; border-top: 1px solid #d3dcec; }
+  .mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 18px; text-align: left; } .mini li { position: relative; padding: 13px 13px 14px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px #d8dfeb; font-size: 14.5px; line-height: 1.5; } .mini b { display: block; margin-bottom: 2px; font-size: 17px; letter-spacing: -.03em; color: var(--ink); white-space: nowrap; } .mini span { display: block; text-wrap: balance; }
+  .mini li + li::before { content: "→"; content: "→" / ""; position: absolute; left: -23px; top: 50%; transform: translateY(-50%); font-size: 18px; line-height: 1; color: var(--blue); }
+  .cmp-tools { display: grid; grid-template-columns: 1fr 1.35fr 1fr; align-items: center; margin: 22px 0 0; }
+  @media (max-width: 1120px) { .mini { grid-template-columns: 1fr; gap: 22px; margin-top: 14px; } .mini li { display: grid; grid-template-columns: 4.5em 1fr; align-items: baseline; padding: 11px 14px; font-size: 14.5px; } .mini b { margin: 0; font-size: 16px; } .mini li + li::before { content: "↓"; content: "↓" / ""; left: 50%; top: -20px; transform: translateX(-50%); font-size: 16px; } .cmp .ph { font-size: 15.5px; } .cmp .ph b { display: block; margin: 0; } .cmp .next { margin-top: 26px; padding-top: 24px; } }
+  @media (max-width: 1120px) and (min-width: 761px) { .papers .cmp .cmp-tools { grid-template-columns: auto 1fr auto; column-gap: 14px; } .papers .cmp .cmp-tools li { font-size: 17px; } .papers .cmp .cmp-tools .key { font-size: 24px; } }
   .cmp-tools li { white-space: nowrap; font-size: 21px; font-weight: 700; letter-spacing: -.02em; color: var(--ink); }
   .cmp-tools .key { padding: 20px 6px 22px; background: var(--blue); color: #fff; font-size: 30px; font-weight: 800; border-radius: 12px; }
-  .cmp-tools .key span { display: block; white-space: normal; font-size: 14px; font-weight: 500; letter-spacing: 0; color: rgba(255,255,255,.9); }
+  .cmp-tools .key .nw { display: inline; white-space: nowrap; } .cmp-tools .key > span { display: block; white-space: normal; font-size: 14px; font-weight: 500; letter-spacing: 0; color: rgba(255,255,255,.9); }
 
   /* 학력 · 수상 */
   .last-two { padding-bottom: 88px; }
@@ -392,7 +398,8 @@
     .hero-foot { display: block; padding: 16px 0 30px; font-size: 15px; } .hero-foot .tools b { display: block; } .hero-foot .links { margin-top: 16px; }
     .links { gap: 10px; } .btn { flex: 1 1 0; min-height: 52px; padding: 0 10px; gap: 8px; font-size: 17px; } .btn svg { width: 21px; height: 21px; }
     section.block { padding-top: 66px; }
-    .label { font-size: 22px; }
+    .label { font-size: 22px; } .bridge { margin: 12px auto 30px; font-size: 16.5px; }
+
     .meta { font-size: 15.5px; margin-top: 10px; }
     .uri { margin-top: 38px; } .uri .meta { font-size: 15.5px; }
     .flow-fig { margin-top: 26px; padding: 30px 0 24px; }
@@ -437,6 +444,7 @@
   }
   @media (max-width: 374px) { .btn { font-size: 15.5px; padding: 0 6px; } .flow .nw { white-space: normal; } h1 { font-size: 37px; } .topnav .menu a { padding: 8px; } .facts b { font-size: 22px; } .ba strong { font-size: 78px; } .tot dd { font-size: 26px; } .lc span { font-size: 13px; } .lc span.key b { font-size: 20px; } .lc span b { font-size: 15px; } }
   @media (prefers-reduced-motion: reduce) { .topnav .menu a, .topnav .brand { transition: none; } }
+  @media (max-width: 380px) { .cmp-tools { grid-template-columns: auto 1fr auto; } .cmp-tools li { font-size: 14px; } .cmp-tools .key { font-size: 19px; padding: 18px 4px 20px; } }
   @media print { .field, .dojang, .arch, .go.main, .end, .why, .flow-fig, .six, .papers figure, .cmp-tools .key, .due i, .pts i, .rate i, .grow li::before, .lc i { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .topnav { position: static; } figure, .works > li, .ba, .lane, .picks li { break-inside: avoid; } }
   @media (max-width: 380px) { .nodes > .low > em { grid-row: 3; grid-column: 1 / -1; text-align: left; } }
 </style>
@@ -556,6 +564,8 @@
   <section class="block bom" aria-labelledby="s02">
     <div class="wrap">
       <h2 class="label" id="s02">프로젝트</h2>
+      
+      <p class="bridge">모디엠에서 이미지 인식을 한 뒤, <a href="#t2"><span class="nw">AI 에이전트</span> 개발 도구 비교 연구</a>에서 CrewAI로 시험용 에이전트를 만들며 에이전트의 개념을 처음 배웠습니다. <span class="nw">그 뒤로</span> 봄을 비롯한 <span class="nw">AI 에이전트를</span> 만들었습니다.</p>
       <h3 class="big">봄 — 할루시네이션을 잡아내고 <span class="nw-d">고치는 사내 AI 에이전트 플랫폼</span></h3>
       <p class="meta">국민대 졸업 프로젝트(개인) · <span class="nw">2026.09 – 2026.12</span></p>
       <figure class="win"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>withbomai.com</span></div><img src="assets/bom_main.jpg" width="1600" height="700" alt="봄 메인 화면: 내가 만든 에이전트(사내·학사 규정 도우미) 목록과 '무엇이 궁금하신가요?' 질문 입력창이 있는 모습" loading="lazy"></figure>
@@ -817,16 +827,17 @@
         </div></article>
         <article class="second">
           <header>
-            <h3>AI 에이전트 개발 도구 비교 연구</h3>
+            <h3 id="t2">AI 에이전트 개발 도구 비교 연구</h3>
             <p class="meta">국민대 4인 공동 연구 · 제2저자 · 2026.10 게재</p>
             <p class="paper">「대화형 문서 QA에서 에이전트 오케스트레이션 구조에 따른 정확도와 운영 비용 비교」<span>한국IT서비스학회지 제25권 제5호</span></p>
           </header>
           <figure class="cmp">
-            <p>문서를 읽고 질문에 답하는 같은 AI 에이전트를</p>
-            <ul class="cmp-tools" role="list"><li>LangChain</li><li class="key">CrewAI<span>구현 · 실험 진행(120회)</span></li><li>LangGraph</li></ul>
-            <p>세 가지 개발 도구로 각각 만들어, 같은 조건에서 정확도와 비용 비교</p>
+            <p class="ph"><b>초반 실험</b> CrewAI로 만든 시험용 <span class="nw">멀티 에이전트</span></p>
+            <ol class="mini" role="list"><li><b>문의 분석</b><span>무엇을 묻는지, 애매한지 봅니다</span></li><li><b>규정 조회</b><span>도구로 규정을 찾아옵니다</span></li><li><b>답변 작성</b><span>답하거나, 애매하면 되묻습니다</span></li></ol>
+            <p class="ph next"><b>본 실험</b> 문서를 읽고 답하는 같은 에이전트를 <span class="nw">세 도구로 비교</span></p>
+            <ul class="cmp-tools" role="list"><li>LangChain</li><li class="key">CrewAI<span>제가 맡은 <span class="nw">실험 120회</span></span></li><li>LangGraph</li></ul>
           </figure>
-          <dl class="rows"><div class="row"><dt>한 일</dt><dd>세 도구 중 CrewAI로 에이전트를 만들고 실험(120회)을 돌렸습니다.</dd></div><div class="row"><dt>결과</dt><dd>2026 한국IT서비스학회 <span class="nw">춘계학술대회(2026.05)에서</span> <b>우수논문상</b>을 받았습니다.</dd></div></dl>
+          <dl class="rows"><div class="row"><dt>초반 실험 (2026.03)</dt><dd>고객 문의에 답하는 <span class="nw">멀티 에이전트를</span> CrewAI로 만들어 시험했습니다. “이 물건을 반품하고 싶어요”처럼 애매한 문의에도 되묻지 않고 답해 버려서, 그런 문의를 예시로 들어 언제 되물어야 하는지 지시문에 적었습니다. <span class="nw">고친 뒤에는</span> 먼저 되물었습니다.</dd></div><div class="row"><dt>본 실험 (2026.05)</dt><dd>논문에 실린 실험입니다. CrewAI를 맡아, 질문 40개를 <span class="nw">세 번씩</span> 모두 120회 돌렸습니다.</dd></div><div class="row"><dt>결과</dt><dd>정확도에는 뚜렷한 차이가 없었고, <span class="nw">비용은 약 2배까지</span> 차이 났습니다.<br>2026 한국IT서비스학회 <span class="nw">춘계학술대회에서</span> <b>우수논문상</b>을 받았습니다.</dd></div><div class="row"><dt>배운 것</dt><dd>이 연구에서 CrewAI를 알게 되고, 에이전트의 개념을 처음 배웠습니다.</dd></div></dl>
         </article>
       </div>
     </div>

@@ -245,6 +245,7 @@
   .lc span.up { transform: translate(-50%, calc(-100% - 13px)); }
   .lc-x { position: relative; height: 24px; margin-top: 12px; font-size: 15px; line-height: 24px; }
   .lc-x span { position: absolute; white-space: nowrap; transform: translateX(-50%); }
+  .lc-x.four span .nw { position: static; transform: none; } .lc-x.four > span:last-child { left: auto !important; right: 0; transform: none; }
   .lc-fig figcaption { margin-top: 12px; }
 
   /* 봄이 필요한 이유: 품질 관리 화면을 크게 */
@@ -254,6 +255,11 @@
   .why figcaption { margin-top: 18px; text-align: center; }
   .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; margin-top: 32px; }
   .cols p + p { margin-top: 0; }
+  .r3 { max-width: 1060px; margin: 76px auto 0; } .r3 > h4 { text-align: center; font-size: clamp(28px, 3.6vw, 46px); margin-bottom: 26px; }
+  .r3 li { display: grid; grid-template-columns: 92px 1fr 372px; gap: 0 32px; align-items: center; padding: 24px 0 26px; border-top: 1px solid var(--line); } .r3 li:last-child { border-bottom: 1px solid var(--line); }
+  .r3 em { font-style: normal; font-weight: 700; color: var(--blue); } .r3 h5 { margin-bottom: 4px; font-size: 26px; font-weight: 800; letter-spacing: -.035em; line-height: 1.35; color: var(--ink); }
+  .r3 .n p { font-size: 17px; font-weight: 600; line-height: 1.5; color: var(--ink); } .r3 .n strong { display: block; font-size: 58px; font-weight: 800; letter-spacing: -.05em; line-height: 1.15; color: var(--blue); white-space: nowrap; } .r3 .n s { font-size: .48em; font-weight: 700; letter-spacing: -.03em; text-decoration: none; color: #6b7382; } .r3 .n i { margin: 0 .5em 0 .3em; font-size: .4em; font-style: normal; vertical-align: .12em; color: #6b7382; } .r3 .n small { display: block; margin-top: 4px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+  .r3 .how { margin-top: 16px; text-align: center; font-size: 15px; color: var(--muted); }
   .learn { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; margin-top: 72px; }
   .film { display: block; text-decoration: none; }
   .film img { aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; box-shadow: 0 0 0 1px rgba(15,18,23,.08); }
@@ -393,12 +399,13 @@
     .picks { grid-template-columns: 1fr; gap: 24px; margin-top: 28px; } .picks h5, .why .cols h5 { font-size: 19px; } .why .cols { gap: 26px; } .why .cols > div { display: block; grid-row: auto; } .why .cols h5 { margin-bottom: 5px; } .why .say { margin: -6px auto 26px; font-size: 18px; } .why .cols .how { margin-top: 9px; padding-top: 9px; font-size: 14px; }
     .tot { margin: 0 0 40px; } .tot dl div { flex: 1 1 0; padding: 0 4px; } .tot dt { font-size: 14.5px; } .tot dd { font-size: 29px; } .tot p { margin-top: 12px; font-size: 15px; }
     .measure { grid-template-columns: 1fr; grid-template-rows: none; grid-template-areas: "f" "h" "g" "t"; margin-top: 48px; } .measure .found { margin-bottom: 36px; } .measure .txt { margin-top: 18px; }
-    .lc { height: 224px; margin-top: 34px; } .lc span { font-size: 14px; } .lc span b { font-size: 17px; } .lc span.key b { font-size: 25px; } .lc-x { font-size: 13.5px; }
+    .lc { height: 224px; margin-top: 34px; } .lc span { font-size: 14px; } .lc span b { font-size: 17px; } .lc span.key b { font-size: 25px; } .lc-x { font-size: 13.5px; } .lc-x.four { height: 40px; } .lc-x.four > span { width: 62px; white-space: normal; text-align: center; line-height: 1.45; } .lc-x.four > span:last-child { right: 10%; transform: translateX(50%); }
     .why { margin-top: 52px; padding: 46px 0 44px; } .why h4 { margin-bottom: 22px; }
     /* 글자가 읽히게 화면의 왼쪽만 크게 */
     .qc { position: relative; padding: 10px 0 10px 4px; } .qc::after { content: ""; position: absolute; inset: 0 0 0 auto; width: 26px; background: linear-gradient(to right, rgba(255,255,255,0), #fff); }
     .qc img { object-fit: cover; object-position: left top; } .qc img:first-child { height: 92px; } .qc img:last-child { height: 97px; }
     .cols { grid-template-columns: 1fr; gap: 14px; margin-top: 26px; }
+    .r3 { margin-top: 48px; } .r3 > h4 { margin-bottom: 18px; } .r3 li { grid-template-columns: 1fr; gap: 0; padding: 20px 0 22px; } .r3 em { font-size: 15px; } .r3 h5 { margin-bottom: 2px; font-size: 22px; } .r3 .n { margin-top: 12px; } .r3 .n p { font-size: 16px; } .r3 .n strong { font-size: 50px; }
     .learn { grid-template-columns: 1fr; gap: 28px; margin-top: 48px; }
     .dojang { margin-top: 60px; padding: 50px 0; } .dojang .wrap { grid-template-columns: 1fr; grid-template-rows: none; grid-template-areas: "h" "p" "b" "m"; } .dojang .win { margin-top: 24px; } .dojang .more { grid-template-columns: 1fr; gap: 34px; margin-top: 32px; padding-top: 28px; }
     .papers { display: block; margin-top: 28px; } .papers article { display: block; } .papers article + article { margin-top: 48px; }
@@ -407,7 +414,7 @@
     .last-two { padding-bottom: 60px; } .won { grid-template-columns: 1fr; gap: 20px 0; } .last-two section + section { padding-top: 48px; }
     .end { padding: 52px 0 48px; } .end .mail { font-size: 21px; }
   }
-  @media (max-width: 374px) { .btn { font-size: 15.5px; padding: 0 6px; } .flow .nw { white-space: normal; } h1 { font-size: 37px; } .topnav .menu a { padding: 8px; } .facts b { font-size: 22px; } .ba strong { font-size: 78px; } .tot dd { font-size: 26px; } .lc span { font-size: 13px; } }
+  @media (max-width: 374px) { .btn { font-size: 15.5px; padding: 0 6px; } .flow .nw { white-space: normal; } h1 { font-size: 37px; } .topnav .menu a { padding: 8px; } .facts b { font-size: 22px; } .ba strong { font-size: 78px; } .tot dd { font-size: 26px; } .lc span { font-size: 13px; } .lc span.key b { font-size: 20px; } .lc span b { font-size: 15px; } }
   @media (prefers-reduced-motion: reduce) { .topnav .menu a, .topnav .brand { transition: none; } }
   @media print { .field, .dojang, .arch, .go.main, .end, .why, .flow-fig, .papers figure, .cmp-tools .key, .size-fig i, .lc i { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .topnav { position: static; } figure, .works li, .ba, .lane, .picks li { break-inside: avoid; } }
 </style>
@@ -531,7 +538,7 @@
     <div class="story">
       <div class="wrap">
         <div class="pair">
-          <div><h4>왜 만들었나</h4><p>AI는 모르는 것도 그럴듯하게 답합니다. 제가 처음 만든 에이전트도 육아휴직을 <span class="nw">“최대 1년”이라고</span> 했는데, 넣어 둔 공공기관 규정에는 자녀마다 3년이었습니다. 이런 답은 너무 그럴듯해서 알아채기 힘든데, 직장인 3명 중 2명은 AI 답을 확인하지 않고 쓴 적이 있다고 합니다<wbr><span class="nw">(KPMG·멜버른대학교, 2025).</span> 그래서 모르면 모른다고 답하고, 틀릴 수도 있는 답은 골라서 담당자에게 알려 주는 플랫폼을 만들었습니다.</p></div>
+          <div><h4>왜 만들었나</h4><p>AI는 모르는 것도 그럴듯하게 답합니다. 제가 처음 만든 에이전트도 육아휴직을 <span class="nw">“최대 1년”이라고</span> 했는데, 넣어 둔 공공기관 규정에는 자녀마다 3년이었습니다. 이런 답은 너무 그럴듯해서 알아채기 힘든데, 직장인 3명 중 2명은 AI 답을 확인하지 않고 쓴 적이 있다고 합니다<wbr><span class="nw">(KPMG·멜버른대학교, 2025).</span> 그래서 모르면 모른다고 답하고, 확인이 필요한 답은 골라서 담당자에게 알려 주는 플랫폼을 만들었습니다.</p></div>
           <div><h4>제가 한 일</h4><p>기획·설계와 판단은 제가 하고, 코드 작성은 코딩 에이전트<span class="nw">(Claude Code)에</span> 맡겨 서버, 문서 검색(RAG), 화면, 클라우드 배포까지 만들었습니다.</p><p>맡긴 코드는 <b>자동 테스트 900여 개</b>로 확인하고, 그 코드를 쓰지 않은 AI에게 따로 검토시켰습니다. 그다음 제가 직원과 담당자가 되어 하나씩 눌러 봤습니다.</p></div>
         </div>
         <div class="build">
@@ -573,32 +580,35 @@
           <figure class="lc-fig">
             <div class="lc" aria-hidden="true">
               <svg viewBox="0 0 100 100" preserveAspectRatio="none">
-                  <path class="guide" d="M10 0V100M50 0V100M88 0V100"/>
-                  <polyline class="miss" points="10,67 50,90.9 88,97.7"/>
-                  <polyline class="ok" points="10,67 50,53.4 88,8"/>
+                  <path class="guide" d="M8 0V100M36 0V100M63 0V100M90 0V100"/>
+                  <polyline class="miss" points="8,67.0 36,90.9 63,97.7 90,100.0"/>
+                  <polyline class="ok" points="8,67.0 36,53.4 63,8.0 90,3.4"/>
                 </svg>
-              <i style="left:10%;top:67%"></i>
-              <i class="miss-d" style="left:50%;top:90.9%"></i><i class="miss-d" style="left:88%;top:97.7%"></i>
-              <i class="ok-d" style="left:50%;top:53.4%"></i><i class="ok-d" style="left:88%;top:8%"></i>
-              <span class="first" style="left:0;top:67%">둘 다 <b>33%</b></span>
-              <span style="right:51%;top:53.4%"><b>47%</b></span>
-              <span class="key up" style="left:50%;top:90.9%"><b>9%</b></span>
-              <span class="key" style="right:0;top:8%">정답률 <b>92%</b></span>
-              <span style="right:0;top:97.7%">못 찾던 답 <b>2%</b></span>
+              <i style="left:8%;top:67.0%"></i>
+              <i class="miss-d" style="left:36%;top:90.9%"></i><i class="miss-d" style="left:63%;top:97.7%"></i><i class="miss-d" style="left:90%;top:100.0%"></i>
+              <i class="ok-d" style="left:36%;top:53.4%"></i><i class="ok-d" style="left:63%;top:8.0%"></i><i class="ok-d" style="left:90%;top:3.4%"></i>
+              <span class="first" style="left:0;top:67.0%">둘 다 <b>33%</b></span>
+              <span style="right:65%;top:53.4%"><b>47%</b></span>
+              <span class="up" style="left:63%;top:8.0%"><b>92%</b></span>
+              <span class="key" style="right:0;top:3.4%">정답률 <b>97%</b></span>
+              <span class="key up" style="left:36%;top:90.9%"><b>9%</b></span>
+              <span class="up" style="left:63%;top:97.7%"><b>2%</b></span>
+              <span style="right:0;top:100.0%">못 찾던 답 <b>0%</b></span>
             </div>
-            <div class="lc-x" aria-hidden="true"><span style="left:10%">처음</span><span style="left:50%">검색 고친 뒤</span><span style="left:88%">모델 바꾼 뒤</span></div>
+            <div class="lc-x four" aria-hidden="true"><span style="left:8%">처음</span><span style="left:36%">검색 <span class="nw">고친 뒤</span></span><span style="left:63%">모델 <span class="nw">바꾼 뒤</span></span><span style="left:90%"><span class="nw">검색 규칙</span> <span class="nw">더한 뒤</span></span></div>
             <div class="sr-only">
               <table>
-                <tr><th></th><th>처음</th><th>검색 고친 뒤</th><th>모델 바꾼 뒤</th></tr>
-                <tr><th>못 찾던 답</th><td>33%</td><td>9%</td><td>2%</td></tr>
-                <tr><th>정답률</th><td>33%</td><td>47%</td><td>92%</td></tr>
+                <tr><th></th><th>처음</th><th>검색 고친 뒤</th><th>모델 바꾼 뒤</th><th>검색 규칙 더한 뒤</th></tr>
+                <tr><th>못 찾던 답</th><td>33%</td><td>9%</td><td>2%</td><td>0%</td></tr>
+                <tr><th>정답률</th><td>33%</td><td>47%</td><td>92%</td><td>97%</td></tr>
               </table>
             </div>
             <figcaption>시험 질문 50개 중 문서에 답이 있는 44개, <span class="nw">두 번 평균,</span> <span class="nw">AI 채점</span></figcaption>
           </figure>
           <div class="txt">
             <p>먼저 검색을 고쳤습니다. 뜻으로만 찾던 것에 <span class="nw">글자로 찾기(BM25)를</span> 더하고, 모자라면 한 번 더 찾게 했습니다. <span class="nw">못 찾던 답은</span> 크게 줄었지만, 일부만 맞은 답이 많아 정답률이 너무 낮았습니다.</p>
-            <p>그래서 답변 모델 3종(GPT-4o, <span class="nw">Claude Sonnet 5.5,</span> <span class="nw">Claude Opus 5.5)을</span> 비교했습니다. 연습 질문 26개를 두 번 다 맞힌 Sonnet 5.5로 바꾸니 <span class="nw">92%까지</span> 올랐습니다. 역시 좋은 모델을 써야 되는구나 싶었습니다.</p>
+            <p>조건과 예외를 빠짐없이 적으라고 <span class="nw">근거 규칙도</span> 고쳤지만, 그것만으로는 부족했습니다. 그래서 답변 모델 3종(GPT-4o, <span class="nw">Claude Sonnet 5.5,</span> <span class="nw">Claude Opus 5.5)을</span> 비교했습니다. 연습 질문 26개를 두 번 다 맞힌 Sonnet 5.5로 바꾸니 <span class="nw">92%까지</span> 올랐습니다. 역시 좋은 모델을 써야 되는구나 싶었습니다.</p>
+            <p>끝까지 못 찾던 질문은 5급 연봉이었습니다. 규정의 표 제목이 <span class="nw">‘연 봉 기 준 표’처럼</span> 한 글자씩 띄어져 있어서, 글자로 찾기가 놓치고 있었습니다. 네 글자 이상 이렇게 띄어져 있으면 붙여서 찾는 <span class="nw">검색 규칙을</span> 정해 더했습니다. 그 답도 찾게 됐고, 마지막에 잰 정답률은 <span class="nw"><b>97%</b>였습니다.</span></p>
           </div>
         </div>
       </div>
@@ -613,12 +623,21 @@
           <figcaption>봄의 품질 관리 화면(일부). 빨간 글씨는 판정 AI가 문서에 없다고 고른 문장입니다.</figcaption>
         </figure>
         <div class="cols">
-          <div><h5>좋은 모델도 틀릴 때가 있습니다</h5><p>모델을 바꾼 뒤에도 문서에 없는 말이 섞인 답이 남아 있었습니다. 그렇다고 담당자가 답을 다 확인할 수는 없습니다.</p><p class="how">문서에 없는 말이 섞인 답은 <span class="nw">160개 중 11개였습니다</span><wbr><span class="nw">(AI 채점).</span></p></div>
+          <div><h5>좋은 모델도 문서에 없는 말을 합니다</h5><p>모델을 바꾼 뒤에도 그런 말이 섞인 답이 남아 있었습니다. 그렇다고 담당자가 답을 다 확인할 수는 없습니다.</p><p class="how">문서에 없는 말이 섞인 답은 <span class="nw">160개 중 11개였습니다</span><wbr><span class="nw">(AI 채점).</span></p></div>
           <div><h5>확인할 답은 봄이 추려 줍니다</h5><p>판정 AI가 답을 근거 조항과 한 문장씩 비교합니다. 처음에는 할루시네이션을 32%만 잡아냈는데, 문장마다 근거 원문을 인용하게 고치니 <span class="nw"><b>73%</b>를</span> 잡아냈습니다.</p><p class="how">할루시네이션이 있는 답을 <span class="nw">두 번씩</span> 판정해 <span class="nw">쟀습니다</span><wbr><span class="nw">(AI 채점).</span></p></div>
           <div><h5>담당자는 그 답부터 보면 됩니다</h5><p>추려진 답은 <b>열 개 중 <span class="nw">한 개쯤</span></b>이었습니다. 담당자는 빠진 문서를 보충하거나 정답 조항을 골라 준 뒤, 같은 질문을 다시 물어 고쳐졌는지 확인합니다.</p><p class="how">한 실험에서 받은 답 <span class="nw">220개 중 22개였습니다.</span></p></div>
         </div>
       </div></div>
       <div class="wrap">
+        <div class="r3">
+          <h4>찾고, 답하고, 확인하는 <span class="nw">규칙 세 가지</span></h4>
+          <ol>
+            <li><em>찾을 때</em><div class="w"><h5>검색 규칙</h5><p><span class="nw">‘연 봉 기 준 표’처럼</span> 한 글자씩 띄어진 말은 붙여서 찾습니다.</p></div><div class="n"><p>끝까지 못 찾던 답</p><strong><s>2%</s><i>→</i>0%</strong><small>시험 질문 50개 중 <span class="nw">문서에 답이 있는 44개</span></small></div></li>
+            <li><em>답할 때</em><div class="w"><h5>근거 규칙</h5><p>찾은 문서 내용으로만 답하고, 없으면 늘 <span class="nw">‘찾지 못했습니다’라고</span> 합니다.</p></div><div class="n"><p>답이 없는 질문을 봄이 알아본 비율</p><strong><s>78%</s><i>→</i>100%</strong><small>새 질문 160개 중 <span class="nw">문서에 답이 없는 16개</span></small></div></li>
+            <li><em>답한 뒤</em><div class="w"><h5>판정 규칙</h5><p>답을 한 문장씩 근거와 비교하고, <span class="nw">문장마다</span> 근거 원문을 인용합니다.</p></div><div class="n"><p>할루시네이션을 잡아낸 비율</p><strong><s>32%</s><i>→</i>73%</strong><small>답 160개 중 <span class="nw">문서에 없는 말이 섞인 11개</span></small></div></li>
+          </ol>
+          <p class="how">규칙을 넣거나 고치기 전과 후를 두 번씩 쟀습니다. <span class="nw">채점은 AI와 코드가 했습니다.</span></p>
+        </div>
         <div class="learn">
           <div><h4>안 된 것과 배운 것</h4><p>판정 기준을 세우는 건 좀 어려웠습니다. 추려진 답 22개를 AI 판정은 가리고 직접 읽어 보니, 정말 근거가 없던 답은 3개였습니다. 근거가 있는 답도 많이 섞여 있었습니다. 기준을 더 엄격하게 다시 세워 봤더니 맞는 답까지 틀렸다고 하는 게 더 많아졌습니다. 미리 정해 둔 합격선을 못 넘어서 넣지 않았습니다. 최종 판단에는 사람이 꼭 필요하다는 걸 배웠습니다.</p></div>
           <a class="film" href="https://www.youtube.com/watch?v=zV1MiQjMS10" target="_blank" rel="noopener">

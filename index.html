@@ -143,6 +143,13 @@
   .days { display: grid; grid-template-columns: repeat(17, 1fr); gap: 4px; } .days i { aspect-ratio: 1; border-radius: 3px; background: var(--blue); } .days i.x { background: var(--warm); }
   .days span { grid-column: span 5; margin-top: 4px; font-size: 13.5px; color: var(--muted); } .days .off { grid-column: span 7; text-align: center; color: #b24e1c; font-weight: 700; } .days .off i { display: inline-block; width: 11px; height: 11px; margin-right: 6px; } .days span:last-child { text-align: right; }
 
+  /* 세 과제에서 차례로 배운 것: 선 하나에 점 셋 */
+  .grow-t { margin-top: 46px; font-size: 21px; text-align: center; }
+  .grow { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 28px; }
+  .grow li { position: relative; padding: 24px 40px 0 0; border-top: 2px solid #cfd8e8; font-size: 17px; line-height: 1.7; } .grow li:last-child { padding-right: 0; }
+  .grow li::before { content: ""; position: absolute; left: 0; top: -9px; width: 16px; height: 16px; border-radius: 50%; background: var(--blue); }
+  .grow em { display: block; font-style: normal; font-size: 15px; line-height: 1.5; color: var(--muted); } .grow em span { margin-left: 6px; } .grow b { display: block; margin: 3px 0 4px; font-size: 25px; font-weight: 800; letter-spacing: -.04em; line-height: 1.4; color: var(--ink); }
+
   /* 본문 공통 */
   section.block { padding-top: 96px; }
   .label { font-size: 26px; color: var(--blue); letter-spacing: -.03em; text-align: center; }
@@ -288,19 +295,23 @@
   .dojang .more h5 { margin-bottom: 3px; font-size: 18px; font-weight: 700; color: var(--ink); }
 
   /* 논문 */
-  .papers { display: grid; grid-template-columns: 1fr 1fr; gap: 0 72px; margin-top: 48px; }
-  .papers article { display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: start; }
-  .papers h3 { font-size: clamp(26px, 2.7vw, 34px); }
+  .papers { margin-top: 48px; } .papers .proj { margin-top: 0; } .papers .proj > .top { grid-template-columns: 1fr; grid-template-areas: "h" "a" "t" "n"; }
+  .papers .second { display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "h f" "r f"; grid-template-rows: auto 1fr; gap: 0 72px; margin-top: 88px; } .second header { grid-area: h; } .second .rows { grid-area: r; margin-top: 24px; } .papers .second figure { grid-area: f; margin: 0; }
+  .papers h3 { font-size: clamp(26px, 2.15vw, 31px); }
   .papers .meta { margin-top: 10px; font-size: 16px; text-align: left; }
   .papers .paper { margin-top: 8px; font-size: 15px; line-height: 1.6; color: var(--muted); }
   .papers .paper span { display: block; }
   .papers figure { display: flex; flex-direction: column; justify-content: center; margin: 22px 0 20px; padding: 28px 40px 30px; border-radius: 16px; background: var(--tint); }
-  .num { font-size: 108px; line-height: 1; font-weight: 800; letter-spacing: -.06em; color: var(--blue); }
-  .num-l { margin: 6px 0 14px; font-size: 16px; }
-  .bar-l { font-size: 15px; }
-  .bar-l b { color: var(--ink); } .bar-l.key b { color: var(--blue); }
-  .size-fig i { display: block; height: 14px; margin: 5px 0 14px; background: #c3cad6; }
-  .size-fig i.s { width: 19.9%; margin-bottom: 0; background: var(--blue); }
+  .nodes .fifth { font-size: 27px; font-weight: 800; letter-spacing: -.05em; line-height: 1.35; color: var(--ink); } .nodes .in .add { background: #dfe8f8; } .papers .nodes .nw { text-wrap: nowrap; }
+  .papers .see { display: flex; flex-direction: column; } .papers .see p { font-size: 15px; line-height: 1.45; } .papers .see .t { margin-bottom: 11px; font-weight: 700; } .papers .see p + i { margin-top: 6px; } .papers .see i + p { margin-top: 13px; }
+  @media (min-width: 1121px) { .papers .see { height: 194px; } }
+  .due p { position: relative; z-index: 1; width: fit-content; padding-right: 5px; background: #fff; } .due i { position: relative; display: block; height: 15px; background: linear-gradient(to right, var(--blue) 0 50%, transparent 0); } .due .late { background: linear-gradient(to right, #aeb7c6 0 72%, transparent 0); } .due .late::before { content: ""; position: absolute; inset: 0 0 0 72%; background: repeating-linear-gradient(135deg, var(--warm) 0 4px, #fff 4px 7px); }
+  .due .late::after { content: ""; position: absolute; left: 72%; top: -56px; bottom: -5px; border-left: 2px dashed var(--ink); } .due > span { display: block; width: 4em; margin: 6px 0 0 calc(72% - 2em); text-align: center; font-size: 14px; font-weight: 700; line-height: 1.3; }
+  .pts div { display: grid; grid-template-columns: 5.6em repeat(3, 1fr); gap: 0 10px; align-items: end; } .pts div + div { margin-top: 9px; } .pts .hd { margin-top: -5px; } .pts .hd + div { margin-top: 3px; } .pts span { font-weight: 700; } .pts em { font-style: normal; text-align: center; font-size: 14px; color: var(--muted); white-space: nowrap; }
+  .pts i { height: 27px; border-bottom: 1px solid #aeb7c6; background: linear-gradient(to top, #c3cad6 var(--h), transparent 0) center / 26px 100% no-repeat; } .pts .on { background-image: linear-gradient(to top, var(--blue) var(--h), transparent 0); } .pts .no { background-image: linear-gradient(to top, var(--warm) var(--h), transparent 0); }
+  .rate p { display: flex; justify-content: space-between; align-items: baseline; } .rate p b { font-size: 19px; font-weight: 800; letter-spacing: -.03em; } .rate .t + p { margin-top: -2px; } .rate i { display: block; height: 15px; width: var(--w); background: #c3cad6; } .rate .on { background: var(--blue); }
+  @media (max-width: 1120px) and (min-width: 761px) { .due .late::after { top: -5px; } .pts div { grid-template-columns: repeat(3, 1fr); } .pts span { grid-column: 1 / -1; } .pts .hd span { display: none; } }
+  .pic-note { grid-area: n; margin-top: 22px; font-size: 14px; line-height: 1.6; color: var(--muted); }
   .cmp { text-align: center; font-size: 17px; } .cmp p { text-wrap: balance; }
   .cmp-tools { display: grid; grid-template-columns: 1fr 1.35fr 1fr; align-items: center; margin: 26px 0; }
   .cmp-tools li { white-space: nowrap; font-size: 21px; font-weight: 700; letter-spacing: -.02em; color: var(--ink); }
@@ -335,7 +346,7 @@
     .nodes .in.three { grid-template-columns: 1fr; } .nodes .in.three li { display: grid; grid-template-columns: 5.2em 1fr; } .nodes .in.three em { padding: 0; }
     .intro { font-size: 17px; }
     .flow { gap: 28px; } .flow li + li::before { left: -24px; top: 34px; }
-    .works { gap: 0 44px; } .works > .wide { column-gap: 44px; } .six { gap: 18px 18px; padding: 16px 14px; } .six li:not(:nth-child(3n+1))::before { left: -15px; top: 22px; font-size: 13px; } .six b { font-size: 14px; } .six li { font-size: 13px; } .pair, .measure, .learn, .papers, .won { column-gap: 44px; }
+    .works { gap: 0 44px; } .works > .wide { column-gap: 44px; } .six { gap: 18px 18px; padding: 16px 14px; } .six li:not(:nth-child(3n+1))::before { left: -15px; top: 22px; font-size: 13px; } .six b { font-size: 14px; } .six li { font-size: 13px; } .pair, .measure, .learn, .papers .second, .won { column-gap: 44px; } .grow li { padding-right: 26px; } .grow em span { display: block; margin: 0; }
     .cols { gap: 32px; }
     .dojang .wrap { grid-template-columns: 4fr 5fr; column-gap: 44px; }
     .papers figure { padding: 32px 26px; } .cmp-tools { column-gap: 8px; } .cmp-tools li { font-size: 17px; } .cmp-tools .key { font-size: 24px; } .cmp-tools .key span { font-size: 13px; }
@@ -417,15 +428,17 @@
     .r3 { margin-top: 48px; } .r3 > h4 { margin-bottom: 18px; } .r3 li { grid-template-columns: 1fr; gap: 0; padding: 20px 0 22px; } .r3 em { font-size: 15px; } .r3 h5 { margin-bottom: 2px; font-size: 22px; } .r3 .n { margin-top: 12px; } .r3 .n p { font-size: 16px; } .r3 .n strong { font-size: 50px; }
     .learn { grid-template-columns: 1fr; gap: 28px; margin-top: 48px; }
     .dojang { margin-top: 60px; padding: 50px 0; } .dojang .wrap { grid-template-columns: 1fr; grid-template-rows: none; grid-template-areas: "h" "p" "b" "m"; } .dojang .win { margin-top: 24px; } .dojang .more { grid-template-columns: 1fr; gap: 34px; margin-top: 32px; padding-top: 28px; }
-    .papers { display: block; margin-top: 28px; } .papers article { display: block; } .papers article + article { margin-top: 48px; }
-    .papers figure { margin: 20px 0; padding: 28px 22px; } .num { font-size: 104px; }
+    .papers { margin-top: 28px; } .papers .second { display: block; margin-top: 60px; } .papers h3 { font-size: 24px; } .papers .meta { font-size: 15.5px; } .papers .second .rows { margin-top: 0; }
+    .papers .second figure { margin: 20px 0; padding: 28px 22px; } .nodes > li > .fifth { font-size: 22px; } .pic-note { margin-top: 18px; } .papers .nodes > li > b { white-space: nowrap; }
+    .grow-t { margin-top: 34px; font-size: 20px; } .grow { grid-template-columns: 1fr; margin-top: 20px; } .grow li, .grow li:last-child { padding: 0 0 24px 26px; border-top: 0; border-left: 2px solid #cfd8e8; } .grow li:last-child { padding-bottom: 0; } .grow li::before { left: -9px; top: 4px; } .grow em span { display: inline; margin-left: 6px; } .grow b { margin: 1px 0 2px; font-size: 21px; }
     .cmp { font-size: 15.5px; } .cmp-tools li { font-size: 16px; } .cmp-tools .key { font-size: 22px; } .cmp-tools .key span { font-size: 13px; }
     .last-two { padding-bottom: 60px; } .won { grid-template-columns: 1fr; gap: 20px 0; } .last-two section + section { padding-top: 48px; }
     .end { padding: 52px 0 48px; } .end .mail { font-size: 21px; }
   }
   @media (max-width: 374px) { .btn { font-size: 15.5px; padding: 0 6px; } .flow .nw { white-space: normal; } h1 { font-size: 37px; } .topnav .menu a { padding: 8px; } .facts b { font-size: 22px; } .ba strong { font-size: 78px; } .tot dd { font-size: 26px; } .lc span { font-size: 13px; } .lc span.key b { font-size: 20px; } .lc span b { font-size: 15px; } }
   @media (prefers-reduced-motion: reduce) { .topnav .menu a, .topnav .brand { transition: none; } }
-  @media print { .field, .dojang, .arch, .go.main, .end, .why, .flow-fig, .six, .papers figure, .cmp-tools .key, .size-fig i, .lc i { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .topnav { position: static; } figure, .works > li, .ba, .lane, .picks li { break-inside: avoid; } }
+  @media print { .field, .dojang, .arch, .go.main, .end, .why, .flow-fig, .six, .papers figure, .cmp-tools .key, .due i, .pts i, .rate i, .grow li::before, .lc i { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .topnav { position: static; } figure, .works > li, .ba, .lane, .picks li { break-inside: avoid; } }
+  @media (max-width: 380px) { .nodes > .low > em { grid-row: 3; grid-column: 1 / -1; text-align: left; } }
 </style>
 </head>
 <body id="top">
@@ -474,6 +487,13 @@
       <h2 class="label" id="s01">경력</h2>
       <h3 class="big">주식회사 모디엠</h3>
       <p class="meta">AI 엔지니어(비전) · 2023.01 – 2025.10 · <span class="nw">2년 10개월</span></p>
+      
+      <h4 class="grow-t">세 과제에서 차례로 배운 것</h4>
+      <ol class="grow" role="list">
+        <li><em>도로시설물 인식 <span class="nw">2023.02 – 2024.04</span></em><b>데이터 만들기</b><span>데이터를 직접 모으고, 라벨을 붙이고, 늘려서 학습시키는 전체 흐름을 배웠습니다.</span></li>
+        <li><em>내비게이션 단말기 <span class="nw">2024.05 – 2024.12</span></em><b>AI 활용하기</b><span>전처리와 라벨링을 하면서, AI를 어떻게 활용할지 공부했습니다.</span></li>
+        <li><em>소변 검사 패드 <span class="nw">2025.02 – 2025.08</span></em><b>알고리즘 더하기</b><span>YOLO에 알고리즘을 더하고, 데이터를 어떻게 가공해야 AI가 더 잘 쓰는지 알게 됐습니다.</span></li>
+      </ol>
     </div>
     <article>
       <div class="uri">
@@ -761,21 +781,41 @@
     <div class="wrap">
       <h2 class="label" id="s03">논문</h2>
       <div class="papers">
-        <article>
+        
+        <article class="proj" aria-labelledby="t1"><div class="top">
           <header>
-            <h3>태스크 오프로딩 경량화 연구</h3>
+            <h3 id="t1">태스크 오프로딩 경량화 연구<i class="d"> — </i><span class="nw">작게 줄여도 결정이 덜 바뀌게</span></h3>
             <p class="meta">국민대 석사 연구 · 제1저자 · 2026.10 <span class="nw">투고, 심사 중</span></p>
             <p class="paper">「지식 증류를 이용한 태스크 오프로딩 에이전트의 4비트 양자화」<span>한국정보처리학회논문지: 소프트웨어 및 데이터 공학(KCI)</span></p>
           </header>
-          <figure class="size-fig" role="img" aria-label="모델 크기: 원래 12.68KB, 4비트로 줄인 뒤 2.52KB, 약 1/5">
-            <div class="num">1/5</div>
-            <p class="num-l">4비트로 줄인 모델 크기</p>
-            <div class="bar-l">원래 모델 <b>12.68KB</b></div><i></i>
-            <div class="bar-l key">4비트로 줄인 모델 <b>2.52KB</b></div><i class="s"></i>
-          </figure>
-          <dl class="rows"><div class="row"><dt>한 일</dt><dd>태스크 오프로딩(작업을 기기에서 처리할지 서버로 보낼지 정하는 <span class="nw">일)을</span> 맡는 AI(강화학습 에이전트)를, 판단이 덜 흔들리게 하면서 4비트로 가볍게 줄였습니다.</dd></div><div class="row"><dt>결과</dt><dd>모델 크기를 12.68KB에서 2.52KB, <span class="nw"><b>약 1/5</b>로</span> 줄였고, 같은 4비트로 줄이는 기존 방식(사후 양자화)보다 사용자 체감 품질(QoE)이 <b>평균 3.8% 높았습니다.</b></dd></div></dl>
-        </article>
-        <article>
+          <div class="arch">
+            <div class="lane">
+              <p class="when"><b>이 AI가 하는 일</b>휴대폰 같은 기기 안에서, 들어온 작업을 어디서 처리할지 정합니다</p>
+              <ol class="nodes" role="list">
+                <li><b>상황</b><span>작업 크기, 서버에 남은 내 작업, 배터리, 서버가 붐빈 기록</span></li>
+                <li class="key low"><b>강화학습 에이전트</b><span>신경망 구조는 그대로 두고, 가중치만 4비트로 줄였습니다</span><em><i>LSTM</i> <i>Dueling Double DQN</i></em></li>
+                <li><b>선택지마다 점수</b><span>가장 높은 것을 고릅니다</span><em>Q 값</em></li>
+                <li><b>결정</b><span>기기에서 처리하거나, 서버 다섯 대 중 한 대로 보냅니다</span></li>
+              </ol>
+            </div>
+            <div class="lane">
+              <p class="when"><b>제가 더한 것</b>줄인 모델이 보상에 더해, 줄이기 전 모델도 따라 배우게 했습니다</p>
+              <ol class="nodes" role="list">
+                <li class="wide"><b>두 가지로 배웁니다</b><ul class="in" role="list"><li><strong>보상</strong><span>마감 안에 빨리, 에너지를 적게 쓰고 끝낼수록 높습니다</span><em>TD 손실</em></li><li class="add"><strong>원래 모델(교사)</strong><span>줄이기 전 모델이 모든 선택지에 매긴 점수입니다</span><em>증류 손실</em></li></ul></li>
+                <li class="key"><b>줄인 모델(학생)</b><span>32·8·4비트 세 가지로 함께 다시 학습합니다</span><em>양자화 인식 학습</em></li>
+                <li><b>기기에 넣기</b><span class="fifth">약 1/5 크기</span><em>12.68KB <span class="nw">→ 2.52KB</span></em></li>
+              </ol>
+              <p class="run">공개된 연구(QECO)의 에이전트를 <b>PyTorch</b>로 다시 만들고, 기기 50대와 서버 5대를 흉내 낸 환경에서 실험했습니다</p>
+            </div>
+          </div>
+          <div class="tell">
+            <div><h4>왜 연구했나</h4><div class="see due" role="img" aria-label="같은 작업을 원래 모델은 서버로 보내 마감 안에 끝내고, 그냥 줄인 모델은 기기에서 처리하다 마감을 넘기는 그림"><p class="t">같은 작업, 다른 결정</p><p><b>원래 모델</b> 서버로 보내 제때 끝냄</p><i class="ok"></i><p><b>그냥 줄인 모델</b> 기기에서 하다 늦음</p><i class="late"></i><span>마감</span></div><p>AI는 똑똑해질수록 크기가 커지고 비용도 많이 듭니다. 기기 안에서 도는 AI는 더 가벼워야 해서 이 연구를 했습니다. 8비트까지는 그냥 줄여도(사후 양자화) 거의 그대로였는데, 4비트로 줄이자 결정이 바뀌면서 사용자 체감 품질(QoE)이 떨어졌습니다.</p></div>
+            <div><h4>이렇게 정했습니다</h4><div class="see pts" role="img" aria-label="점수가 가장 높은 곳을 고르는 그림. 원래 모델은 서버 1을 고르고, 그냥 줄이면 점수가 틀어져 서버 2로 바뀌고, 교사를 따라 배우면 다시 서버 1을 고른다"><p class="t">점수가 가장 높은 곳을 고릅니다</p><div class="hd"><span></span><em>기기</em><em>서버 1</em><em>서버 2</em></div><div><span>원래 모델</span><i style="--h:10px"></i><i class="on" style="--h:26px"></i><i style="--h:19px"></i></div><div><span>그냥 줄이면</span><i style="--h:12px"></i><i style="--h:18px"></i><i class="no" style="--h:25px"></i></div><div><span>따라 배우면</span><i style="--h:9px"></i><i class="on" style="--h:25px"></i><i style="--h:18px"></i></div></div><p>신경망 구조를 바꿔 작게 만드는 연구도 있지만, 구조는 그대로 두고 가중치만 줄였습니다. 보상은 고른 선택 하나만 채점합니다. 그래서 원래 모델을 교사로 두고, 고르지 않은 선택지의 점수까지 따라 배우게 했습니다(지식 증류). 점수가 교사와 비슷하면 결정도 덜 바뀔 거라고 예상했습니다.</p></div>
+            <div><h4>이렇게 확인했습니다</h4><div class="see rate" role="img" aria-label="4비트로 줄인 뒤 결정이 바뀐 비율. 그냥 줄이기 45.9%, 교사를 따라 배우기 24.3%"><p class="t">4비트로 줄인 뒤 결정이 바뀐 비율</p><p>그냥 줄이기 <b>45.9%</b></p><i style="--w:91.8%"></i><p>교사를 따라 배우기 <b>24.3%</b></p><i class="on" style="--w:48.6%"></i></div><p>어려웠던 점은 실험 결과를 어떻게 해석하고 정리해서 보여 줄지였습니다. 교사를 따라 배우는 부분만 빼고 똑같이 실험하니, 좋아진 효과가 사라졌습니다. 시작값(시드)을 바꿔 처음부터 아홉 번 반복했고, 아홉 번 모두 그냥 줄인 것보다 체감 품질이 높았습니다<span class="nw">(<b>평균 3.8%</b>).</span></p></div>
+          </div>
+          <p class="pic-note">앞의 두 그림은 이해를 돕는 그림입니다. 결정이 바뀐 비율은 실험 결과이고, 서버로 보내는 결정을 기준으로 쟀습니다.</p>
+        </div></article>
+        <article class="second">
           <header>
             <h3>AI 에이전트 개발 도구 비교 연구</h3>
             <p class="meta">국민대 4인 공동 연구 · 제2저자 · 2026.10 게재</p>

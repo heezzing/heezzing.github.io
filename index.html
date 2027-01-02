@@ -447,6 +447,17 @@
   @media (max-width: 380px) { .cmp-tools { grid-template-columns: auto 1fr auto; } .cmp-tools li { font-size: 14px; } .cmp-tools .key { font-size: 19px; padding: 18px 4px 20px; } }
   @media print { .field, .dojang, .arch, .go.main, .end, .why, .flow-fig, .six, .papers figure, .cmp-tools .key, .due i, .pts i, .rate i, .grow li::before, .lc i { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .topnav { position: static; } figure, .works > li, .ba, .lane, .picks li { break-inside: avoid; } }
   @media (max-width: 380px) { .nodes > .low > em { grid-row: 3; grid-column: 1 / -1; text-align: left; } }
+
+  /* 소변 패드: 시범 출시 앞과 뒤를 나누는 줄, 들어온 사진과 대처 */
+  .ship { grid-column: 1 / -1; display: flex; align-items: center; gap: 18px; margin: 4px 0; font-size: 17px; font-weight: 800; letter-spacing: -.02em; color: var(--blue); }
+  .ship::before, .ship::after { content: ""; flex: 1; height: 2px; background: #c9d5ea; }
+  .pair > .whole { grid-column: 1 / -1; }
+  .fix { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 20px; }
+  .fix li { padding: 18px 22px 20px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line); font-size: 16px; line-height: 1.5; }
+  .fix b { display: block; margin-top: 3px; font-size: 19px; line-height: 1.4; letter-spacing: -.03em; color: var(--ink); }
+  .fix b::before { content: "→"; content: "→" / ""; margin-right: 8px; font-weight: 500; color: var(--blue); }
+  @media (max-width: 1000px) { .fix { gap: 12px; } .fix li { padding: 16px 16px 18px; } .fix b { font-size: 17px; } }
+  @media (max-width: 760px) { .fix { grid-template-columns: 1fr; gap: 10px; margin-top: 16px; } .fix li { padding: 14px 18px 16px; } .fix b { font-size: 18px; } }
 </style>
 </head>
 <body id="top">
@@ -515,18 +526,25 @@
             <li><svg viewBox="0 0 148 100" role="img" aria-label="패드 색을 빨강, 초록, 파랑 값으로 읽는 그림"><rect width="148" height="100" fill="#e6ebf3"/><rect x="14" y="15" width="32" height="32" rx="4" fill="#e9d27a"/><rect x="14" y="56" width="32" height="6" rx="3" fill="#fff"/><rect x="14" y="56" width="29.2" height="6" rx="3" fill="#d9534f"/><rect x="14" y="67" width="32" height="6" rx="3" fill="#fff"/><rect x="14" y="67" width="26.4" height="6" rx="3" fill="#4a9a68"/><rect x="14" y="78" width="32" height="6" rx="3" fill="#fff"/><rect x="14" y="78" width="15.3" height="6" rx="3" fill="#3f6fc4"/><rect x="58" y="15" width="32" height="32" rx="4" fill="#86b7a4"/><rect x="58" y="56" width="32" height="6" rx="3" fill="#fff"/><rect x="58" y="56" width="16.8" height="6" rx="3" fill="#d9534f"/><rect x="58" y="67" width="32" height="6" rx="3" fill="#fff"/><rect x="58" y="67" width="23.0" height="6" rx="3" fill="#4a9a68"/><rect x="58" y="78" width="32" height="6" rx="3" fill="#fff"/><rect x="58" y="78" width="20.6" height="6" rx="3" fill="#3f6fc4"/><rect x="102" y="15" width="32" height="32" rx="4" fill="#d98f8a"/><rect x="102" y="56" width="32" height="6" rx="3" fill="#fff"/><rect x="102" y="56" width="27.2" height="6" rx="3" fill="#d9534f"/><rect x="102" y="67" width="32" height="6" rx="3" fill="#fff"/><rect x="102" y="67" width="17.9" height="6" rx="3" fill="#4a9a68"/><rect x="102" y="78" width="32" height="6" rx="3" fill="#fff"/><rect x="102" y="78" width="17.3" height="6" rx="3" fill="#3f6fc4"/></svg><b>색 읽기</b><span>패드마다 색상값(RGB)</span></li>
             <li><svg viewBox="0 0 148 100" role="img" aria-label="읽은 값을 회사 서버로 보내는 그림"><rect width="148" height="100" fill="#e6ebf3"/><rect x="14" y="22" width="42" height="56" rx="5" fill="#fff"/><rect x="21" y="31" width="7" height="7" rx="1.5" fill="#e9d27a"/><rect x="32" y="33" width="17" height="3" rx="1.5" fill="#c3ccda"/><rect x="21" y="42" width="7" height="7" rx="1.5" fill="#86b7a4"/><rect x="32" y="44" width="17" height="3" rx="1.5" fill="#c3ccda"/><rect x="21" y="53" width="7" height="7" rx="1.5" fill="#d98f8a"/><rect x="32" y="55" width="17" height="3" rx="1.5" fill="#c3ccda"/><rect x="21" y="64" width="7" height="7" rx="1.5" fill="#b9b4d8"/><rect x="32" y="66" width="17" height="3" rx="1.5" fill="#c3ccda"/><path d="M63 50h16M73.500 43.500l6.500 6.500-6.500 6.500" fill="none" stroke="#2f5aa8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="88" y="20" width="46" height="18" rx="4" fill="#3b4a63"/><circle cx="96" cy="29" r="2.4" fill="#7fd19b"/><rect x="104" y="27.5" width="22" height="3" rx="1.5" fill="#8fa1bf"/><rect x="88" y="41" width="46" height="18" rx="4" fill="#3b4a63"/><circle cx="96" cy="50" r="2.4" fill="#7fd19b"/><rect x="104" y="48.5" width="22" height="3" rx="1.5" fill="#8fa1bf"/><rect x="88" y="62" width="46" height="18" rx="4" fill="#3b4a63"/><circle cx="96" cy="71" r="2.4" fill="#7fd19b"/><rect x="104" y="69.5" width="22" height="3" rx="1.5" fill="#8fa1bf"/></svg><b>결과 보내기</b><span>다시 회사 서버로</span></li>
           </ol>
-          <figcaption>이해를 돕는 그림입니다. 실제 검사 사진은 건강 정보라 싣지 않았습니다.</figcaption>
+          <figcaption>이해를 돕는 그림입니다. 검사 사진은 건강 정보라, 숫자는 회사 자료라 싣지 않았습니다.</figcaption>
         </div></figure>
       </div>
       
       <div class="wrap">
         <div class="pair">
-          <div><h4>빛과 각도 때문에 못 찾던 패드</h4><p>휴대폰으로 찍은 사진은 빛과 각도가 제각각입니다. 그래서 AI 없이 찾던 기존 방식은 패드를 찾지 못할 때가 많았습니다. 여기에 AI를 접목하는 일을 제가 맡았습니다.</p></div>
-          <div><h4>전부 학습시키는 대신 잘라 내기</h4><p>사진마다 다른 빛과 각도를 모두 학습시킬 수는 없다고 판단했습니다. 그래서 모든 사진에 있는 마커를 기준으로 측정판만 잘라 냈습니다. 자른 사진으로 다시 학습하고, 모델도 비교해서 YOLOv9로 바꿨습니다.</p></div>
-          <div><h4>통과한 사진 속의 틀린 답</h4><p>결과를 확인하니, 패드를 다 찾았다고 나온 사진에도 크기나 위치가 틀린 것이 섞여 있었습니다. 패드는 간격과 크기가 일정하므로, 기준을 벗어나면 오류로 처리하게 했습니다. 오류로 처리한 사진은 직접 확인해 학습 데이터에 추가했습니다. API로 보낼 정보와 오류 유형도 제가 정했습니다.</p></div>
-          <div><h4>결과와 배운 것</h4><p>패드를 찾지 못하는 사진이 크게 줄었고, 실제 판매 중인 소변 검사 서비스에 쓰이고 있습니다. 처음부터 완벽하게 만들려 하기보다, 큰 틀을 잡고 단계를 나눠 하나씩 해결하는 법을 배웠습니다.</p></div>
-        </div>
+        <div><h4>빛과 각도 때문에 못 찾던 패드</h4><p>휴대폰으로 찍은 사진은 빛과 각도가 제각각입니다. 그래서 AI 없이 찾던 기존 방식은 패드를 찾지 못할 때가 많았습니다. 여기에 AI를 접목하는 일을 제가 맡았습니다.</p></div>
+        <div><h4>통과한 사진 속의 틀린 답</h4><p>결과를 확인하니, 패드를 다 찾았다고 나온 사진에도 크기나 위치가 틀린 것이 섞여 있었습니다. 패드는 간격과 크기가 일정하므로, 기준을 벗어나면 오류로 처리하게 했습니다. API로 보낼 정보와 오류 유형도 제가 정했습니다.</p></div>
+        <p class="ship"><span>시범 출시</span></p>
+        <div class="whole"><h4>쌓인 오류를 유형별로 줄이기</h4><p>서버에 예외 처리와 로그를 추가해, 실패하면 이유가 남게 했습니다. 시범 출시 중에 오류가 쌓이면, 유형별로 사진의 특징을 확인해 오류를 줄여 나갔습니다.</p>
+          <ul class="fix" role="list">
+            <li>배경이 복잡한 사진 <b>측정판만 잘라 내기</b></li>
+            <li>정품 측정판이 아닌 사진 <b>정품 사용을 안내하기</b></li>
+            <li>학습이 더 필요한 사진 <b>학습 데이터에 추가하기</b></li>
+          </ul></div>
+        <div><h4>전부 학습시키는 대신 잘라 내기</h4><p>사진마다 다른 빛과 배경, 각도를 모두 학습시킬 수는 없다고 판단했습니다. 그래서 출시 일정 때문에 미뤄 둔 자르기를 적용해, 모든 사진에 있는 마커를 기준으로 측정판만 잘라 냈습니다. 자른 사진으로 다시 학습하고, 모델도 비교해서 YOLOv9로 바꿨습니다.</p></div>
+        <div><h4>결과와 배운 것</h4><p>학습에 쓰지 않은 사진으로 전후를 비교하니, 패드를 찾지 못하는 사진이 크게 줄었습니다. 실제 판매 중인 소변 검사 서비스에 쓰이고 있습니다. 처음부터 완벽하게 만들려 하기보다, 큰 틀을 잡고 단계를 나눠 하나씩 해결하는 법을 배웠습니다.</p></div>
       </div>
+    </div>
     </article>
     <div class="wrap">
       <svg class="defs" aria-hidden="true"><defs>

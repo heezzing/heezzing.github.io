@@ -317,12 +317,7 @@
   .cmp .ph { font-size: 16.5px; font-weight: 700; line-height: 1.5; color: var(--ink); } .cmp .ph b { margin-right: 6px; font-weight: 800; color: var(--blue); } .cmp .next { margin-top: 34px; padding-top: 30px; border-top: 1px solid #d3dcec; }
   .mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 18px; text-align: left; } .mini li { position: relative; padding: 13px 13px 14px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px #d8dfeb; font-size: 14.5px; line-height: 1.5; } .mini b { display: block; margin-bottom: 2px; font-size: 17px; letter-spacing: -.03em; color: var(--ink); white-space: nowrap; } .mini span { display: block; text-wrap: balance; }
   .mini li + li::before { content: "→"; content: "→" / ""; position: absolute; left: -23px; top: 50%; transform: translateY(-50%); font-size: 18px; line-height: 1; color: var(--blue); }
-  .cmp-tools { display: grid; grid-template-columns: 1fr 1.35fr 1fr; align-items: center; margin: 22px 0 0; }
   @media (max-width: 1120px) { .mini { grid-template-columns: 1fr; gap: 22px; margin-top: 14px; } .mini li { display: grid; grid-template-columns: 4.5em 1fr; align-items: baseline; padding: 11px 14px; font-size: 14.5px; } .mini b { margin: 0; font-size: 16px; } .mini li + li::before { content: "↓"; content: "↓" / ""; left: 50%; top: -20px; transform: translateX(-50%); font-size: 16px; } .cmp .ph { font-size: 15.5px; } .cmp .ph b { display: block; margin: 0; } .cmp .next { margin-top: 26px; padding-top: 24px; } }
-  @media (max-width: 1120px) and (min-width: 761px) { .papers .cmp .cmp-tools { grid-template-columns: auto 1fr auto; column-gap: 14px; } .papers .cmp .cmp-tools li { font-size: 17px; } .papers .cmp .cmp-tools .key { font-size: 24px; } }
-  .cmp-tools li { white-space: nowrap; font-size: 21px; font-weight: 700; letter-spacing: -.02em; color: var(--ink); }
-  .cmp-tools .key { padding: 20px 6px 22px; background: var(--blue); color: #fff; font-size: 30px; font-weight: 800; border-radius: 12px; }
-  .cmp-tools .key .nw { display: inline; white-space: nowrap; } .cmp-tools .key > span { display: block; white-space: normal; font-size: 14px; font-weight: 500; letter-spacing: 0; color: rgba(255,255,255,.9); }
 
   /* 학력 · 수상 */
   .last-two { padding-bottom: 88px; }
@@ -355,7 +350,7 @@
     .works { gap: 0 44px; } .works > .wide { column-gap: 44px; } .six { gap: 18px 18px; padding: 16px 14px; } .six li:not(:nth-child(3n+1))::before { left: -15px; top: 22px; font-size: 13px; } .six b { font-size: 14px; } .six li { font-size: 13px; } .pair, .measure, .learn, .papers .second, .won { column-gap: 44px; } .grow li { padding-right: 26px; } .grow em span { display: block; margin: 0; }
     .cols { gap: 32px; }
     .dojang .wrap { grid-template-columns: 4fr 5fr; column-gap: 44px; }
-    .papers figure { padding: 32px 26px; } .cmp-tools { column-gap: 8px; } .cmp-tools li { font-size: 17px; } .cmp-tools .key { font-size: 24px; } .cmp-tools .key span { font-size: 13px; }
+    .papers figure { padding: 32px 26px; }
     .list li { grid-template-columns: 1fr; } .awards li { grid-template-columns: 78px 1fr; }
   }
 
@@ -438,14 +433,13 @@
     .papers { margin-top: 28px; } .papers .second { display: block; margin-top: 60px; } .papers h3 { font-size: 24px; } .papers .meta { font-size: 15.5px; } .papers .second .rows { margin-top: 0; }
     .papers .second figure { margin: 20px 0; padding: 28px 22px; } .nodes > li > .fifth { font-size: 22px; } .pic-note { margin-top: 18px; } .papers .nodes > li > b { white-space: nowrap; }
     .grow-t { margin-top: 34px; font-size: 20px; } .grow { grid-template-columns: 1fr; margin-top: 20px; } .grow li, .grow li:last-child { padding: 0 0 24px 26px; border-top: 0; border-left: 2px solid #cfd8e8; } .grow li:last-child { padding-bottom: 0; } .grow li::before { left: -9px; top: 4px; } .grow em span { display: inline; margin-left: 6px; } .grow b { margin: 1px 0 2px; font-size: 21px; }
-    .cmp { font-size: 15.5px; } .cmp-tools li { font-size: 16px; } .cmp-tools .key { font-size: 22px; } .cmp-tools .key span { font-size: 13px; }
+    .cmp { font-size: 15.5px; }
     .last-two { padding-bottom: 60px; } .won { grid-template-columns: 1fr; gap: 20px 0; } .last-two section + section { padding-top: 48px; }
     .end { padding: 52px 0 48px; } .end .mail { font-size: 21px; }
   }
   @media (max-width: 374px) { .btn { font-size: 15.5px; padding: 0 6px; } .flow .nw { white-space: normal; } h1 { font-size: 37px; } .topnav .menu a { padding: 8px; } .facts b { font-size: 22px; } .ba strong { font-size: 78px; } .tot dd { font-size: 26px; } .lc span { font-size: 13px; } .lc span.key b { font-size: 20px; } .lc span b { font-size: 15px; } }
   @media (prefers-reduced-motion: reduce) { .topnav .menu a, .topnav .brand { transition: none; } }
-  @media (max-width: 380px) { .cmp-tools { grid-template-columns: auto 1fr auto; } .cmp-tools li { font-size: 14px; } .cmp-tools .key { font-size: 19px; padding: 18px 4px 20px; } }
-  @media print { .field, .dojang, .arch, .go.main, .end, .why, .flow-fig, .six, .papers figure, .cmp-tools .key, .due i, .pts i, .rate i, .grow li::before, .lc i { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .topnav { position: static; } figure, .works > li, .ba, .lane, .picks li { break-inside: avoid; } }
+  @media print { .field, .dojang, .arch, .go.main, .end, .why, .flow-fig, .six, .papers figure, .due i, .pts i, .rate i, .grow li::before, .lc i { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .topnav { position: static; } figure, .works > li, .ba, .lane, .picks li { break-inside: avoid; } }
   @media (max-width: 380px) { .nodes > .low > em { grid-row: 3; grid-column: 1 / -1; text-align: left; } }
 
   /* 소변 패드: 시범 출시 앞과 뒤를 나누는 줄, 들어온 사진과 대처 */
@@ -481,6 +475,23 @@
   @media (max-width: 1000px) { .cost, .heard { gap: 44px; } .cost th, .cost td { padding: 16px 10px; } .cost tbody th { font-size: 16px; } .cost td b { font-size: 21px; } .heard figure { padding: 20px 18px 18px; } }
   @media (max-width: 760px) { .cost, .heard { grid-template-columns: 1fr; gap: 24px; margin-top: 48px; } .cost figure, .heard figure { order: 0; } .cost th, .cost td { padding: 15px 10px; } .cost thead th { font-size: 14px; } .heard table { font-size: 15px; } .heard th, .heard td { padding: 9px 4px; } .heard thead th { font-size: 14px; } .heard tbody th, .heard thead th:first-child { padding-left: 10px; } .heard dd { font-size: 16px; } }
   @media print { .cost i, .cost .on, .heard figure { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .cost tr, .heard table { break-inside: avoid; } }
+  /* 논문: 개발 도구 비교 결과 */
+  .papers .second { grid-template-areas: "h f" "r f" "g g"; grid-template-rows: auto 1fr auto; } .second .go { grid-area: g; justify-self: center; margin-top: 44px; min-height: 54px; padding: 0 30px; font-size: 19px; }
+  .res { width: 100%; margin-top: 18px; border-collapse: collapse; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px #d8dfeb; text-align: left; }
+  .res th, .res td { padding: 14px 14px 16px; line-height: 1.4; }
+  .res thead th { padding-bottom: 9px; vertical-align: bottom; font-size: 14px; font-weight: 600; color: var(--muted); }
+  .res tbody tr { border-top: 1px solid var(--line); } .res tbody th { width: 34%; font-size: 18px; font-weight: 700; letter-spacing: -.02em; color: var(--ink); } .res small { display: block; font-size: 14px; font-weight: 700; letter-spacing: 0; color: var(--blue); }
+  .res td { width: 33%; } .res td b { display: block; font-size: 22px; font-weight: 800; letter-spacing: -.04em; line-height: 1.3; color: var(--ink); white-space: nowrap; }
+  .res i { display: block; width: var(--w); height: 9px; margin-top: 6px; border-radius: 0 4px 4px 0; background: #c3cad6; }
+  .res .on { background: #e6edf9; } .res .on b { color: var(--blue); } .res .on i { background: var(--blue); }
+  .cmp figcaption { margin-top: 14px; text-align: left; }
+  @media (min-width: 1121px) { .cmp .next { margin-top: 42px; padding-top: 38px; } .res { margin-top: 20px; } .res tbody th, .res td { padding-top: 19px; padding-bottom: 21px; } .res td b { font-size: 24px; } .res i { height: 10px; } }
+  @media (max-width: 1000px) { .res th, .res td { padding: 12px 10px 14px; } .res tbody th { font-size: 16px; } .res td b { font-size: 19px; } }
+  @media (min-width: 1001px) and (max-width: 1120px) { .papers .second figure { align-self: start; } }
+  @media (min-width: 761px) and (max-width: 1000px) { .papers .second { grid-template-columns: 1fr; grid-template-areas: "h" "f" "r" "g"; grid-template-rows: none; } .papers .second figure { margin: 24px 0 0; } .mini { grid-template-columns: repeat(3, 1fr); gap: 28px; } .mini li { display: block; } .mini li + li::before { content: "→"; content: "→" / ""; left: -23px; top: 50%; transform: translateY(-50%); font-size: 18px; } .cmp .ph b { display: inline; margin-right: 6px; } .res th, .res td { padding: 15px 18px 17px; } .res tbody th { font-size: 18px; } .res td b { font-size: 23px; } }
+  @media (max-width: 760px) { .second .go { display: flex; width: fit-content; margin: 28px auto 0; min-height: 52px; } }
+  @media (max-width: 343px) { .papers .second figure { padding: 24px 12px; } .res th, .res td { padding: 11px 7px 13px; } .res tbody th { font-size: 15px; } .res small { font-size: 13px; } .res td b { font-size: 17px; } }
+  @media print { .res i, .res .on { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .res tr { break-inside: avoid; } }
 </style>
 </head>
 <body id="top">
@@ -917,9 +928,18 @@
             <p class="ph"><b>초반 실험</b> CrewAI로 만든 시험용 <span class="nw">멀티 에이전트</span></p>
             <ol class="mini" role="list"><li><b>문의 분석</b><span>무엇을 묻는지, 애매한지 봅니다</span></li><li><b>규정 조회</b><span>도구로 규정을 찾아옵니다</span></li><li><b>답변 작성</b><span>답하거나, 애매하면 되묻습니다</span></li></ol>
             <p class="ph next"><b>본 실험</b> 문서를 읽고 답하는 같은 에이전트를 <span class="nw">세 도구로 비교</span></p>
-            <ul class="cmp-tools" role="list"><li>LangChain</li><li class="key">CrewAI<span>제가 맡은 <span class="nw">실험 120회</span></span></li><li>LangGraph</li></ul>
+            <table class="res">
+              <thead><tr><th scope="col"><span class="sr-only">개발 도구</span></th><th scope="col">맞힌 비율</th><th scope="col"><span class="nw">질문 1,000개를</span> <span class="nw">처리하는 비용</span></th></tr></thead>
+              <tbody>
+                <tr><th scope="row">LangChain</th><td><b>82%</b><i style="--w:82%"></i></td><td><b>2달러 이상</b><i style="--w:53%"></i></td></tr>
+                <tr class="on"><th scope="row">CrewAI<small>제가 맡은 실험</small></th><td><b>83%</b><i style="--w:83%"></i></td><td><b>약 2.4달러</b><i style="--w:64%"></i></td></tr>
+                <tr><th scope="row">LangGraph</th><td><b>76%</b><i style="--w:76%"></i></td><td><b>약 3.8달러</b><i style="--w:100%"></i></td></tr>
+              </tbody>
+            </table>
+            <figcaption>AI 모델은 모두 <span class="nw">Gemini 2.5 Flash이고,</span> 질문 40개를 도구마다 세 번씩 물었습니다. LangChain은 기록되지 않은 토큰이 있어 실제 비용은 <span class="nw">더 클 수 있습니다.</span></figcaption>
           </figure>
-          <dl class="rows"><div class="row"><dt>초반 실험 (2026.03)</dt><dd>고객 문의에 답하는 <span class="nw">멀티 에이전트를</span> CrewAI로 만들어 시험했습니다. “이 물건을 반품하고 싶어요”처럼 애매한 문의에도 되묻지 않고 답해서, 그런 문의를 예시로 들어 언제 되물어야 하는지 지시문에 적었습니다. <span class="nw">고친 뒤에는</span> 먼저 되물었습니다.</dd></div><div class="row"><dt>본 실험 (2026.05)</dt><dd>논문에 실린 실험입니다. CrewAI를 맡아, 질문 40개를 <span class="nw">세 번씩</span> 모두 120회 실행했습니다.</dd></div><div class="row"><dt>결과</dt><dd>정확도에는 뚜렷한 차이가 없었고, <span class="nw">비용은 약 2배까지</span> 차이 났습니다.<br>2026 한국IT서비스학회 <span class="nw">춘계학술대회에서</span> <b>우수논문상</b>을 받았습니다.</dd></div><div class="row"><dt>배운 것</dt><dd>이 연구에서 CrewAI를 알게 되고, 에이전트의 개념을 처음 배웠습니다.</dd></div></dl>
+          <dl class="rows"><div class="row"><dt>왜 비교했나</dt><dd>같은 AI 모델로 만든 에이전트도 어떤 개발 도구를 쓰는지에 따라 정확도와 비용이 달라질 수 있습니다. 이전 연구는 주로 정확도를 비교했고, 비용은 충분히 다루지 않았습니다. 그래서 AI 모델, 질문, 채점 방법은 같게 하고 <span class="nw">개발 도구만</span> 바꿔, 정확도와 비용을 함께 비교했습니다.</dd></div><div class="row"><dt>초반 실험 (2026.03)</dt><dd>고객 문의에 답하는 <span class="nw">멀티 에이전트를</span> CrewAI로 만들어 시험했습니다. “이 물건을 반품하고 싶어요”처럼 애매한 문의에도 되묻지 않고 답해서, 그런 문의를 예시로 들어 언제 되물어야 하는지 지시문에 적었습니다. <span class="nw">고친 뒤에는</span> 먼저 되물었습니다.</dd></div><div class="row"><dt>본 실험 (2026.05)</dt><dd>논문에 실린 실험입니다. CrewAI를 맡아, 질문 40개를 <span class="nw">세 번씩</span> 모두 120회 실행했습니다.</dd></div><div class="row"><dt>결론</dt><dd>정확도는 통계 검정에서 뚜렷한 차이가 없었고, <span class="nw">비용은 약 2배까지</span> 차이 났습니다. 비용이 가장 많이 든 LangGraph는 계산이 필요한 질문에서 LangChain보다 AI를 더 여러 번 호출했고, 빈 답이나 중간에 끊긴 답도 가장 많았습니다. 그래서 문서를 읽고 답하는 서비스라면, 개발 도구는 정확도보다 비용과 신뢰성을 보고 골라야 한다고 <span class="nw">결론지었습니다.</span><br>2026 한국IT서비스학회 <span class="nw">춘계학술대회에서</span> <b>우수논문상</b>을 받았습니다.</dd></div><div class="row"><dt>배운 것</dt><dd>이 연구에서 CrewAI를 알게 되고, 에이전트의 개념을 처음 배웠습니다. 봄의 답변 모델을 고를 때도 정확도와 비용을 함께 비교했습니다.</dd></div></dl>
+          <a class="go" href="https://doi.org/10.9716/KITS.2026.25.5.183" target="_blank" rel="noopener">논문 보기</a>
         </article>
       </div>
     </div>
